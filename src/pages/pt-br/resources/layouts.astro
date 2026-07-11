@@ -1,0 +1,138 @@
+---
+/**
+ * Resources · Layouts (PT-BR)
+ *
+ * Faithful translation of /resources/layouts — same structure, same
+ * data sources, PT copy. Token names, hex values and code are never
+ * translated (D2 spec).
+ *
+ * Three base templates that sit on the Curitiba cityscape background.
+ * 1920×1080 base, scaled via Math.min(w/1920, h/1080).
+ */
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import PageHeader from '../../../components/docs/PageHeader.astro';
+import ComponentPreview from '../../../components/preview/ComponentPreview.astro';
+import PreviewSpec from '../../../components/preview/PreviewSpec.astro';
+import { getImage } from 'astro:assets';
+import urbsDsBg from '../../../assets/urbs-ds-bg.webp';
+
+// Astro optimizes once at build, returns a hashed webp under /_astro/.
+// 640w covers the card thumbnails (160px tall, ~max 720px wide).
+const bgImage = await getImage({ src: urbsDsBg, format: 'webp', width: 640, quality: 80 });
+---
+
+<DocsLayout
+  title="Layouts de tela"
+  description="Templates de layout base (split, centered, dark) que compõem todas as telas do kiosk URBS."
+>
+  <PageHeader
+    breadcrumb={[
+      { label: 'Início', href: '/pt-br/' },
+      { label: 'Recursos' },
+      { label: 'Layouts' },
+    ]}
+    eyebrow="Recursos"
+    title="Layouts de tela"
+  >
+    <Fragment slot="lede">
+      Três templates base assentam sobre o fundo com a paisagem urbana de Curitiba. O <span class="font-mono">split-layout</span> e o <span class="font-mono">centered-layout</span> empilham painéis brancos semitransparentes sobre o bg (a cidade transparece a 8%); o <span class="font-mono">dark-layout</span> usa a mesma imagem sob um overlay navy sólido com 98% de opacidade. Base de 1920×1080, escalada via <span class="font-mono">Math.min(w/1920, h/1080)</span>. Idle timeout: 30s dev / 3min prod.
+    </Fragment>
+  </PageHeader>
+
+  <div class="mt-10 space-y-6">
+    {/* split-layout */}
+    <ComponentPreview title="split-layout" caption="branco à esquerda · navy à direita" variant="light" noStageReset>
+      <div
+        class="flex h-40 overflow-hidden rounded-xl border border-border bg-cover bg-center"
+        style={`background-image:url(${bgImage.src})`}
+      >
+        <div class="flex flex-1 flex-col items-center justify-center gap-1 bg-white/[0.92] text-[13px] font-semibold text-wordmark">
+          ESQUERDA: branco
+          <div class="font-mono text-xs text-fg-subtle">rgba(255,255,255,0.92)</div>
+          <div class="text-xs">padding de 64px</div>
+        </div>
+        <div class="relative flex flex-1 flex-col items-center justify-center gap-1 text-[13px] font-semibold text-white/75">
+          <div class="pointer-events-none absolute inset-0 bg-dark-overlay"></div>
+          <div class="relative z-10">DIREITA: navy escuro</div>
+          <div class="relative z-10 font-mono text-xs text-white/55">rgba(28,42,58,0.98)</div>
+          <div class="relative z-10 text-xs">overlay sólido 0.98</div>
+        </div>
+      </div>
+
+      <PreviewSpec slot="specs" label="Classe CSS" value=".split-layout" />
+      <PreviewSpec slot="specs" label="Tint esquerdo" value="rgba(255,255,255,0.92)" />
+      <PreviewSpec slot="specs" label="Tint direito" value="rgba(28,42,58,0.98)" />
+      <PreviewSpec slot="specs" label="Usado por" value="ValueSelection · CashInstructions · CardPayment · BanknoteDeposit" />
+    </ComponentPreview>
+
+    {/* centered-layout */}
+    <ComponentPreview title="centered-layout" caption="branco em largura total" variant="light" noStageReset>
+      <div
+        class="flex h-40 overflow-hidden rounded-xl border border-border bg-cover bg-center"
+        style={`background-image:url(${bgImage.src})`}
+      >
+        <div class="flex flex-1 flex-col items-center justify-center gap-1 bg-white/[0.92] text-[13px] font-semibold text-wordmark">
+          Branco em largura total
+          <div class="font-mono text-xs text-fg-subtle">rgba(255,255,255,0.92)</div>
+          <div class="text-xs">flex centered</div>
+        </div>
+      </div>
+
+      <PreviewSpec slot="specs" label="Classe CSS" value=".centered-layout" />
+      <PreviewSpec slot="specs" label="Tint" value="rgba(255,255,255,0.92)" />
+      <PreviewSpec slot="specs" label="Alinhamento" value="flex centered" />
+      <PreviewSpec slot="specs" label="Usado por" value="HomeBalance · PaymentMethod · Confirmation · Processing" />
+    </ComponentPreview>
+
+    {/* dark-layout */}
+    <ComponentPreview title="dark-layout" caption="navy 0.98 em largura total" variant="light" noStageReset>
+      <div
+        class="relative flex h-40 overflow-hidden rounded-xl border border-border bg-cover bg-center"
+        style={`background-image:url(${bgImage.src})`}
+      >
+        <div class="pointer-events-none absolute inset-0 bg-dark-overlay"></div>
+        <div class="relative z-10 flex flex-1 flex-col items-center justify-center gap-1 text-[13px] font-semibold text-white/75">
+          Navy escuro em largura total
+          <div class="font-mono text-xs text-white/55">rgba(28,42,58,0.98)</div>
+          <div class="text-xs">flex centered · overlay sólido 0.98</div>
+        </div>
+      </div>
+
+      <PreviewSpec slot="specs" label="Classe CSS" value=".dark-layout" />
+      <PreviewSpec slot="specs" label="Tint do overlay" value="rgba(28,42,58,0.98)" />
+      <PreviewSpec slot="specs" label="Alinhamento" value="flex centered" />
+      <PreviewSpec slot="specs" label="Usado por" value="ScreenSaver · ExitRemoveCard" />
+    </ComponentPreview>
+
+    {/* Scaling & viewport */}
+    <ComponentPreview title="Escala & viewport" caption="Preenchimento Math.min, preserva a proporção" variant="light" noStageReset>
+      <div class="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
+        <div class="flex gap-3">
+          <div class="font-semibold text-fg">Base</div>
+          <div class="font-mono text-fg-muted">1920 × 1080px</div>
+        </div>
+        <div class="flex gap-3">
+          <div class="font-semibold text-fg">Escala</div>
+          <code class="rounded bg-accent/10 px-1.5 py-0.5 font-mono text-xs text-accent-text">Math.min(w/1920, h/1080)</code>
+        </div>
+        <div class="flex gap-3">
+          <div class="font-semibold text-fg">Imagem de BG</div>
+          <code class="rounded bg-accent/10 px-1.5 py-0.5 font-mono text-xs text-accent-text">urbs-ds-bg.webp</code>
+        </div>
+        <div class="flex gap-3">
+          <div class="font-semibold text-fg">TopBar</div>
+          <code class="rounded bg-accent/10 px-1.5 py-0.5 font-mono text-xs text-accent-text">position:fixed</code>
+        </div>
+        <div class="flex gap-3">
+          <div class="font-semibold text-fg">Padding</div>
+          <code class="rounded bg-accent/10 px-1.5 py-0.5 font-mono text-xs text-accent-text">64px all sides</code>
+        </div>
+      </div>
+
+      <PreviewSpec slot="specs" label="Proporção" value="16 : 9" />
+      <PreviewSpec slot="specs" label="Idle timeout" value="30s dev · 3min prod" />
+      <PreviewSpec slot="specs" label="Fonte do BG" value="BRT de Curitiba (Pexels, Abner Lobo)" />
+      <PreviewSpec slot="specs" label="Pipeline de imagem" value="Astro Image · webp Q80" />
+    </ComponentPreview>
+  </div>
+</DocsLayout>

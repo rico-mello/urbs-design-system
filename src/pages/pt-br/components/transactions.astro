@@ -1,0 +1,65 @@
+---
+/**
+ * Components · Transaction Feed (PT-BR)
+ *
+ * Faithful translation of /components/transactions — same structure,
+ * same demo, PT copy. Token names, monetary values and the demo's
+ * source-mirrored labels are never translated (D2 spec).
+ *
+ * Live banknote log on dark panel. Items show icon (green check),
+ * label, and amount. Max 6 visible, animated entry from top.
+ */
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import PageHeader from '../../../components/docs/PageHeader.astro';
+import ComponentPreview from '../../../components/preview/ComponentPreview.astro';
+import PreviewSpec from '../../../components/preview/PreviewSpec.astro';
+import KioskIcon from '../../../components/icons/KioskIcon.astro';
+---
+
+<DocsLayout
+  title="Feed de Transações"
+  description="Feed de cédulas ao vivo no painel dark da tela BanknoteDeposit."
+>
+  <PageHeader
+    breadcrumb={[
+      { label: 'Início', href: '/pt-br/' },
+      { label: 'Componentes' },
+      { label: 'Feed de Transações' },
+    ]}
+    eyebrow="Componentes"
+    title="Feed de Transações"
+    lede="Log de cédulas ao vivo sobre painel dark. Os itens mostram ícone (check verde), rótulo e valor. Máx. 6 visíveis, entrada animada a partir do topo."
+  />
+
+  <div class="mt-8">
+    <ComponentPreview
+      title="Itens de transação"
+      caption="Fundo dark · máx. 6 visíveis"
+      variant="dark"
+    >
+      <div class="flex flex-col gap-1.5">
+        {[
+          { val: '50,00' },
+          { val: '20,00' },
+          { val: '10,00' },
+        ].map(tx => (
+          <div class="flex max-w-[420px] items-center gap-3 rounded-lg border border-on-dark-border bg-on-dark-surface-strong px-4 py-2.5">
+            <span class="text-primary">
+              <KioskIcon name="circle-check" size={14} />
+            </span>
+            <span class="flex-1 text-sm text-on-dark-text-strong">Banknote accepted</span>
+            <span class="text-[15px] font-bold text-primary">+R$ {tx.val}</span>
+          </div>
+        ))}
+      </div>
+
+      <PreviewSpec slot="specs" label="BG do item" value="--color-on-dark-surface-strong" />
+      <PreviewSpec slot="specs" label="Borda do item" value="1px · --color-on-dark-border" />
+      <PreviewSpec slot="specs" label="Texto do item" value="--color-on-dark-text-strong" />
+      <PreviewSpec slot="specs" label="Radius do item" value="--radius-sm · 8px" />
+      <PreviewSpec slot="specs" label="Ícone" value="circle-check · --color-primary · 14px" />
+      <PreviewSpec slot="specs" label="Cor do valor" value="--color-primary · fw:700" />
+      <PreviewSpec slot="specs" label="Animação" value="y: -10→0, opacity 0→1" />
+    </ComponentPreview>
+  </div>
+</DocsLayout>

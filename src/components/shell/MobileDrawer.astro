@@ -7,8 +7,13 @@
  * closed by backdrop click, close button, Escape key, link click, or
  * resize to desktop.
  */
-import { nav } from '../../config/nav.ts';
+import { getNav } from '../../config/nav.ts';
 import IconClose from '../icons/IconClose.astro';
+import { resolveLocale, useTranslations, PORTFOLIO_URL } from '../../i18n/ui';
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const nav = getNav(locale);
 
 const norm = (p: string) => (p.length > 1 && p.endsWith('/') ? p.slice(0, -1) : p);
 
@@ -47,14 +52,14 @@ function isActivePath(href: string): boolean {
     data-open="false"
     role="dialog"
     aria-modal="true"
-    aria-label="Navigation menu"
+    aria-label={t('drawer.nav')}
   >
     <div class="flex h-[var(--header-h)] items-center justify-between border-b border-border px-4">
-      <span class="text-sm font-semibold text-fg">Menu</span>
+      <span class="text-sm font-semibold text-fg">{t('drawer.menu')}</span>
       <button
         id="mobile-drawer-close"
         type="button"
-        aria-label="Close menu"
+        aria-label={t('drawer.close')}
         class="inline-flex h-9 w-9 items-center justify-center rounded-md text-fg-muted transition-colors hover:bg-surface-sunken hover:text-fg"
       >
         <IconClose size={18} />
@@ -95,10 +100,10 @@ function isActivePath(href: string): boolean {
       {/* Author byline — mirrors the desktop TopBar pill */}
       <div class="mt-2 border-t border-border px-2 pt-4">
         <a
-          href="https://ricomello.design"
+          href={PORTFOLIO_URL[locale]}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Author portfolio (opens new tab)"
+          aria-label={t('topbar.portfolio')}
           class="inline-flex min-h-[44px] items-center rounded-md border border-border bg-surface px-3 text-sm font-medium text-fg-muted transition-colors hover:border-accent/40 hover:bg-accent/5 hover:text-accent-text"
         >
           Rico Mello

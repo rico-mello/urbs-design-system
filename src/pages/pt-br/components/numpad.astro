@@ -1,0 +1,62 @@
+---
+/**
+ * Components · Numpad (PT-BR)
+ *
+ * Faithful translation of /components/numpad — same structure, same
+ * demo component, PT copy. Token names, hex values and code are never
+ * translated (D2 spec).
+ *
+ * Right panel of the ValueSelection screen. Ticket preset rows + 3×4
+ * numpad on dark panel background. Keys have subtle white borders;
+ * delete key in red.
+ */
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import PageHeader from '../../../components/docs/PageHeader.astro';
+import ComponentPreview from '../../../components/preview/ComponentPreview.astro';
+import PreviewSpec from '../../../components/preview/PreviewSpec.astro';
+import InteractiveNumpadDemo from '../../../components/preview/InteractiveNumpadDemo.astro';
+---
+
+<DocsLayout
+  title="Numpad"
+  description="Linhas de presets de passagem + teclado numérico 3×4 em produção na tela ValueSelection do kiosk URBS."
+>
+  <PageHeader
+    breadcrumb={[
+      { label: 'Início', href: '/pt-br/' },
+      { label: 'Componentes' },
+      { label: 'Numpad' },
+    ]}
+    eyebrow="Componentes"
+    title="Numpad + Presets de Passagem"
+  >
+    <Fragment slot="lede">
+      Painel direito da tela ValueSelection. Linhas de presets de passagem + numpad 3×4 sobre fundo de painel escuro (<span class="font-mono">--color-dark-overlay</span>). Teclas com bordas brancas sutis; tecla de apagar em vermelho. Layout de largura total.
+    </Fragment>
+  </PageHeader>
+
+  <div class="mt-8">
+    <ComponentPreview
+      title="ValueSelection · painel direito (dark)"
+      caption="Presets de passagem + numpad como no app real"
+      variant="dark"
+    >
+      <InteractiveNumpadDemo />
+
+      <PreviewSpec slot="specs" label="Experimente" value="clique + teclas de seta" />
+
+      <PreviewSpec slot="specs" label="Altura da tecla" value="56px" />
+      <PreviewSpec slot="specs" label="Fundo da tecla" value="--color-numpad-key" />
+      <PreviewSpec slot="specs" label="Borda da tecla" value="--color-numpad-key-border" />
+      <PreviewSpec slot="specs" label="Radius da tecla" value="8px" />
+      <PreviewSpec slot="specs" label="Fonte da tecla" value="22px w500 #FFFFFF" />
+      <PreviewSpec slot="specs" label="Fundo do delete" value="--color-numpad-delete" />
+      <PreviewSpec slot="specs" label="Borda do delete" value="--color-numpad-delete-border" />
+      <PreviewSpec slot="specs" label="Gap do grid" value="8px" />
+      <PreviewSpec slot="specs" label="Fundo do preset default" value="--color-numpad-key" />
+      <PreviewSpec slot="specs" label="Fundo do preset selected" value="--color-numpad-preset-selected" />
+      <PreviewSpec slot="specs" label="Borda do preset selected" value="--color-numpad-preset-selected-border" />
+      <PreviewSpec slot="specs" label="Preço do preset" value="--color-primary" />
+    </ComponentPreview>
+  </div>
+</DocsLayout>

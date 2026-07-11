@@ -1,0 +1,57 @@
+---
+/**
+ * Resources · Exportação de Tokens (PT-BR)
+ *
+ * Faithful translation of /resources/tokens — same structure, same
+ * data sources, PT copy. Token names, hex values and code are never
+ * translated (D2 spec).
+ *
+ * Style Dictionary–compatible JSON and CSS custom properties.
+ * Values match the production app 1:1.
+ */
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import PageHeader from '../../../components/docs/PageHeader.astro';
+import CodeBlock from '../../../components/docs/CodeBlock.astro';
+import { getTokens, styleDictionaryJSON, cssVarsSnippet } from '../../../lib/tokens';
+
+const tokens = getTokens();
+const tokensJSON = styleDictionaryJSON(tokens);
+const tokensCSS = cssVarsSnippet(tokens);
+---
+
+<DocsLayout
+  title="Exportação de Tokens"
+  description="JSON do Style Dictionary e CSS custom properties para os design tokens da URBS."
+>
+  <PageHeader
+    breadcrumb={[
+      { label: 'Início', href: '/pt-br/' },
+      { label: 'Recursos' },
+      { label: 'Exportação de Tokens' },
+    ]}
+    eyebrow="Recursos"
+    title="Exportação de Tokens"
+  >
+    <Fragment slot="lede">
+      JSON compatível com o Style Dictionary e CSS custom properties. Todos os valores correspondem ao app de produção (<a href="https://urbs-card-recharge-totem.vercel.app" target="_blank" rel="noopener noreferrer" class="font-medium text-accent-text hover:underline">urbs-card-recharge-totem.vercel.app</a>).
+    </Fragment>
+  </PageHeader>
+
+  <div class="mt-8 space-y-6">
+    <div>
+      <div class="mb-3 text-sm font-bold text-fg">JSON do Style Dictionary</div>
+      <CodeBlock code={tokensJSON} label="Copiar JSON do Style Dictionary" />
+    </div>
+
+    <div>
+      <div class="mb-3 text-sm font-bold text-fg">CSS custom properties</div>
+      <CodeBlock code={tokensCSS} label="Copiar CSS custom properties" />
+    </div>
+
+    <p class="text-sm text-fg-muted">
+      Fonte da verdade:
+      <a href="https://github.com/rico-mello/urbs-design-system" target="_blank" rel="noopener noreferrer" class="ml-1 font-medium text-accent-text hover:underline">rico-mello/urbs-design-system</a>
+      → <code class="mx-1 rounded bg-surface-sunken px-1 py-0.5 font-mono text-xs">src/styles/tokens.css</code>
+    </p>
+  </div>
+</DocsLayout>

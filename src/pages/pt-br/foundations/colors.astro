@@ -1,0 +1,281 @@
+---
+/**
+ * Foundations · Cores (PT-BR)
+ *
+ * Faithful translation of /foundations/colors — same structure, same
+ * data sources, PT copy. Token names, hex values and code are never
+ * translated (D2 spec).
+ *
+ * Three-layer token architecture: primitive (raw hex) → semantic
+ * (meaning aliases) → component (role-based brand & feedback).
+ */
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import PageHeader from '../../../components/docs/PageHeader.astro';
+import ComponentPreview from '../../../components/preview/ComponentPreview.astro';
+import PreviewSpec from '../../../components/preview/PreviewSpec.astro';
+import ColorTile from '../../../components/docs/ColorTile.astro';
+import {
+  primitive,
+  semantic,
+  component,
+  numpadTints,
+  onDarkTints,
+  onDarkRecessTints,
+  successTints,
+  accentTints,
+  feedbackTints,
+} from '../../../lib/foundation-data';
+---
+
+<DocsLayout
+  title="Cores"
+  description="Arquitetura de tokens de cor em três camadas para o Totem de Recarga do Cartão URBS: camadas primitive, semantic e component."
+>
+  <PageHeader
+    breadcrumb={[
+      { label: 'Início', href: '/pt-br/' },
+      { label: 'Foundations' },
+      { label: 'Cores' },
+    ]}
+    eyebrow="Foundation"
+    title="Cores"
+    lede="Arquitetura de tokens em três camadas: valores hex brutos → papéis semânticos → atribuições específicas por componente. Fundo claro com primary green (#2ECE78) e accent teal (#00B4AE)."
+  />
+
+  {/* ───── Primitive ───── */}
+  <div class="mt-10">
+    <ComponentPreview title="Primitive" caption="Camada 1 · hex bruto · nunca usado diretamente em componentes" variant="light" noStageReset>
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        {primitive.map((c) => (
+          <ColorTile
+            swatch={c.hex}
+            name={c.name}
+            meta={c.hex}
+            role={c.rolePt}
+            copyValue={c.hex}
+          />
+        ))}
+      </div>
+
+      <PreviewSpec slot="specs" label="Camada" value="1 · Primitive" />
+      <PreviewSpec slot="specs" label="Total" value={`${primitive.length} valores brutos`} />
+      <PreviewSpec slot="specs" label="Formato" value="Hex (sRGB)" />
+      <PreviewSpec slot="specs" label="Definido em" value="tokens.css :root" />
+    </ComponentPreview>
+  </div>
+
+  {/* ───── Semantic ───── */}
+  <div class="mt-8">
+    <ComponentPreview title="Semantic" caption="Camada 2 · aliases de significado · use estes em layouts" variant="light" noStageReset>
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        {semantic.map((c) => (
+          <ColorTile
+            swatch={`var(${c.cssVar})`}
+            name={c.name}
+            meta={c.cssVar}
+            role={c.rolePt}
+            copyValue={`var(${c.cssVar})`}
+          />
+        ))}
+      </div>
+
+      <PreviewSpec slot="specs" label="Camada" value="2 · Semantic" />
+      <PreviewSpec slot="specs" label="Total" value={`${semantic.length} aliases`} />
+      <PreviewSpec slot="specs" label="Formato" value="var(--color-*)" />
+      <PreviewSpec slot="specs" label="Dark mode" value="Inverte nesta camada" />
+    </ComponentPreview>
+  </div>
+
+  {/* ───── Component ───── */}
+  <div class="mt-8">
+    <ComponentPreview title="Component" caption="Camada 3 · baseado em papéis · usado dentro dos estilos de componente" variant="light" noStageReset>
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        {component.map((c) => (
+          <ColorTile
+            swatch={`var(${c.cssVar})`}
+            name={c.name}
+            role={c.rolePt}
+            copyValue={`var(${c.cssVar})`}
+          />
+        ))}
+      </div>
+
+      <PreviewSpec slot="specs" label="Camada" value="3 · Component" />
+      <PreviewSpec slot="specs" label="Total" value={`${component.length} tokens`} />
+      <PreviewSpec slot="specs" label="Formato" value="var(--color-*)" />
+      <PreviewSpec slot="specs" label="Inclui" value="Preenchimentos de marca, estados de feedback" />
+    </ComponentPreview>
+  </div>
+
+  {/* ───── Tints Translúcidos — Camada 3 do kiosk ───── */}
+  <div class="mt-8">
+    <ComponentPreview
+      title="Tints Translúcidos"
+      caption="Camada 3 · específico do kiosk · semitransparente"
+      variant="light"
+      noStageReset
+    >
+      <div class="space-y-8">
+        {/* Numpad — tints verdes/vermelhos sobre o overlay escuro */}
+        <div>
+          <div class="mb-3 text-xs font-semibold uppercase tracking-eyebrow text-accent-text">Numpad</div>
+          <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {numpadTints.map((t) => (
+              <ColorTile
+                swatch={`var(${t.cssVar})`}
+                swatchBase="var(--color-dark-panel)"
+                name={t.name}
+                meta={t.alpha}
+                role={t.rolePt}
+                copyValue={`var(${t.cssVar})`}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Superfícies on-dark — tints brancos sobre o painel escuro */}
+        <div>
+          <div class="mb-3 text-xs font-semibold uppercase tracking-eyebrow text-accent-text">Surfaces on-dark</div>
+          <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {onDarkTints.map((t) => (
+              <ColorTile
+                swatch={`var(${t.cssVar})`}
+                swatchBase="var(--color-dark-panel)"
+                name={t.name}
+                meta={t.alpha}
+                role={t.rolePt}
+                copyValue={`var(${t.cssVar})`}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Recess + shadow on-dark — tints pretos sobre o painel escuro */}
+        <div>
+          <div class="mb-3 text-xs font-semibold uppercase tracking-eyebrow text-accent-text">Tints de recess & shadow</div>
+          <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {onDarkRecessTints.map((t) => (
+              <ColorTile
+                swatch={`var(${t.cssVar})`}
+                swatchBase="var(--color-dark-panel)"
+                name={t.name}
+                meta={t.alpha}
+                role={t.rolePt}
+                copyValue={`var(${t.cssVar})`}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Success — tints do verde da marca sobre superfície clara */}
+        <div>
+          <div class="mb-3 text-xs font-semibold uppercase tracking-eyebrow text-accent-text">Tints de success</div>
+          <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {successTints.map((t) => (
+              <ColorTile
+                swatch={`var(${t.cssVar})`}
+                swatchBase="var(--color-surface)"
+                name={t.name}
+                meta={t.alpha}
+                role={t.rolePt}
+                copyValue={`var(${t.cssVar})`}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Accent — tints do teal da marca sobre superfície clara */}
+        <div>
+          <div class="mb-3 text-xs font-semibold uppercase tracking-eyebrow text-accent-text">Tints de accent</div>
+          <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {accentTints.map((t) => (
+              <ColorTile
+                swatch={`var(${t.cssVar})`}
+                swatchBase="var(--color-surface)"
+                name={t.name}
+                meta={t.alpha}
+                role={t.rolePt}
+                copyValue={`var(${t.cssVar})`}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Feedback — tints de error + warning sobre superfície clara */}
+        <div>
+          <div class="mb-3 text-xs font-semibold uppercase tracking-eyebrow text-accent-text">Tints de feedback</div>
+          <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {feedbackTints.map((t) => (
+              <ColorTile
+                swatch={`var(${t.cssVar})`}
+                swatchBase="var(--color-surface)"
+                name={t.name}
+                meta={t.alpha}
+                role={t.rolePt}
+                copyValue={`var(${t.cssVar})`}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <PreviewSpec slot="specs" label="Camada" value="3 · Específico do kiosk" />
+      <PreviewSpec slot="specs" label="Total" value={`${numpadTints.length + onDarkTints.length + onDarkRecessTints.length + successTints.length + accentTints.length + feedbackTints.length} tokens · 6 famílias`} />
+      <PreviewSpec slot="specs" label="Nomenclatura" value="Por intenção, não por número de alpha" />
+      <PreviewSpec slot="specs" label="Referência" value="A Regra Semantic-Alpha (DESIGN.md)" />
+    </ComponentPreview>
+  </div>
+</DocsLayout>
+
+<script>
+  // Single delegated handler for every <ColorTile> on the page. Re-attaches
+  // on Astro view-transition (astro:page-load); the bound flag prevents
+  // double-binding when the script runs again on the same DOM.
+  function initColorTiles() {
+    const tiles = document.querySelectorAll<HTMLButtonElement>('[data-color-copy]');
+
+    async function copy(btn: HTMLButtonElement) {
+      const value = btn.dataset.colorCopy ?? '';
+      const badge = btn.querySelector<HTMLElement>('[data-copy-badge]');
+
+      try {
+        await navigator.clipboard.writeText(value);
+      } catch {
+        // Fallback for non-secure contexts (file://, local http) where
+        // navigator.clipboard is unavailable. Same pattern as CodeBlock.
+        const ta = document.createElement('textarea');
+        ta.value = value;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'absolute';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } finally {
+          document.body.removeChild(ta);
+        }
+      }
+
+      if (!badge) return;
+      // Toggle data-visible — CSS in the component drives the
+      // opacity + scale + blur enter (Jakub icon-swap recipe).
+      badge.setAttribute('data-visible', 'true');
+      const prev = badge.dataset.resetTimer;
+      if (prev) window.clearTimeout(Number(prev));
+      const next = window.setTimeout(() => {
+        badge.setAttribute('data-visible', 'false');
+      }, 1200);
+      badge.dataset.resetTimer = String(next);
+    }
+
+    tiles.forEach((btn) => {
+      if (btn.dataset.colorCopyBound === '1') return;
+      btn.dataset.colorCopyBound = '1';
+      btn.addEventListener('click', () => copy(btn));
+    });
+  }
+
+  initColorTiles();
+  document.addEventListener('astro:page-load', initColorTiles);
+</script>

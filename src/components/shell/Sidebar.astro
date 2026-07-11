@@ -11,7 +11,12 @@
  * Items are rendered with `data-href` so the script can find them by
  * full href, and `data-section` (anchor only) for scroll-spy targeting.
  */
-import { nav } from '../../config/nav.ts';
+import { getNav } from '../../config/nav.ts';
+import { resolveLocale, useTranslations } from '../../i18n/ui';
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const nav = getNav(locale);
 
 // Normalize trailing slash so "/foundations/colors" and
 // "/foundations/colors/" compare equal regardless of Astro's
@@ -33,7 +38,7 @@ function isActivePath(href: string): boolean {
   transition:persist="docs-sidebar"
   class="hidden border-r border-border bg-surface lg:block"
   style="width: var(--sidebar-w)"
-  aria-label="Main navigation"
+  aria-label={t('sidebar.nav')}
 >
   <nav
     id="sidebar-nav"

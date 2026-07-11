@@ -1,0 +1,167 @@
+---
+/**
+ * URBS Design System — Landing (PT-BR)
+ *
+ * Faithful translation of / (Onda B3 landing) — same structure, same
+ * nav-card data, PT copy. Token names, technical spec strings and code
+ * are never translated (D2 spec).
+ *
+ * Hero + 3 nav cards. Every other surface moved to dedicated routes:
+ *   /foundations/* (B1) · /components/* (B2) · /resources/* (B3).
+ */
+import { Image } from 'astro:assets';
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import urbsDsBg from '../../assets/urbs-ds-bg.webp';
+
+// ────── Landing nav cards ──────
+// Each card is a container (not a link) — the pills inside are the
+// real navigation targets. There's no per-group overview page yet, so
+// a card-level href would have to point at one arbitrary first child.
+// Shipping false affordance is worse than no affordance. The "Open:"
+// connector primes the pill list as the action surface.
+const navCards = [
+  {
+    label: 'Foundation',
+    title: 'Foundations',
+    description: 'Tokens, escalas e primitivos. Abrir:',
+    items: [
+      { label: 'Cores',        href: '/pt-br/foundations/colors' },
+      { label: 'Tipografia',   href: '/pt-br/foundations/typography' },
+      { label: 'Espaçamento',  href: '/pt-br/foundations/spacing' },
+      { label: 'Radius',       href: '/pt-br/foundations/radius' },
+      { label: 'Sombras',      href: '/pt-br/foundations/shadows' },
+      { label: 'Iconografia',  href: '/pt-br/foundations/iconography' },
+    ],
+  },
+  {
+    label: 'Biblioteca',
+    title: 'Componentes',
+    description: 'Componentes do kiosk entregues 1:1 com a produção. Abrir:',
+    items: [
+      { label: 'Botões',             href: '/pt-br/components/buttons' },
+      { label: 'TopBar',             href: '/pt-br/components/topbar' },
+      { label: 'Balance Pill',       href: '/pt-br/components/balance-pill' },
+      { label: 'Cards',              href: '/pt-br/components/cards' },
+      { label: 'Numpad',             href: '/pt-br/components/numpad' },
+      { label: 'Processing',         href: '/pt-br/components/processing' },
+      { label: 'Feed de Transações', href: '/pt-br/components/transactions' },
+      { label: 'Idiomas',            href: '/pt-br/components/language' },
+    ],
+  },
+  {
+    label: 'Referência',
+    title: 'Recursos',
+    description: 'Templates de layout, metodologia, exportação de tokens e changelog. Abrir:',
+    items: [
+      { label: 'Layouts de tela',       href: '/pt-br/resources/layouts' },
+      { label: 'Exportação de tokens',  href: '/pt-br/resources/tokens' },
+      { label: 'Metodologia',           href: '/pt-br/resources/methodology' },
+      { label: 'Changelog',             href: '/pt-br/resources/changelog' },
+    ],
+  },
+];
+
+---
+
+<DocsLayout
+  title="URBS Design System"
+  description="Design system do Totem de Recarga do Cartão URBS: tokens, componentes e padrões."
+>
+  {/* ───────────────────────── Hero ───────────────────────── */}
+  <section id="overview" class="scroll-mt-24">
+    <span class="text-xs font-semibold uppercase tracking-eyebrow text-accent-text">
+      URBS · Curitiba
+    </span>
+    <h1 class="mt-3 text-display font-bold text-fg">
+      Recarga do Cartão URBS<br />
+      <span class="text-accent-text">Design System</span>
+    </h1>
+    <p class="mt-5 max-w-prose text-base text-fg-muted sm:text-lg">
+      Infraestrutura de serviço público para a cidade de Curitiba. Arquitetura
+      de tokens em três camadas para um kiosk touchscreen de 1920×1080 que
+      recarrega cartões de transporte na rede de ônibus BRT, documentada e
+      entregue 1:1 com o app de produção.
+    </p>
+
+    {/* ── Placa de espécime in situ ── */}
+    <figure class="mt-10 overflow-hidden rounded-2xl border border-border bg-surface">
+      <Image
+        src={urbsDsBg}
+        alt="Um ônibus urbano de Curitiba ao lado de uma estação-tubo, a icônica estação da rede de BRT da cidade"
+        widths={[400, 640, 960, 1280]}
+        sizes="(min-width: 1280px) 1040px, (min-width: 640px) 70vw, 92vw"
+        format="webp"
+        quality={80}
+        loading="eager"
+        fetchpriority="high"
+        class="block h-auto w-full"
+      />
+      <figcaption class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-t border-border px-5 py-4">
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-eyebrow text-accent-text">
+            In situ
+          </div>
+          <div class="mt-1 text-sm text-fg">
+            BRT de Curitiba · a rede que o totem atende
+          </div>
+          <div class="mt-1 text-xs text-fg-subtle">
+            Foto de
+            <a
+              href="https://www.pexels.com/pt-br/@abnerlobo/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="underline transition-colors hover:text-accent-text"
+            >Abner Lobo</a>
+            · Pexels
+          </div>
+        </div>
+        <div class="font-mono text-xs text-fg-subtle">
+          1920 × 1080 · WCAG 2.1 AA · PT / EN / ES
+        </div>
+      </figcaption>
+    </figure>
+
+    {/* ── Byline do autor ── */}
+    <p class="mt-6 text-sm text-fg-muted">
+      Projetado e construído por Rico Mello ·
+      <a
+        href="https://ricomello.design/pt/case-04-urbs-totem"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-semibold text-fg underline underline-offset-4 transition-colors hover:text-accent-text"
+      >Leia o case study estratégico ↗</a>
+    </p>
+  </section>
+
+  {/* ───────────────────────── Caminhos rápidos (nav cards) ───────────────────────── */}
+  <section class="mt-16 scroll-mt-24 border-t border-border pt-12">
+    <span class="text-xs font-semibold uppercase tracking-eyebrow text-accent-text">Explorar</span>
+    <h2 class="mt-2 text-3xl font-bold tracking-tight text-fg sm:text-4xl">Caminhos rápidos</h2>
+    <p class="mt-4 max-w-prose text-base text-fg-muted">
+      Comece por uma foundation, vá direto a um componente ou pegue a exportação de tokens.
+    </p>
+
+    <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+      {navCards.map((card) => (
+        <div class="flex flex-col rounded-xl border border-border bg-surface p-6">
+          <span class="text-xs font-semibold uppercase tracking-eyebrow text-accent-text">{card.label}</span>
+          <h3 class="mt-2 text-h2 font-bold text-fg">{card.title}</h3>
+          <p class="mt-3 text-sm text-fg-muted">{card.description}</p>
+          <ul class="mt-4 flex flex-wrap gap-1.5">
+            {card.items.map((it) => (
+              <li>
+                <a
+                  href={it.href}
+                  class="inline-flex items-center rounded-md border border-border px-2 py-0.5 text-xs text-fg-subtle transition-colors hover:border-accent/40 hover:bg-accent/5 hover:text-accent-text"
+                >
+                  {it.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+</DocsLayout>

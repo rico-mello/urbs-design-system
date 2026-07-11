@@ -1,0 +1,103 @@
+---
+/**
+ * Resources · Methodology (PT-BR)
+ *
+ * Faithful translation of /resources/methodology — same structure, same
+ * data shape, PT copy. Token/file identifiers, hex values and code are
+ * never translated (D2 spec). Repo-doc links keep their EN targets and
+ * carry an explicit "(EN)" label (D3: the .md docs stay English).
+ *
+ * Stub page summarizing the design-system principles. Full document
+ * lives at /design-system/METHODOLOGY.md and is the canonical source.
+ */
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import PageHeader from '../../../components/docs/PageHeader.astro';
+import IconGithub from '../../../components/icons/IconGithub.astro';
+
+const principles = [
+  {
+    label: 'Tokens em três camadas',
+    body: 'Primitive (hex bruto) → Semantic (aliases de significado) → Component (baseado em papéis). Os componentes consomem apenas tokens semantic / component, nunca primitives. Uma troca de tinta muda uma linha de token, não N componentes.',
+  },
+  {
+    label: 'Kiosk-truth',
+    body: 'O totem em produção é a fonte de verdade. O site do DS renderiza previews dentro de containers `[data-preview-stage]` que resetam as variáveis CSS de volta aos valores primitives do kiosk, mesmo quando o tema dos docs desloca cores para atender AA. O que você vê no preview é exatamente o que vai para produção.',
+  },
+  {
+    label: 'Exceções de AA, documentadas',
+    body: 'O verde da marca #2ECE78 mede 2.05:1 sobre fundos claros, abaixo do WCAG AA (4.5:1). Usado apenas em affordances não-textuais (preenchimentos de CTA, glyphs de success) onde o contraste é carregado pela cor de fill + stroke + label. A exceção é explícita, não silenciosa.',
+  },
+  {
+    label: 'Duas superfícies, um sistema',
+    body: 'Light (a maioria das telas) e dark (ScreenSaver / ExitRemoveCard / lado direito do split-panel) são cidadãos de primeira classe. Todo componente renderiza 1:1 nas duas. O padrão dark-overlay (rgba navy 98%) é sólido, não mix-blend, então os stacking contexts do framer-motion não o quebram.',
+  },
+  {
+    label: 'Sincronizar em vez de duplicar',
+    body: 'Os tokens são declarados uma única vez no `tokens.css` do DS e copiados para o app via `npm run sync-tokens`. O bloco `@theme inline` do app referencia as mesmas vars. Sem drift, sem duas fontes de verdade.',
+  },
+];
+---
+
+<DocsLayout
+  title="Metodologia"
+  description="Os cinco princípios que guiam o URBS Design System."
+>
+  <PageHeader
+    breadcrumb={[
+      { label: 'Início', href: '/pt-br/' },
+      { label: 'Recursos' },
+      { label: 'Metodologia' },
+    ]}
+    eyebrow="Recursos"
+    title="Metodologia"
+    lede="Os princípios por trás do URBS Design System, destilados. Cada um é a resposta a um trade-off real encontrado durante a entrega. O raciocínio completo fica no METHODOLOGY.md no GitHub."
+  />
+
+  <ol class="mt-10 flex flex-col gap-6">
+    {principles.map((p, i) => (
+      <li class="rounded-xl border border-border bg-surface p-6 transition-colors hover:border-accent/40">
+        <div class="flex items-baseline gap-3">
+          <span class="font-mono text-sm font-bold text-accent-text tabular-nums">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <h2 class="text-lg font-semibold text-fg sm:text-xl">{p.label}</h2>
+        </div>
+        <p class="mt-3 max-w-prose text-sm text-fg-muted sm:text-base">{p.body}</p>
+      </li>
+    ))}
+  </ol>
+
+  <aside class="mt-12 border-t border-border pt-8">
+    <div class="flex flex-col gap-3">
+      <a
+        href="https://ricomello.design/pt/case-04-urbs-totem"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 text-sm font-semibold text-fg underline underline-offset-4 transition-colors hover:text-accent-text"
+      >
+        Ler o case study estratégico ↗
+      </a>
+      <a
+        href="https://github.com/rico-mello/urbs-design-system/blob/main/METHODOLOGY.md"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 text-sm font-semibold text-fg underline underline-offset-4 transition-colors hover:text-accent-text"
+      >
+        <IconGithub size={16} />
+        Ler METHODOLOGY.md no GitHub (EN) →
+      </a>
+      <a
+        href="https://github.com/rico-mello/urbs-design-system/tree/main/process"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 text-sm font-semibold text-fg underline underline-offset-4 transition-colors hover:text-accent-text"
+      >
+        <IconGithub size={16} />
+        Explorar audits, debug reports e lessons-learned (EN) →
+      </a>
+    </div>
+    <p class="mt-3 max-w-prose text-sm text-fg-muted">
+      A narrativa estratégica (origem, créditos do time, decisões de design) fica no portfólio. O raciocínio detalhado e o modelo de contribuição ficam no repo. A trilha de auditoria (design critique, code reviews, debug reports, lessons learned) fica em <code class="rounded bg-accent/10 px-1.5 py-0.5 font-mono text-xs text-accent-text">/process</code>.
+    </p>
+  </aside>
+</DocsLayout>

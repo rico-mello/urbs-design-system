@@ -1,0 +1,107 @@
+---
+/**
+ * Components · Botões (PT-BR)
+ *
+ * Faithful translation of /components/buttons — same structure, same
+ * components, PT copy. Demo labels, token names and code are never
+ * translated (D2 spec).
+ *
+ * Three variants × three sizes. Primary green for affirmative actions,
+ * secondary for alternatives, ghost for lower emphasis.
+ */
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import PageHeader from '../../../components/docs/PageHeader.astro';
+import ComponentPreview from '../../../components/preview/ComponentPreview.astro';
+import PreviewSpec from '../../../components/preview/PreviewSpec.astro';
+import CTAButton from '../../../components/kiosk/CTAButton.astro';
+import KioskIcon from '../../../components/icons/KioskIcon.astro';
+import CodeBlock from '../../../components/docs/CodeBlock.astro';
+import PropsTable from '../../../components/docs/PropsTable.astro';
+import { ctaButtonUsagePt } from '../../../lib/usage-snippets';
+import { ctaButtonProps } from '../../../lib/component-props';
+---
+
+<DocsLayout
+  title="Botões"
+  description="Botões CTA para o Totem de Recarga do Cartão URBS: três variantes × três tamanhos."
+>
+  <PageHeader
+    breadcrumb={[
+      { label: 'Início', href: '/pt-br/' },
+      { label: 'Componentes' },
+      { label: 'Botões' },
+    ]}
+    eyebrow="Componentes"
+    title="Botões"
+  >
+    <Fragment slot="lede">
+      Três variantes × três tamanhos. Primary (verde <span class="font-mono">#2ECE78</span>) para ações afirmativas, secondary para alternativas, ghost para menor ênfase.
+    </Fragment>
+  </PageHeader>
+
+  {/* Variantes */}
+  <div class="mt-8">
+    <ComponentPreview title="Variantes" caption="Primary · Secondary · Ghost" variant="light">
+      <div class="flex flex-wrap items-center gap-4">
+        <CTAButton variant="primary" size="lg">
+          Primary
+          <KioskIcon slot="trailing" name="arrow-right" size={18} />
+        </CTAButton>
+        <CTAButton variant="secondary" size="lg">
+          <KioskIcon slot="leading" name="arrow-left" size={18} />
+          Secondary
+        </CTAButton>
+        <CTAButton variant="ghost" size="lg">Ghost</CTAButton>
+      </div>
+
+      <PreviewSpec slot="specs" label="Fundo do primary" value="#2ECE78" />
+      <PreviewSpec slot="specs" label="Cor do primary" value="#FFFFFF · fw:700" />
+      <PreviewSpec slot="specs" label="Borda do secondary" value="2px solid #C8CDD5" />
+      <PreviewSpec slot="specs" label="Borda do ghost" value="2px solid transparent" />
+      <PreviewSpec slot="specs" label="Radius" value="10–14px" />
+      <PreviewSpec slot="specs" label="Tamanho do ícone" value="18px · arrow-right / arrow-left" />
+    </ComponentPreview>
+  </div>
+
+  {/* Tamanhos */}
+  <div class="mt-6">
+    <ComponentPreview title="Tamanhos" caption="sm · md · lg" variant="light">
+      <div class="flex flex-wrap items-center gap-4">
+        <CTAButton variant="primary" size="sm">
+          Small · 44px
+          <KioskIcon slot="trailing" name="arrow-right" size={14} />
+        </CTAButton>
+        <CTAButton variant="primary" size="md">
+          Medium · 52px
+          <KioskIcon slot="trailing" name="arrow-right" size={16} />
+        </CTAButton>
+        <CTAButton variant="primary" size="lg">
+          Large · 60px
+          <KioskIcon slot="trailing" name="arrow-right" size={18} />
+        </CTAButton>
+      </div>
+
+      <PreviewSpec slot="specs" label="Altura sm" value="44px" />
+      <PreviewSpec slot="specs" label="Padding sm" value="0 20px" />
+      <PreviewSpec slot="specs" label="Fonte sm" value="14px / r:10" />
+      <PreviewSpec slot="specs" label="Altura md" value="52px" />
+      <PreviewSpec slot="specs" label="Padding md" value="0 28px" />
+      <PreviewSpec slot="specs" label="Fonte md" value="16px / r:12" />
+      <PreviewSpec slot="specs" label="Altura lg" value="60px" />
+      <PreviewSpec slot="specs" label="Padding lg" value="0 36px" />
+      <PreviewSpec slot="specs" label="Fonte lg" value="18px / r:14" />
+    </ComponentPreview>
+  </div>
+
+  {/* Uso */}
+  <div class="mt-8">
+    <div class="mb-3 text-sm font-bold text-fg">Uso</div>
+    <CodeBlock code={ctaButtonUsagePt} label="Copiar exemplo de uso" />
+  </div>
+
+  {/* Props */}
+  <div class="mt-6">
+    <div class="mb-3 text-sm font-bold text-fg">Props</div>
+    <PropsTable rows={ctaButtonProps} />
+  </div>
+</DocsLayout>

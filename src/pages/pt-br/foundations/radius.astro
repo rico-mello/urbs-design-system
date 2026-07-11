@@ -1,0 +1,79 @@
+---
+/**
+ * Foundations · Radius & Bordas (PT-BR)
+ *
+ * Faithful translation of /foundations/radius — same structure, same
+ * data sources, PT copy (borderWeights render notePt). Token names and
+ * values are never translated (D2 spec).
+ *
+ * Corner radius scale 6px → 16px. Border weights:
+ * 1px subtle · 1.5px balance · 2px interactive · 3px selected.
+ */
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import PageHeader from '../../../components/docs/PageHeader.astro';
+import ComponentPreview from '../../../components/preview/ComponentPreview.astro';
+import PreviewSpec from '../../../components/preview/PreviewSpec.astro';
+import { radii, borderWeights } from '../../../lib/foundation-data';
+---
+
+<DocsLayout
+  title="Radius & Bordas"
+  description="Escala de corner radius (6–16px) e pesos de borda semânticos para o kiosk URBS."
+>
+  <PageHeader
+    breadcrumb={[
+      { label: 'Início', href: '/pt-br/' },
+      { label: 'Foundations' },
+      { label: 'Radius & Bordas' },
+    ]}
+    eyebrow="Foundation"
+    title="Radius & Bordas"
+    lede="Escala de corner radius de 6px (o menor) a 16px (cards). Larguras de borda: 1px (subtle), 1.5px (balance pill), 2px (interactive), 3px (estado selected)."
+  />
+
+  <div class="mt-10">
+    <ComponentPreview title="Escala de radius" caption="xs · sm · md · lg · xl · 2xl · full" variant="light" noStageReset>
+      <div class="flex flex-wrap gap-6">
+        {radii.map((r) => (
+          <div class="flex flex-col items-center gap-2.5">
+            <div class="h-20 w-20 border-2 border-accent bg-accent/15" style={`border-radius:var(${r.cssVar})`}></div>
+            <div class="text-center">
+              <div class="text-xs font-bold text-fg">{r.token}</div>
+              <div class="mt-0.5 font-mono text-xs text-fg-subtle">{r.px === 999 ? 'pill' : `${r.px}px`}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <PreviewSpec slot="specs" label="Total" value={`${radii.length} passos`} />
+      <PreviewSpec slot="specs" label="Menor" value="xs · 6px" />
+      <PreviewSpec slot="specs" label="Maior" value="2xl · 16px" />
+      <PreviewSpec slot="specs" label="Full" value="999px (pill)" />
+    </ComponentPreview>
+  </div>
+
+  <div class="mt-8">
+    <ComponentPreview title="Pesos de borda" caption="subtle · balance · interactive · selected" variant="light" noStageReset>
+      <div class="flex flex-wrap gap-6">
+        {borderWeights.map((b) => (
+          <div class="flex flex-col items-center gap-2.5">
+            <div
+              class="h-20 w-20 rounded-xl bg-surface"
+              style={`border:${b.weight} solid var(--color-accent)`}
+            ></div>
+            <div class="text-center">
+              <div class="text-xs font-bold text-fg">{b.label}</div>
+              <div class="mt-0.5 font-mono text-xs text-fg-subtle">{b.weight}</div>
+              <div class="mt-0.5 text-xs text-fg-muted">{b.notePt}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <PreviewSpec slot="specs" label="Subtle" value="1px · contornos de card" />
+      <PreviewSpec slot="specs" label="Balance" value="1.5px · balance pill" />
+      <PreviewSpec slot="specs" label="Interactive" value="2px · botões, inputs" />
+      <PreviewSpec slot="specs" label="Selected" value="3px · estado selected do card" />
+    </ComponentPreview>
+  </div>
+</DocsLayout>

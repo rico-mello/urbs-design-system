@@ -13,6 +13,22 @@ import IconMenu from '../icons/IconMenu.astro';
 import IconGithub from '../icons/IconGithub.astro';
 import IconUrbsLogo from '../icons/IconUrbsLogo.astro';
 import ThemeToggle from './ThemeToggle.astro';
+import {
+  resolveLocale,
+  useTranslations,
+  localePath,
+  PORTFOLIO_URL,
+} from '../../i18n/ui';
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+
+// Language switcher targets: this page's counterpart in each locale.
+// data-astro-reload on the links forces a full-document navigation —
+// the sidebar is transition:persist'ed, so a soft view-transition swap
+// would carry the old locale's labels across languages.
+const enHref = localePath(Astro.url.pathname, 'en');
+const ptHref = localePath(Astro.url.pathname, 'pt-br');
 ---
 
 <header
@@ -24,7 +40,7 @@ import ThemeToggle from './ThemeToggle.astro';
     <button
       id="mobile-menu-toggle"
       type="button"
-      aria-label="Open menu"
+      aria-label={t('topbar.openMenu')}
       aria-controls="mobile-drawer"
       aria-expanded="false"
       class="inline-flex h-11 w-11 items-center justify-center rounded-md text-fg-muted transition-colors hover:bg-surface-sunken hover:text-fg lg:hidden"
@@ -36,9 +52,9 @@ import ThemeToggle from './ThemeToggle.astro';
          Color inherits via currentColor. The `text-wordmark` token maps to
          slate in light and aqua in dark (official URBS marks). -->
     <a
-      href="/"
+      href={localePath('/', locale)}
       class="-my-1.5 flex min-h-[44px] items-center gap-2.5 rounded-md py-1.5 pr-3 font-semibold tracking-tight text-wordmark transition-colors hover:opacity-80 sm:pr-1"
-      aria-label="URBS Design System: home"
+      aria-label={t('topbar.home')}
     >
       <IconUrbsLogo size={32} label="URBS" />
       <span class="hidden text-base sm:inline">Design&nbsp;System</span>
@@ -50,20 +66,62 @@ import ThemeToggle from './ThemeToggle.astro';
     <!-- Actions -->
     <div class="flex items-center gap-1">
       <a
-        href="https://ricomello.design"
+        href={PORTFOLIO_URL[locale]}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Author portfolio (opens new tab)"
+        aria-label={t('topbar.portfolio')}
         class="hidden h-9 items-center rounded-md border border-border bg-surface px-3 text-sm font-medium text-fg-muted transition-colors hover:border-accent/40 hover:bg-accent/5 hover:text-accent-text sm:inline-flex"
       >
         Rico Mello
       </a>
+
+      <!-- Language switcher — full-document links (see frontmatter note) -->
+      <nav
+        aria-label={t('topbar.languages')}
+        class="mx-1 inline-flex rounded-full border border-border bg-surface-sunken p-0.5 text-[11px] font-medium"
+      >
+        {/* Accessible names are locale-invariant by design: each target
+            language named in itself, code prefix keeps label-in-name. */}
+        <a
+          href={enHref}
+          data-astro-reload
+          hreflang="en"
+          lang="en"
+          aria-current={locale === 'en' ? 'true' : undefined}
+          aria-label="EN — English"
+          class:list={[
+            'inline-flex min-h-[44px] items-center rounded-full px-2.5 py-1 transition-colors sm:min-h-[28px]',
+            locale === 'en'
+              ? 'bg-surface text-fg shadow-xs'
+              : 'text-fg-muted hover:text-fg',
+          ]}
+        >
+          EN
+        </a>
+        <a
+          href={ptHref}
+          data-astro-reload
+          hreflang="pt-BR"
+          lang="pt-BR"
+          aria-current={locale === 'pt-br' ? 'true' : undefined}
+          aria-label="PT — Português (Brasil)"
+          class:list={[
+            'inline-flex min-h-[44px] items-center rounded-full px-2.5 py-1 transition-colors sm:min-h-[28px]',
+            locale === 'pt-br'
+              ? 'bg-surface text-fg shadow-xs'
+              : 'text-fg-muted hover:text-fg',
+          ]}
+        >
+          PT
+        </a>
+      </nav>
+
       <ThemeToggle />
       <a
         href="https://github.com/rico-mello/urbs-design-system"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="GitHub repository"
+        aria-label={t('topbar.github')}
         class="inline-flex h-11 w-11 items-center justify-center rounded-md text-fg-muted transition-colors hover:bg-surface-sunken hover:text-fg"
       >
         <IconGithub size={20} />

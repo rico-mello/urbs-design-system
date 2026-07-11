@@ -29,9 +29,13 @@ export interface Props {
   class?: string;
 }
 
+import { resolveLocale, useTranslations } from '../../i18n/ui';
+
+const t = useTranslations(resolveLocale(Astro.currentLocale));
+
 const {
   code,
-  label = 'Copy code',
+  label = t('codeblock.copyCode'),
   maxHeight = '300px',
   class: className = '',
 } = Astro.props;
@@ -67,7 +71,7 @@ const blockId = `codeblock-${Math.random().toString(36).slice(2, 8)}`;
         <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
         <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
       </svg>
-      Copy
+      {t('codeblock.copy')}
     </span>
 
     {/* Success state — check icon, hidden by default */}
@@ -85,7 +89,7 @@ const blockId = `codeblock-${Math.random().toString(36).slice(2, 8)}`;
       >
         <polyline points="20 6 9 17 4 12" />
       </svg>
-      Copied!
+      {t('codeblock.copied')}
     </span>
   </button>
 

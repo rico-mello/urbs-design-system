@@ -1,0 +1,82 @@
+---
+/**
+ * Components · Processing Steps (PT-BR)
+ *
+ * Faithful translation of /components/processing — same structure, same
+ * demo, PT copy. Token names, hex values, code identifiers and the demo's
+ * source-mirrored step labels are never translated (D2 spec).
+ *
+ * Four sequential steps with three visually distinct states: done
+ * (light green bg + green check), active (light teal bg + teal
+ * spinner), pending (white bg + gray dot + opacity 0.4).
+ */
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import PageHeader from '../../../components/docs/PageHeader.astro';
+import ComponentPreview from '../../../components/preview/ComponentPreview.astro';
+import PreviewSpec from '../../../components/preview/PreviewSpec.astro';
+import KioskIcon from '../../../components/icons/KioskIcon.astro';
+---
+
+<DocsLayout
+  title="Processing Steps"
+  description="Etapas sequenciais de progresso com estados done / active / pending para a tela Processing do kiosk URBS."
+>
+  <PageHeader
+    breadcrumb={[
+      { label: 'Início', href: '/pt-br/' },
+      { label: 'Componentes' },
+      { label: 'Processing' },
+    ]}
+    eyebrow="Componentes"
+    title="Processing Steps"
+  >
+    <Fragment slot="lede">
+      Quatro etapas sequenciais com três estados visualmente distintos: done (bg verde claro + check verde), active (bg teal claro + spinner teal), pending (bg branco + ponto cinza + opacity 0.4). Labels reais de <span class="font-mono">TotemContext.tsx</span>. Espelha <span class="font-mono">Processing.tsx</span> em produção.
+    </Fragment>
+  </PageHeader>
+
+  <div class="mt-8">
+    <ComponentPreview title="Estados da etapa" caption="Done · Active · Pending" variant="light">
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center gap-3 rounded-lg border border-success-border-faint bg-success-bg-faint px-5 py-2.5">
+          <span class="flex h-[22px] w-[22px] items-center justify-center text-primary">
+            <KioskIcon name="circle-check" size={16} />
+          </span>
+          <span class="text-[15px] text-primary">Verifying payment</span>
+        </div>
+        <div class="flex items-center gap-3 rounded-lg border border-success-border-faint bg-success-bg-faint px-5 py-2.5">
+          <span class="flex h-[22px] w-[22px] items-center justify-center text-primary">
+            <KioskIcon name="circle-check" size={16} />
+          </span>
+          <span class="text-[15px] text-primary">Connecting to URBS server</span>
+        </div>
+        <div class="flex items-center gap-3 rounded-lg border border-accent-border bg-accent-bg-faint px-5 py-2.5">
+          {/* Spinner uses --color-accent (kiosk teal #00B4AE) per
+              tokens.css:89-91 — accent is reserved for icons/decoration,
+              accent-text is the AA-shifted text variant. Production
+              `Processing.tsx:158` consumes the same token. */}
+          <span class="flex h-[22px] w-[22px] animate-spin items-center justify-center text-accent">
+            <KioskIcon name="spinner" size={16} />
+          </span>
+          <span class="text-[15px] font-semibold text-fg">Crediting balance to card</span>
+        </div>
+        <div class="flex items-center gap-3 rounded-lg border border-border bg-white px-5 py-2.5 opacity-40">
+          <span class="flex h-[22px] w-[22px] items-center justify-center text-fg-subtle">•</span>
+          <span class="text-[15px] text-fg-subtle">Finalizing transaction</span>
+        </div>
+      </div>
+
+      <PreviewSpec slot="specs" label="BG done" value="--color-success-bg-faint" />
+      <PreviewSpec slot="specs" label="Borda done" value="1px · --color-success-border-faint" />
+      <PreviewSpec slot="specs" label="BG active" value="--color-accent-bg-faint" />
+      <PreviewSpec slot="specs" label="Borda active" value="1px · --color-accent-border" />
+      <PreviewSpec slot="specs" label="BG pending" value="--color-surface · opacity 0.4" />
+      <PreviewSpec slot="specs" label="Borda pending" value="1px · --color-border" />
+      <PreviewSpec slot="specs" label="Padding" value="10px 20px" />
+      <PreviewSpec slot="specs" label="Radius" value="--radius-sm · 8px" />
+      <PreviewSpec slot="specs" label="Label" value="15px · active:600 / else:400" />
+      <PreviewSpec slot="specs" label="Spinner" value="--color-accent · #00B4AE" />
+      <PreviewSpec slot="specs" label="Ícones" value="circle-check · spinner · 16px" />
+    </ComponentPreview>
+  </div>
+</DocsLayout>

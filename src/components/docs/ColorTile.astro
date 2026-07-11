@@ -31,13 +31,17 @@ export interface Props {
   swatchBase?: string;
 }
 
+import { resolveLocale, useTranslations } from '../../i18n/ui';
+
 const { swatch, name, meta, role, copyValue, swatchBase } = Astro.props;
+
+const t = useTranslations(resolveLocale(Astro.currentLocale));
 ---
 
 <button
   type="button"
   data-color-copy={copyValue}
-  aria-label={`Copy ${copyValue}`}
+  aria-label={`${t('colortile.copy')} ${copyValue}`}
   class="group relative flex w-full cursor-pointer flex-col overflow-hidden rounded-xl border border-border bg-surface p-0 text-left transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-md"
 >
   <div
@@ -81,6 +85,6 @@ const { swatch, name, meta, role, copyValue, swatchBase } = Astro.props;
     >
       <polyline points="20 6 9 17 4 12" />
     </svg>
-    Copied
+    {t('colortile.copied')}
   </span>
 </button>

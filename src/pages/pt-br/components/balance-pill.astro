@@ -1,0 +1,93 @@
+---
+/**
+ * Components · Balance Pill (PT-BR)
+ *
+ * Faithful translation of /components/balance-pill — same structure,
+ * same demos, PT copy. Token names, hex values and code are never
+ * translated (D2 spec).
+ *
+ * TopBar indicator that appears once the user's card is read.
+ * OK (green) and Low (red, below R$ 4,70 — the ticket price).
+ */
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import PageHeader from '../../../components/docs/PageHeader.astro';
+import ComponentPreview from '../../../components/preview/ComponentPreview.astro';
+import PreviewSpec from '../../../components/preview/PreviewSpec.astro';
+import KioskBalancePill from '../../../components/kiosk/BalancePill.astro';
+import KioskIcon from '../../../components/icons/KioskIcon.astro';
+import CodeBlock from '../../../components/docs/CodeBlock.astro';
+import PropsTable from '../../../components/docs/PropsTable.astro';
+import { balancePillUsagePt } from '../../../lib/usage-snippets';
+import { balancePillProps } from '../../../lib/component-props';
+---
+
+<DocsLayout
+  title="Balance Pill"
+  description="Indicador de saldo na TopBar do kiosk URBS: estados OK / Low em superfícies light e dark."
+>
+  <PageHeader
+    breadcrumb={[
+      { label: 'Início', href: '/pt-br/' },
+      { label: 'Componentes' },
+      { label: 'Balance Pill' },
+    ]}
+    eyebrow="Componentes"
+    title="Balance Pill"
+  >
+    <Fragment slot="lede">
+      Indicador na TopBar que aparece assim que o cartão do usuário é lido. Dois estados de valor: <strong class="text-fg">OK</strong> (verde) e <strong class="text-fg">Low</strong> (vermelho, abaixo de R$&nbsp;4,70, o preço da passagem). Presente tanto nas telas light quanto nas telas de painel dark (onboarding, value-selection, screen-saver). Alterne o preview acima para comparar.
+    </Fragment>
+  </PageHeader>
+
+  <div class="mt-8">
+    <ComponentPreview
+      title="Estados de saldo"
+      caption="OK · Low"
+      variant="toggle"
+      defaultVariant="light"
+    >
+      <div slot="light" class="flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
+        <KioskBalancePill label="Balance" value="R$ 50,00" surface="light" state="ok" size="sm" />
+        <div class="inline-flex items-center gap-3">
+          <KioskBalancePill label="Balance" value="R$ 2,50" surface="light" state="low" size="sm" />
+          <div class="inline-flex items-center gap-1.5 text-error">
+            <KioskIcon name="triangle-exclamation" size={13} />
+            <span class="text-[13px] font-semibold">Low balance</span>
+          </div>
+        </div>
+      </div>
+
+      <div slot="dark" class="flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
+        <KioskBalancePill label="Balance" value="R$ 50,00" surface="dark" state="ok" size="sm" />
+        <div class="inline-flex items-center gap-3">
+          <KioskBalancePill label="Balance" value="R$ 2,50" surface="dark" state="low" size="sm" />
+          <div class="inline-flex items-center gap-1.5 text-error">
+            <KioskIcon name="triangle-exclamation" size={13} />
+            <span class="text-[13px] font-semibold">Low balance</span>
+          </div>
+        </div>
+      </div>
+
+      <PreviewSpec slot="specs" label="BG light" value="--color-surface · 95%" />
+      <PreviewSpec slot="specs" label="BG dark"  value="white · 6%" />
+      <PreviewSpec slot="specs" label="Borda light" value="1.5px · --color-border" />
+      <PreviewSpec slot="specs" label="Borda dark"  value="1.5px · white · 15%" />
+      <PreviewSpec slot="specs" label="Radius" value="--radius-md · 10px" />
+      <PreviewSpec slot="specs" label="Rótulo" value="11px · 500 · --color-text-secondary" />
+      <PreviewSpec slot="specs" label="Valor OK"  value="18px · 800 · --color-primary" />
+      <PreviewSpec slot="specs" label="Valor Low" value="18px · 800 · --color-error" />
+    </ComponentPreview>
+  </div>
+
+  {/* Uso */}
+  <div class="mt-8">
+    <div class="mb-3 text-sm font-bold text-fg">Uso</div>
+    <CodeBlock code={balancePillUsagePt} label="Copiar uso" />
+  </div>
+
+  {/* Props */}
+  <div class="mt-6">
+    <div class="mb-3 text-sm font-bold text-fg">Props</div>
+    <PropsTable rows={balancePillProps} />
+  </div>
+</DocsLayout>

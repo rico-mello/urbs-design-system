@@ -9,6 +9,7 @@
 import '../styles/globals.css';
 import { themeInitScript } from '../scripts/theme-init';
 import { ClientRouter } from 'astro:transitions';
+import { resolveLocale, LANG_TAG, HREFLANG, localePath } from '../i18n/ui';
 
 interface Props {
   title?: string;
@@ -27,10 +28,16 @@ const canonical = new URL(
   Astro.url.pathname.replace(/\/$/, '') || '/',
   Astro.site
 );
+
+const locale = resolveLocale(Astro.currentLocale);
+
+// Reciprocal hreflang pair + x-default (always the EN page).
+const enUrl = new URL(localePath(Astro.url.pathname, 'en'), Astro.site);
+const ptUrl = new URL(localePath(Astro.url.pathname, 'pt-br'), Astro.site);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={LANG_TAG[locale]}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -41,6 +48,9 @@ const canonical = new URL(
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={HREFLANG['en']} href={enUrl} />
+    <link rel="alternate" hreflang={HREFLANG['pt-br']} href={ptUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
 
     <!-- Open Graph -->
     <meta property="og:title" content={fullTitle} />

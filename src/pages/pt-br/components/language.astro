@@ -1,0 +1,82 @@
+---
+/**
+ * Components · Botões de Idioma (PT-BR)
+ *
+ * Faithful translation of /components/language — same structure, same
+ * demos, PT copy. Token names, hex values and code are never
+ * translated (D2 spec).
+ *
+ * Three languages: PT / EN / ES. Active = teal bg + white text + flag.
+ * Light variant on TopBar; dark variant on ScreenSaver / Onboarding.
+ */
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import PageHeader from '../../../components/docs/PageHeader.astro';
+import ComponentPreview from '../../../components/preview/ComponentPreview.astro';
+import PreviewSpec from '../../../components/preview/PreviewSpec.astro';
+import LanguageButton from '../../../components/kiosk/LanguageButton.astro';
+import CodeBlock from '../../../components/docs/CodeBlock.astro';
+import PropsTable from '../../../components/docs/PropsTable.astro';
+import { languageButtonUsagePt } from '../../../lib/usage-snippets';
+import { languageButtonProps } from '../../../lib/component-props';
+---
+
+<DocsLayout
+  title="Botões de Idioma"
+  description="Seletor de idioma PT/EN/ES do kiosk URBS: superfícies light e dark."
+>
+  <PageHeader
+    breadcrumb={[
+      { label: 'Início', href: '/pt-br/' },
+      { label: 'Componentes' },
+      { label: 'Botões de Idioma' },
+    ]}
+    eyebrow="Componentes"
+    title="Botões de Idioma"
+    lede="Três idiomas: PT / EN / ES. Estado active: bg teal, texto branco + bandeira. Inactive: bg sutil com borda. O app renderiza a variante light na TopBar e a variante dark nos contextos de ScreenSaver / Onboarding (painel direito). Alterne o preview para comparar."
+  />
+
+  <div class="mt-8">
+    <ComponentPreview
+      title="Seletor de idioma"
+      caption="PT · EN · ES · active = PT"
+      variant="toggle"
+      defaultVariant="light"
+    >
+      <div slot="light" class="flex flex-wrap items-center justify-center gap-3">
+        <LanguageButton code="pt" active surface="light" size="md" />
+        <LanguageButton code="en"        surface="light" size="md" />
+        <LanguageButton code="es"        surface="light" size="md" />
+      </div>
+
+      <div slot="dark" class="flex flex-wrap items-center justify-center gap-3">
+        <LanguageButton code="pt" active surface="dark" size="md" />
+        <LanguageButton code="en"        surface="dark" size="md" />
+        <LanguageButton code="es"        surface="dark" size="md" />
+      </div>
+
+      <PreviewSpec slot="specs" label="BG active" value="--color-accent" />
+      <PreviewSpec slot="specs" label="Cor active" value="--color-surface · fw:700" />
+      <PreviewSpec slot="specs" label="BG inactive light" value="--color-surface · 92%" />
+      <PreviewSpec slot="specs" label="BG inactive dark" value="white · 10%" />
+      <PreviewSpec slot="specs" label="Cor inactive light" value="slate-600 · fw:500" />
+      <PreviewSpec slot="specs" label="Cor inactive dark" value="white · 65%" />
+      <PreviewSpec slot="specs" label="Borda light" value="1.5px · --color-border-strong" />
+      <PreviewSpec slot="specs" label="Borda dark" value="1.5px · white · 25%" />
+      <PreviewSpec slot="specs" label="Radius" value="--radius-md · 10px" />
+      <PreviewSpec slot="specs" label="Bandeira" value="22×16 · rounded 3px" />
+      <PreviewSpec slot="specs" label="Área de toque" value="≥ 48px de altura (kiosk)" />
+    </ComponentPreview>
+  </div>
+
+  {/* Uso */}
+  <div class="mt-8">
+    <div class="mb-3 text-sm font-bold text-fg">Uso</div>
+    <CodeBlock code={languageButtonUsagePt} label="Copiar uso" />
+  </div>
+
+  {/* Props */}
+  <div class="mt-6">
+    <div class="mb-3 text-sm font-bold text-fg">Props</div>
+    <PropsTable rows={languageButtonProps} />
+  </div>
+</DocsLayout>

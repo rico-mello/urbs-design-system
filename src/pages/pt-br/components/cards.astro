@@ -1,0 +1,75 @@
+---
+/**
+ * Components · Cards (PT-BR)
+ *
+ * Faithful translation of /components/cards — same structure, same
+ * demos, PT copy. Token names, hex values and code are never
+ * translated (D2 spec).
+ *
+ * White surface cards with a 2px border and an embedded 64×64 icon tile.
+ * Ships on PaymentMethod where two cards are pinned at a fixed height
+ * so they stay aligned side by side.
+ */
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import PageHeader from '../../../components/docs/PageHeader.astro';
+import ComponentPreview from '../../../components/preview/ComponentPreview.astro';
+import PreviewSpec from '../../../components/preview/PreviewSpec.astro';
+import InteractiveCardDemo from '../../../components/preview/InteractiveCardDemo.astro';
+import CodeBlock from '../../../components/docs/CodeBlock.astro';
+import PropsTable from '../../../components/docs/PropsTable.astro';
+import { cardUsagePt } from '../../../lib/usage-snippets';
+import { cardProps } from '../../../lib/component-props';
+---
+
+<DocsLayout
+  title="Cards"
+  description="Cards de superfície branca com estados default e selected, usados na tela PaymentMethod."
+>
+  <PageHeader
+    breadcrumb={[
+      { label: 'Início', href: '/pt-br/' },
+      { label: 'Componentes' },
+      { label: 'Cards' },
+    ]}
+    eyebrow="Componentes"
+    title="Cards"
+  >
+    <Fragment slot="lede">
+      Cards de superfície branca com borda de 2px e um tile de ícone 64×64 embutido. Default: 2px <span class="font-mono">#E5E8ED</span>. Selected: 3px <span class="font-mono">#2ECE78</span> + sombra com glow verde e um badge de check flutuante. Presente na tela PaymentMethod, onde dois cards ficam fixados a uma altura em pixels fixa para permanecerem alinhados lado a lado.
+    </Fragment>
+  </PageHeader>
+
+  {/* PaymentMethod — o único lugar onde o Card entra em produção. O demo
+      interativo usa uma island vanilla-JS para espelhar o contrato de
+      radiogroup de `urbs-totem/src/screens/PaymentMethod.tsx`. */}
+  <div class="mt-8">
+    <ComponentPreview title="Forma de pagamento" caption="Experimente · clique ou setas do teclado para alternar a seleção" variant="light">
+      <InteractiveCardDemo />
+
+      <PreviewSpec slot="specs" label="BG" value="--color-surface" />
+      <PreviewSpec slot="specs" label="Borda default" value="2px · --color-border" />
+      <PreviewSpec slot="specs" label="Borda selected" value="3px · --color-primary" />
+      <PreviewSpec slot="specs" label="Radius" value="--radius-lg · 12px" />
+      <PreviewSpec slot="specs" label="Altura" value="260px (fixada para alinhamento lado a lado)" />
+      <PreviewSpec slot="specs" label="Tile de ícone" value="64×64 · --radius-lg · --color-bg / --color-primary · 12%" />
+      <PreviewSpec slot="specs" label="Glifo do ícone" value="money-bill · credit-card · 28px" />
+      <PreviewSpec slot="specs" label="Título · Subtítulo" value="28px/700 · 14px/regular" />
+      <PreviewSpec slot="specs" label="Sombra default" value="0 2px 8px · black 3%" />
+      <PreviewSpec slot="specs" label="Glow selected" value="0 4px 20px · --color-primary · 12%" />
+      <PreviewSpec slot="specs" label="Badge de check" value="círculo de 32px · --color-primary" />
+      <PreviewSpec slot="specs" label="Interação" value="ARIA radiogroup · clique + setas do teclado" />
+    </ComponentPreview>
+  </div>
+
+  {/* Uso */}
+  <div class="mt-8">
+    <div class="mb-3 text-sm font-bold text-fg">Uso</div>
+    <CodeBlock code={cardUsagePt} label="Copiar uso" />
+  </div>
+
+  {/* Props */}
+  <div class="mt-6">
+    <div class="mb-3 text-sm font-bold text-fg">Props</div>
+    <PropsTable rows={cardProps} />
+  </div>
+</DocsLayout>

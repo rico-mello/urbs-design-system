@@ -11,6 +11,8 @@
  * (e.g. inline <code>, links). Pass `breadcrumb` as an ordered list of
  * { label, href? } — last item is the current page (no href).
  */
+import { resolveLocale, useTranslations } from '../../i18n/ui';
+
 interface BreadcrumbItem {
   label: string;
   href?: string;
@@ -26,6 +28,8 @@ interface Props {
 
 const { breadcrumb, eyebrow, title, lede, variant = 'default' } = Astro.props;
 
+const t = useTranslations(resolveLocale(Astro.currentLocale));
+
 const titleClass =
   variant === 'hero'
     ? 'text-display font-bold text-fg'
@@ -37,7 +41,7 @@ const hasLedeSlot = Astro.slots.has('lede');
 
 <header class="mb-12 lg:mb-16">
   {breadcrumb && breadcrumb.length > 0 && (
-    <nav aria-label="Breadcrumb" class="mb-4">
+    <nav aria-label={t('breadcrumb.nav')} class="mb-4">
       <ol class="flex flex-wrap items-center gap-1.5 text-xs text-fg-subtle">
         {breadcrumb.map((item, i) => (
           <li class="flex items-center gap-1.5">

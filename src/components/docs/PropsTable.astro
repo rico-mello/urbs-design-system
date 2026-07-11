@@ -17,6 +17,7 @@
  */
 
 import type { PropRow } from '../../lib/component-props';
+import { resolveLocale, useTranslations } from '../../i18n/ui';
 
 export interface Props {
   /** Catalog of prop + slot rows for this component */
@@ -26,6 +27,13 @@ export interface Props {
 }
 
 const { rows, class: className = '' } = Astro.props;
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+
+/** Description column resolved per locale (identifiers/types never localize). */
+const desc = (row: PropRow) =>
+  locale === 'pt-br' ? (row.descriptionPt ?? row.description) : row.description;
 ---
 
 <div class={`overflow-hidden rounded-xl border border-border bg-surface ${className}`}>
@@ -33,10 +41,10 @@ const { rows, class: className = '' } = Astro.props;
   <table class="hidden w-full table-fixed border-collapse text-left text-sm sm:table">
     <thead>
       <tr class="border-b-2 border-border bg-fg/[0.04] text-[11px] font-semibold uppercase tracking-wide text-fg-muted">
-        <th class="w-[22%] px-5 py-3">Prop</th>
-        <th class="w-[26%] px-5 py-3">Type</th>
-        <th class="w-[14%] px-5 py-3">Default</th>
-        <th class="px-5 py-3">Description</th>
+        <th class="w-[22%] px-5 py-3">{t('props.prop')}</th>
+        <th class="w-[26%] px-5 py-3">{t('props.type')}</th>
+        <th class="w-[14%] px-5 py-3">{t('props.default')}</th>
+        <th class="px-5 py-3">{t('props.description')}</th>
       </tr>
     </thead>
     <tbody>
@@ -52,7 +60,7 @@ const { rows, class: className = '' } = Astro.props;
               )}
               {row.required && (
                 <span class="inline-flex rounded bg-warning/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-warning">
-                  required
+                  {t('props.required')}
                 </span>
               )}
             </div>
@@ -63,7 +71,7 @@ const { rows, class: className = '' } = Astro.props;
           <td class="px-5 py-3">
             <code class="font-mono text-[12.5px] text-fg-muted">{row.default}</code>
           </td>
-          <td class="px-5 py-3 text-[13px] leading-relaxed text-fg-muted">{row.description}</td>
+          <td class="px-5 py-3 text-[13px] leading-relaxed text-fg-muted">{desc(row)}</td>
         </tr>
       ))}
     </tbody>
@@ -82,20 +90,20 @@ const { rows, class: className = '' } = Astro.props;
           )}
           {row.required && (
             <span class="inline-flex rounded bg-warning/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-warning">
-              required
+              {t('props.required')}
             </span>
           )}
         </div>
 
         <dl class="grid grid-cols-[64px_1fr] gap-x-3 gap-y-1.5 text-[12.5px]">
-          <dt class="font-semibold uppercase tracking-wide text-fg-subtle">Type</dt>
+          <dt class="font-semibold uppercase tracking-wide text-fg-subtle">{t('props.type')}</dt>
           <dd><code class="break-words font-mono text-accent-text">{row.type}</code></dd>
 
-          <dt class="font-semibold uppercase tracking-wide text-fg-subtle">Default</dt>
+          <dt class="font-semibold uppercase tracking-wide text-fg-subtle">{t('props.default')}</dt>
           <dd><code class="break-words font-mono text-fg-muted">{row.default}</code></dd>
 
-          <dt class="font-semibold uppercase tracking-wide text-fg-subtle">Desc</dt>
-          <dd class="leading-relaxed text-fg-muted">{row.description}</dd>
+          <dt class="font-semibold uppercase tracking-wide text-fg-subtle">{t('props.descShort')}</dt>
+          <dd class="leading-relaxed text-fg-muted">{desc(row)}</dd>
         </dl>
       </li>
     ))}

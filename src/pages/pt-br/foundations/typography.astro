@@ -1,0 +1,85 @@
+---
+/**
+ * Foundations · Tipografia (PT-BR)
+ *
+ * Faithful translation of /foundations/typography — same structure,
+ * PT copy. Token names, sizes and code are never translated (D2 spec).
+ *
+ * Single typeface: Outfit. Variable weight 300–800. Self-hosted WOFF2,
+ * latin subset. All sizes pixel-perfect for the 1920×1080 viewport.
+ */
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import PageHeader from '../../../components/docs/PageHeader.astro';
+import ComponentPreview from '../../../components/preview/ComponentPreview.astro';
+import PreviewSpec from '../../../components/preview/PreviewSpec.astro';
+---
+
+<DocsLayout
+  title="Tipografia"
+  description="Outfit: peso variável, self-hosted, subset latin. Pixel-perfect para o viewport de kiosk de 1920×1080."
+>
+  <PageHeader
+    breadcrumb={[
+      { label: 'Início', href: '/pt-br/' },
+      { label: 'Foundations' },
+      { label: 'Tipografia' },
+    ]}
+    eyebrow="Foundation"
+    title="Tipografia"
+    lede="Uma única família tipográfica: Outfit. Peso variável de 300 a 800. WOFF2 self-hosted, subset latin. Todos os tamanhos são pixel-perfect para o viewport de 1920×1080. Mínimo de 14px para labels secundários."
+  />
+
+  <div class="mt-10">
+    <ComponentPreview title="Escala tipográfica" caption="display · h1 · h2 · h3 · body · label" variant="light" noStageReset>
+      <div class="divide-y divide-border">
+        <div class="flex flex-col gap-3 py-5 sm:flex-row sm:items-baseline sm:gap-6">
+          <div class="w-48 shrink-0">
+            <div class="text-xs font-bold text-fg">Display</div>
+            <div class="mt-1 font-mono text-xs text-fg-subtle">52px · fw:800 · tracking -1.5px</div>
+          </div>
+          <div class="text-display font-extrabold text-fg">Recharge your card</div>
+        </div>
+        <div class="flex flex-col gap-3 py-5 sm:flex-row sm:items-baseline sm:gap-6">
+          <div class="w-48 shrink-0">
+            <div class="text-xs font-bold text-fg">H1</div>
+            <div class="mt-1 font-mono text-xs text-fg-subtle">32px · fw:800 · tracking -0.8px</div>
+          </div>
+          <div class="text-h1 font-extrabold text-fg">Select an amount</div>
+        </div>
+        <div class="flex flex-col gap-3 py-5 sm:flex-row sm:items-baseline sm:gap-6">
+          <div class="w-48 shrink-0">
+            <div class="text-xs font-bold text-fg">H2</div>
+            <div class="mt-1 font-mono text-xs text-fg-subtle">24px · fw:700</div>
+          </div>
+          <div class="text-h2 font-bold text-fg">Choose a payment method</div>
+        </div>
+        <div class="flex flex-col gap-3 py-5 sm:flex-row sm:items-baseline sm:gap-6">
+          <div class="w-48 shrink-0">
+            <div class="text-xs font-bold text-fg">H3</div>
+            <div class="mt-1 font-mono text-xs text-fg-subtle">18px · fw:600</div>
+          </div>
+          <div class="text-lg font-semibold text-fg">Available balance</div>
+        </div>
+        <div class="flex flex-col gap-3 py-5 sm:flex-row sm:items-baseline sm:gap-6">
+          <div class="w-48 shrink-0">
+            <div class="text-xs font-bold text-fg">Body</div>
+            <div class="mt-1 font-mono text-xs text-fg-subtle">15px · fw:400 · lh:1.6</div>
+          </div>
+          <div class="max-w-prose text-[15px] leading-[1.6] text-fg">Follow the on-screen steps to complete your recharge. Tap continue at any time.</div>
+        </div>
+        <div class="flex flex-col gap-3 py-5 sm:flex-row sm:items-baseline sm:gap-6">
+          <div class="w-48 shrink-0">
+            <div class="text-xs font-bold text-fg">Small / Label</div>
+            <div class="mt-1 font-mono text-xs text-fg-subtle">14px · fw:500</div>
+          </div>
+          <div class="text-sm font-medium text-fg-muted">Transaction started at 08:14 · terminal 04</div>
+        </div>
+      </div>
+
+      <PreviewSpec slot="specs" label="Família" value="Outfit (variable, latin)" />
+      <PreviewSpec slot="specs" label="Pesos" value="300–800" />
+      <PreviewSpec slot="specs" label="Origem" value="Self-hosted woff2" />
+      <PreviewSpec slot="specs" label="Viewport" value="Baseline de 1920×1080" />
+    </ComponentPreview>
+  </div>
+</DocsLayout>

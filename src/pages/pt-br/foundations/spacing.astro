@@ -1,0 +1,54 @@
+---
+/**
+ * Foundations · Espaçamento (PT-BR)
+ *
+ * Faithful translation of /foundations/spacing — same structure, same
+ * data source, PT copy. Token names and values are never translated
+ * (D2 spec).
+ *
+ * 4-point base grid. All spacing values are multiples of 4px.
+ * Minimum touch target size: 48×48px (WCAG 2.5.5). Screen padding: 64px.
+ */
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import PageHeader from '../../../components/docs/PageHeader.astro';
+import ComponentPreview from '../../../components/preview/ComponentPreview.astro';
+import PreviewSpec from '../../../components/preview/PreviewSpec.astro';
+import { spacing } from '../../../lib/foundation-data';
+---
+
+<DocsLayout
+  title="Espaçamento"
+  description="Grid base de 4 pontos para o Totem de Recarga do Cartão URBS. Touch target mínimo de 48×48px. Padding de tela de 64px."
+>
+  <PageHeader
+    breadcrumb={[
+      { label: 'Início', href: '/pt-br/' },
+      { label: 'Foundations' },
+      { label: 'Espaçamento' },
+    ]}
+    eyebrow="Foundation"
+    title="Espaçamento"
+    lede="Grid base de 4 pontos. Todos os valores de espaçamento são múltiplos de 4px. Touch target mínimo: 48×48px (WCAG 2.5.5). Padding de tela: 64px."
+  />
+
+  <div class="mt-8">
+    <ComponentPreview title="Escala de espaçamento" caption="token · px · barra visual" variant="light" noStageReset>
+      <div class="divide-y divide-border">
+        {spacing.map((s) => (
+          <div class="flex items-center gap-4 py-3">
+            <div class="w-24 font-mono text-xs font-bold text-fg">{s.token}</div>
+            <div class="w-14 font-mono text-xs tabular-nums text-fg-muted">{s.px}px</div>
+            <div class="h-3.5 rounded-[3px] bg-primary" style={`width:${s.px}px`}></div>
+          </div>
+        ))}
+      </div>
+
+      <PreviewSpec slot="specs" label="Unidade base" value="4px" />
+      <PreviewSpec slot="specs" label="Menor" value="space-1 · 4px" />
+      <PreviewSpec slot="specs" label="Maior" value="space-16 · 64px" />
+      <PreviewSpec slot="specs" label="Touch target (mín)" value="48 × 48px · WCAG 2.5.5" />
+      <PreviewSpec slot="specs" label="Padding de tela" value="64px" />
+      <PreviewSpec slot="specs" label="Cor da barra" value="#2ECE78" />
+    </ComponentPreview>
+  </div>
+</DocsLayout>
