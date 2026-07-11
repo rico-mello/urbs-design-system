@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "urbs-design-system.vercel.app" }],
+      "destination": "https://urbs-ds.ricomello.design/:path*",
+      "permanent": true
+    }
+  ]
+}

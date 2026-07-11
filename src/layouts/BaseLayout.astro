@@ -21,6 +21,12 @@ const {
 } = Astro.props;
 
 const fullTitle = title === 'URBS Design System' ? title : `${title} · URBS DS`;
+
+// Canonical mirrors the served URL shape: no trailing slash except root.
+const canonical = new URL(
+  Astro.url.pathname.replace(/\/$/, '') || '/',
+  Astro.site
+);
 ---
 
 <!doctype html>
@@ -34,11 +40,13 @@ const fullTitle = title === 'URBS Design System' ? title : `${title} · URBS DS`
 
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
 
     <!-- Open Graph -->
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
 
     <!-- Preload variable font to cut LCP -->
     <link
