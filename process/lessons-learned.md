@@ -553,7 +553,63 @@ Aplicar **em ambos** os lados da comparação (path e href).
 
 ---
 
-## 10. Quando evoluir este documento
+## 10. i18n bilíngue PT-BR (Sessão 21 / s86, 2026-07-11)
+
+O site ganhou versão PT-BR completa (19 páginas). Abordagem e armadilhas:
+
+### 10.1 i18n nativo do Astro, mínimo — sem framework de tradução
+`astro.config` com `i18n: { locales: ['en','pt-br'], defaultLocale: 'en',
+routing: { prefixDefaultLocale: false } }`. **As 19 URLs EN ficam intactas**
+(critério de aceite); PT são páginas físicas autoradas em `src/pages/pt-br/`
+(mesma estrutura, cópia traduzida). Não há fallback routing — cada página PT
+existe de verdade. Um dicionário minúsculo (`src/i18n/ui.ts`, ~25 chaves) cobre
+SÓ o shell compartilhado (TopBar/Sidebar/Drawer/ThemeToggle/CodeBlock/ColorTile/
+ComponentPreview/PageHeader/PropsTable/footer); conteúdo de página vive na
+própria página PT, nunca chaveado.
+
+### 10.2 O switcher precisa de `data-astro-reload`
+A sidebar é `transition:persist`. Um link de troca de língua com view-transition
+soft carregaria o shell da língua ANTERIOR na página nova. Os links EN/PT do
+switcher levam `data-astro-reload` (full-document navigation) — obrigatório
+sempre que a navegação cruza a fronteira de locale com shell persistido.
+
+### 10.3 Regra "demo-string fica EN"
+Strings renderizadas DENTRO de um preview de componente (specimen de tipografia,
+labels de exemplo do kiosk como "Available balance", "Verifying payment",
+"Banknote accepted") são conteúdo ilustrativo do produto — **ficam em EN nas duas
+línguas** pra o showcase ser idêntico entre locales. Só o texto documental
+(lede, caption, PreviewSpec labels, prosa) traduz. Armadilha real: o agente de
+typography traduziu os 6 specimens ("Saldo disponível"…), criando inconsistência
+direta com o demo do balance-pill que manteve "Available balance". Revertido.
+Corolário já conhecido: os aria-labels JÁ em PT do numpad ("Vírgula","Apagar")
+são strings do produto trilíngue — não tocar.
+
+### 10.4 Nunca traduzir: token/hex/tipo/código/nome-de-tela
+`--color-bg`, `green-400`, `#2ECE78`, `'primary' | 'secondary'`, class names,
+conteúdo de `<script>`, nomes de componente/tela (ValueSelection, ScreenSaver).
+Termos UX/DS ficam EN por política (tokens, foundations, hover, ghost, kiosk,
+surface, preview…). Colunas localizadas nos data files via campo paralelo
+(`rolePt`, `descriptionPt`, `notePt`, `labelPt`) — o EN não muda, o componente
+resolve por locale; diff mínimo e o checker consegue comparar as duas colunas.
+
+### 10.5 Checker de paridade estrutural ≠ review de qualidade
+`scripts/check-i18n-parity.py` compara `dist/` vs `dist/pt-br/`: órfãos de rota
+(2 direções), estrutura de tags idêntica por par, e `lang`/canonical/hreflang
+por par. Isso pega drop de `<em>`, seção faltando, head errado — mas NÃO pega
+qualidade de tradução (prosa deixada em EN, token traduzido por engano). Os DOIS
+passes são necessários: checker estrutural no build + review adversarial de
+tradução (s86 rodou 19 agentes, 1 por página → 24 achados, revertidos os reais).
+Mesma lição da s85 (scanner ≠ leitura narrativa), agora aplicada a tradução.
+
+### 10.6 hreflang + sitemap saem de graça
+`@astrojs/sitemap` com bloco `i18n` emite `xhtml:link` alternates recíprocos por
+par traduzido automaticamente (verificar no output: 38 URLs, 76 alternates).
+BaseLayout monta o trio hreflang (en-GB / pt-BR / x-default) + canonical por
+língua via `localePath()`. Verificar o sitemap buildado, não confiar.
+
+---
+
+## 11. Quando evoluir este documento
 
 - Ao encontrar padrão novo que se repetiu ≥2x → adicionar seção
 - Ao tomar decisão arquitetural não-óbvia → adicionar ao Trade-offs
