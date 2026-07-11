@@ -1,0 +1,118 @@
+---
+/**
+ * Card — kiosk selection card (radio-style surface).
+ *
+ * Surface used by the kiosk when the user picks one option from a small
+ * set. Source of truth: `urbs-totem/src/screens/PaymentMethod.tsx` — the
+ * Card component reproduces that layout 1:1 so the DS preview matches
+ * production exactly.
+ *
+ * White fill, 2px border, radius 12. The 64×64 icon tile is part of the
+ * card's visual identity — consumers pass only the icon glyph (~28px)
+ * via the `icon` slot; the Card renders the tile wrapper and swaps its
+ * background based on `variant`.
+ *
+ * Renders as a `<div>` (decorative surface). Consumers that need
+ * role="radio" / aria-checked behaviour wrap this in a <button> and
+ * pass the `selected` state via `variant`. This mirrors how CTAButton
+ * is the button and Card is the surface — separation of concerns.
+ *
+ * Variants are data-state-driven: the root carries `data-card-state`,
+ * which Tailwind data-* modifiers consume to apply the chrome. A demo
+ * wrapper (e.g. `InteractiveCardDemo.astro`) can flip the attribute at
+ * runtime to make the card behave like a real radio without re-rendering.
+ *
+ * - `default`  → 2px border-border · soft shadow · tile bg = --color-bg.
+ * - `selected` → 3px primary border · green-glow shadow · check badge ·
+ *                tile bg = --color-success-tint-soft (12%).
+ *
+ * Heights:
+ * - `'auto'` (default) → card grows with its content.
+ * - `number` (px)      → card is pinned to a fixed pixel height. Used
+ *                        by PaymentMethod to align two cards side by
+ *                        side at 260px regardless of copy length.
+ *
+ * Slots:
+ * - `icon`       → icon glyph, consumer-sized (~28px to match kiosk).
+ * - default      → title copy.
+ * - `subtitle`   → secondary copy under the title (optional).
+ * - `check-icon` → custom icon for the selected-state badge (defaults
+ *                  to an inline checkmark SVG).
+ */
+
+export interface Props {
+  variant?: 'default' | 'selected';
+  /** Pin height in pixels (e.g. 260) or let the card grow with content. */
+  height?: number | 'auto';
+  /** Extra classes for the root element. */
+  class?: string;
+}
+
+const {
+  variant = 'default',
+  height = 'auto',
+  class: className = '',
+} = Astro.props;
+
+/* Variant chrome is data-state-driven so the same DOM can be flipped
+   between `default` and `selected` by a parent (e.g. an interactive
+   demo) without re-rendering. Source-of-truth lives in this file —
+   demo wrappers just toggle `data-card-state` on the root.
+
+   `default`  → 2px border-border · soft shadow · neutral grey tile.
+   `selected` → 3px primary border · green-glow shadow · tinted tile · check badge. */
+
+const inlineStyle = height === 'auto' ? undefined : `height: ${height}px;`;
+---
+
+<div
+  data-card-state={variant}
+  class={`group relative flex w-full max-w-[440px] flex-1 flex-col items-center justify-center gap-4 rounded-xl bg-surface p-8 text-center transition-[border-color,border-width,box-shadow] data-[card-state=default]:border-2 data-[card-state=default]:border-border data-[card-state=default]:shadow-[0_2px_8px_rgba(0,0,0,0.03)] data-[card-state=selected]:border-[3px] data-[card-state=selected]:border-primary data-[card-state=selected]:shadow-[0_4px_20px_var(--color-success-tint-soft)] ${className}`}
+  style={inlineStyle}
+>
+  {/* Tile drives both bg AND icon glyph color via data-state — the icon
+      slot inherits color through `currentColor` so consumers don't need
+      to pass per-state classes. Mirrors PaymentMethod.tsx:77 in prod. */}
+  <div
+    class="flex h-16 w-16 items-center justify-center rounded-xl transition-colors group-data-[card-state=default]:bg-bg group-data-[card-state=default]:text-fg-muted group-data-[card-state=selected]:bg-success-tint-soft group-data-[card-state=selected]:text-primary"
+  >
+    <slot name="icon" />
+  </div>
+
+  <div class="text-[28px] font-bold leading-tight text-fg">
+    <slot />
+  </div>
+
+  <div class="text-[14px] leading-[1.5] text-fg-muted">
+    <slot name="subtitle" />
+  </div>
+
+  {/* Check badge is always in the DOM, animated in/out via opacity +
+      scale + blur (Jakub icon-swap recipe) so the state flip feels
+      tactile rather than snapped. `pointer-events-none` when default
+      keeps it out of click targets; `aria-hidden` when default keeps
+      it out of the a11y tree (announced only when actually selected). */}
+  <div
+    aria-hidden={variant === 'default' ? 'true' : undefined}
+    class="absolute -right-3.5 -top-3.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary text-white shadow-[0_2px_8px_var(--color-success-tint-strong)] transition-[opacity,scale,filter] duration-150 group-data-[card-state=default]:pointer-events-none group-data-[card-state=default]:scale-90 group-data-[card-state=default]:opacity-0 group-data-[card-state=default]:blur-[2px]"
+  >
+    <slot name="check-icon">
+      {/* Inline check SVG fallback — consumers that want KioskIcon pass it
+          via the `check-icon` slot; default uses a lightweight path. */}
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        width={14}
+        height={14}
+        fill="none"
+        stroke="currentColor"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <polyline points="20 6 9 17 4 12" />
+      </svg>
+    </slot>
+  </div>
+</div>

@@ -1,0 +1,73 @@
+---
+/**
+ * TopBar — persistent header across all docs pages.
+ *
+ * Layout:
+ *   [Hamburger (mobile)]  [Logo]               [Theme]  [GitHub]
+ *
+ * - Hamburger is visible <1024px and toggles the mobile drawer via event
+ *   dispatched on window.
+ * - Logo links to home.
+ */
+import IconMenu from '../icons/IconMenu.astro';
+import IconGithub from '../icons/IconGithub.astro';
+import IconUrbsLogo from '../icons/IconUrbsLogo.astro';
+import ThemeToggle from './ThemeToggle.astro';
+---
+
+<header
+  class="sticky top-0 z-50 border-b border-border bg-surface"
+  style="height: var(--header-h)"
+>
+  <div class="flex h-full items-center gap-3 px-4 sm:px-6 lg:px-8">
+    <!-- Mobile menu button (hidden on desktop) -->
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      aria-label="Open menu"
+      aria-controls="mobile-drawer"
+      aria-expanded="false"
+      class="inline-flex h-11 w-11 items-center justify-center rounded-md text-fg-muted transition-colors hover:bg-surface-sunken hover:text-fg lg:hidden"
+    >
+      <IconMenu size={22} />
+    </button>
+
+    <!-- Logo / wordmark
+         Color inherits via currentColor. The `text-wordmark` token maps to
+         slate in light and aqua in dark (official URBS marks). -->
+    <a
+      href="/"
+      class="-my-1.5 flex min-h-[44px] items-center gap-2.5 rounded-md py-1.5 pr-3 font-semibold tracking-tight text-wordmark transition-colors hover:opacity-80 sm:pr-1"
+      aria-label="URBS Design System: home"
+    >
+      <IconUrbsLogo size={32} label="URBS" />
+      <span class="hidden text-base sm:inline">Design&nbsp;System</span>
+    </a>
+
+    <!-- Spacer -->
+    <div class="flex-1"></div>
+
+    <!-- Actions -->
+    <div class="flex items-center gap-1">
+      <a
+        href="https://ricomello.design"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Author portfolio (opens new tab)"
+        class="hidden h-9 items-center rounded-md border border-border bg-surface px-3 text-sm font-medium text-fg-muted transition-colors hover:border-accent/40 hover:bg-accent/5 hover:text-accent-text sm:inline-flex"
+      >
+        Rico Mello
+      </a>
+      <ThemeToggle />
+      <a
+        href="https://github.com/rico-mello/urbs-design-system"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub repository"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-md text-fg-muted transition-colors hover:bg-surface-sunken hover:text-fg"
+      >
+        <IconGithub size={20} />
+      </a>
+    </div>
+  </div>
+</header>

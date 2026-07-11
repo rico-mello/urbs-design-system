@@ -1,0 +1,61 @@
+---
+/**
+ * Components · Transaction Feed
+ *
+ * Live banknote log on dark panel. Items show icon (green check),
+ * label, and amount. Max 6 visible, animated entry from top.
+ */
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import PageHeader from '../../components/docs/PageHeader.astro';
+import ComponentPreview from '../../components/preview/ComponentPreview.astro';
+import PreviewSpec from '../../components/preview/PreviewSpec.astro';
+import KioskIcon from '../../components/icons/KioskIcon.astro';
+---
+
+<DocsLayout
+  title="Transaction Feed"
+  description="Live banknote feed on the dark panel of the BanknoteDeposit screen."
+>
+  <PageHeader
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Components' },
+      { label: 'Transaction Feed' },
+    ]}
+    eyebrow="Components"
+    title="Transaction Feed"
+    lede="Live banknote log on dark panel. Items show icon (green check), label, and amount. Max 6 visible, animated entry from top."
+  />
+
+  <div class="mt-8">
+    <ComponentPreview
+      title="Transaction items"
+      caption="Dark background · max 6 visible"
+      variant="dark"
+    >
+      <div class="flex flex-col gap-1.5">
+        {[
+          { val: '50,00' },
+          { val: '20,00' },
+          { val: '10,00' },
+        ].map(tx => (
+          <div class="flex max-w-[420px] items-center gap-3 rounded-lg border border-on-dark-border bg-on-dark-surface-strong px-4 py-2.5">
+            <span class="text-primary">
+              <KioskIcon name="circle-check" size={14} />
+            </span>
+            <span class="flex-1 text-sm text-on-dark-text-strong">Banknote accepted</span>
+            <span class="text-[15px] font-bold text-primary">+R$ {tx.val}</span>
+          </div>
+        ))}
+      </div>
+
+      <PreviewSpec slot="specs" label="Item BG" value="--color-on-dark-surface-strong" />
+      <PreviewSpec slot="specs" label="Item border" value="1px · --color-on-dark-border" />
+      <PreviewSpec slot="specs" label="Item text" value="--color-on-dark-text-strong" />
+      <PreviewSpec slot="specs" label="Item radius" value="--radius-sm · 8px" />
+      <PreviewSpec slot="specs" label="Icon" value="circle-check · --color-primary · 14px" />
+      <PreviewSpec slot="specs" label="Amount color" value="--color-primary · fw:700" />
+      <PreviewSpec slot="specs" label="Animation" value="y: -10→0, opacity 0→1" />
+    </ComponentPreview>
+  </div>
+</DocsLayout>

@@ -1,0 +1,51 @@
+---
+/**
+ * Foundations · Shadows
+ *
+ * Subtle Geist-inspired elevation system. Selected state adds an
+ * accent glow (0 4px 20px · --color-primary · 12%).
+ */
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import PageHeader from '../../components/docs/PageHeader.astro';
+import ComponentPreview from '../../components/preview/ComponentPreview.astro';
+import PreviewSpec from '../../components/preview/PreviewSpec.astro';
+import { shadows } from '../../lib/foundation-data';
+---
+
+<DocsLayout
+  title="Shadows"
+  description="Subtle Geist-inspired elevation scale (xs / sm / md / lg) for the URBS kiosk."
+>
+  <PageHeader
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Foundations' },
+      { label: 'Shadows' },
+    ]}
+    eyebrow="Foundation"
+    title="Shadows"
+    lede="Subtle elevation system. Cards use minimal shadows. Selected state adds accent glow: 0 4px 20px · --color-primary · 12%."
+  />
+
+  <div class="mt-8">
+    <ComponentPreview title="Elevation scale" caption="xs · sm · md · lg" variant="light" noStageReset>
+      <div class="grid grid-cols-2 gap-6 sm:grid-cols-4">
+        {shadows.map((s) => (
+          <div class="flex flex-col items-center gap-3 rounded-xl bg-white p-6" style={`box-shadow:var(${s.cssVar})`}>
+            <div class="text-xs font-bold text-fg">{s.token}</div>
+            <div class="font-mono text-xs text-fg-subtle">{s.cssVar}</div>
+          </div>
+        ))}
+      </div>
+
+      <PreviewSpec slot="specs" label="Stage BG" value="--color-surface" />
+      <PreviewSpec slot="specs" label="Card BG" value="--color-surface" />
+      <PreviewSpec slot="specs" label="Card radius" value="--radius-lg · 12px" />
+      <PreviewSpec slot="specs" label="xs" value="--shadow-xs" />
+      <PreviewSpec slot="specs" label="sm" value="--shadow-sm" />
+      <PreviewSpec slot="specs" label="md" value="--shadow-md" />
+      <PreviewSpec slot="specs" label="lg" value="--shadow-lg" />
+      <PreviewSpec slot="specs" label="Selected glow" value="0 4px 20px · --color-primary · 12%" />
+    </ComponentPreview>
+  </div>
+</DocsLayout>

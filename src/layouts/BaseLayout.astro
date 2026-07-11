@@ -1,0 +1,65 @@
+---
+/**
+ * BaseLayout — root html + head for every page.
+ *
+ * Handles meta tags, font preload, theme init (inline, anti-FOUC), and
+ * a single global stylesheet import. Any layout (DocsLayout, future
+ * marketing pages, etc.) should extend this.
+ */
+import '../styles/globals.css';
+import { themeInitScript } from '../scripts/theme-init';
+import { ClientRouter } from 'astro:transitions';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'URBS Design System',
+  description = 'Design system for the URBS Card Recharge Totem: tokens, components and patterns.',
+} = Astro.props;
+
+const fullTitle = title === 'URBS Design System' ? title : `${title} · URBS DS`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F0F2F5" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A0A0A" />
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+
+    <!-- Preload variable font to cut LCP -->
+    <link
+      rel="preload"
+      href="/fonts/outfit/outfit-variable-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+
+    <!-- Anti-FOUC: set html.dark before first paint -->
+    <script is:inline set:html={themeInitScript}></script>
+
+    <link rel="icon" type="image/svg+xml" href="/logos/urbs-logo-dark.svg" />
+
+    {/* Smooth cross-document transitions (Astro View Transitions API).
+        Falls back gracefully on browsers without support. The browser
+        animates content swap; sidebar + topbar fade in place. */}
+    <ClientRouter />
+  </head>
+  <body class="min-h-dvh overflow-x-hidden bg-bg text-fg antialiased">
+    <slot />
+  </body>
+</html>

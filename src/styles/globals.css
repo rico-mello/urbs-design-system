@@ -1,0 +1,326 @@
+/* ─────────────────────────────────────────────────────────────
+   URBS Design System — Global styles
+   Load order:
+     1. Tailwind v4 engine
+     2. tokens.css       (CSS vars in :root, html.dark, preview reset)
+     3. @theme inline    (exposes our tokens as Tailwind utility classes)
+     4. @font-face Outfit
+     5. @layer base      (html/body defaults, focus, selection)
+     6. Reduced motion
+   ───────────────────────────────────────────────────────────── */
+
+@import 'tailwindcss';
+@import './tokens.css';
+
+
+/* ─────────────────────────────────────────────────────────────
+   Theme — CSS-first config (Tailwind v4)
+   `inline` means the theme keys keep their var() reference at use
+   site, so dark mode (which flips the underlying tokens) propagates
+   to every utility class automatically — no `dark:` prefix needed.
+   ───────────────────────────────────────────────────────────── */
+@theme inline {
+  /* ─── Colors ─── */
+  --color-bg:               var(--color-bg);
+  --color-surface:          var(--color-surface);
+  --color-surface-raised:   var(--color-surface-raised);
+  --color-surface-sunken:   var(--color-surface-sunken);
+  --color-dark-panel:       var(--color-dark-panel);
+  --color-dark-overlay:     var(--color-dark-overlay);
+
+  --color-fg:               var(--color-text);
+  --color-fg-muted:         var(--color-text-secondary);
+  --color-fg-subtle:        var(--color-text-muted);
+
+  --color-border:           var(--color-border);
+  --color-border-strong:    var(--color-border-strong);
+
+  --color-primary:          var(--color-primary);
+  --color-primary-dark:     var(--color-primary-dark);
+  --color-accent:           var(--color-accent);
+  --color-accent-text:      var(--color-accent-text);
+  --color-wordmark:         var(--color-wordmark);
+  --color-urbs-aqua:        var(--color-urbs-aqua);
+
+  --color-success:          var(--color-success);
+  --color-error:            var(--color-error);
+  --color-warning:          var(--color-warning);
+
+  /* Translucent tints — surfaced to Tailwind so components consume them
+     by intent (`bg-success-tint-soft`, `text-on-dark-text-strong`) rather
+     than by inline rgba. Mirrors the families defined in `tokens.css` —
+     Semantic-Alpha Rule lives or dies on this exposure. */
+
+  /* On-dark text/border/surface — kiosk panels and overlays. */
+  --color-on-dark-surface-faint:   var(--color-on-dark-surface-faint);
+  --color-on-dark-surface:         var(--color-on-dark-surface);
+  --color-on-dark-surface-strong:  var(--color-on-dark-surface-strong);
+  --color-on-dark-border:          var(--color-on-dark-border);
+  --color-on-dark-border-strong:   var(--color-on-dark-border-strong);
+  --color-on-dark-text:            var(--color-on-dark-text);
+  --color-on-dark-text-strong:     var(--color-on-dark-text-strong);
+  --color-on-dark-text-muted:      var(--color-on-dark-text-muted);
+  --color-on-dark-text-faint:      var(--color-on-dark-text-faint);
+  --color-on-dark-recess:          var(--color-on-dark-recess);
+  --color-on-dark-shadow-tint:     var(--color-on-dark-shadow-tint);
+
+  /* Success tints — brand green progressive intensities. */
+  --color-success-bg-faint:        var(--color-success-bg-faint);
+  --color-success-bg:              var(--color-success-bg);
+  --color-success-tint-soft:       var(--color-success-tint-soft);
+  --color-success-border-faint:    var(--color-success-border-faint);
+  --color-success-tint-medium:     var(--color-success-tint-medium);
+  --color-success-border:          var(--color-success-border);
+  --color-success-tint-strong:     var(--color-success-tint-strong);
+
+  /* Accent tints — brand teal. */
+  --color-accent-bg-faint:         var(--color-accent-bg-faint);
+  --color-accent-border:           var(--color-accent-border);
+  --color-accent-strong:           var(--color-accent-strong);
+
+  /* Feedback tints — error + warning. */
+  --color-error-bg:                var(--color-error-bg);
+  --color-error-border:            var(--color-error-border);
+  --color-warning-bg:              var(--color-warning-bg);
+  --color-warning-border:          var(--color-warning-border);
+
+  /* Numpad component-scoped colors */
+  --color-numpad-key:                     var(--color-numpad-key);
+  --color-numpad-key-border:              var(--color-numpad-key-border);
+  --color-numpad-preset-selected:         var(--color-numpad-preset-selected);
+  --color-numpad-preset-selected-border:  var(--color-numpad-preset-selected-border);
+  --color-numpad-delete:                  var(--color-numpad-delete);
+  --color-numpad-delete-border:           var(--color-numpad-delete-border);
+
+
+  /* ─── Typography ─── */
+  --font-sans:              var(--font-sans);
+  --font-mono:              var(--font-mono);
+
+  /* Geist-inspired type scale — tighter leading on display, comfy on body */
+  --text-xs:                0.75rem;
+  --text-xs--line-height:   1rem;
+  --text-sm:                0.875rem;
+  --text-sm--line-height:   1.25rem;
+  --text-base:              1rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg:                1.125rem;
+  --text-lg--line-height:   1.75rem;
+  --text-xl:                1.25rem;
+  --text-xl--line-height:   1.75rem;
+  --text-2xl:               1.5rem;
+  --text-2xl--line-height:  2rem;
+  --text-3xl:               1.875rem;
+  --text-3xl--line-height:  2.25rem;
+  --text-4xl:               2.25rem;
+  --text-4xl--line-height:  2.5rem;
+  --text-5xl:               3rem;
+  --text-5xl--line-height:  1.1;
+  --text-6xl:               3.75rem;
+  --text-6xl--line-height:  1.05;
+
+  /* DS docs hero — heading scale with intentional negative tracking.
+     `text-display` is the page-leading display size; `text-h1`/`text-h2`
+     are component / section headings. Each bundles font-size, leading
+     and letter-spacing into a single utility. */
+  --text-display:                 52px;
+  --text-display--line-height:    1.1;
+  --text-display--letter-spacing: -1.5px;
+  --text-h1:                      32px;
+  --text-h1--line-height:         1.15;
+  --text-h1--letter-spacing:      -0.8px;
+  --text-h2:                      24px;
+  --text-h2--line-height:         1.25;
+
+
+  /* ─── Letter spacing — semantic ─── */
+  --tracking-eyebrow:       0.12em;   /* small-caps eyebrows ("FOUNDATION") */
+  --tracking-wide:          0.08em;   /* sub-section labels ("Border weights") */
+
+
+  /* ─── Spacing — 4-base scale (matches tokens.css)
+     5/10/24 fill missing keys consumed by docs site rhythm
+     (h2→p, eyebrow→content, section→section). All multiples of 4. */
+  --spacing-1:              var(--space-1);    /* 4  */
+  --spacing-2:              var(--space-2);    /* 8  */
+  --spacing-3:              var(--space-3);    /* 12 */
+  --spacing-4:              var(--space-4);    /* 16 */
+  --spacing-5:              20px;              /* 20 — h1→p, h2→p rhythm */
+  --spacing-6:              var(--space-6);    /* 24 */
+  --spacing-8:              var(--space-8);    /* 32 */
+  --spacing-10:             40px;              /* 40 — eyebrow→content */
+  --spacing-12:             var(--space-12);   /* 48 */
+  --spacing-16:             var(--space-16);   /* 64 */
+  --spacing-24:             96px;              /* 96 — section margin top */
+
+
+  /* ─── Border Radius ─── */
+  --radius-xs:              var(--radius-xs);
+  --radius-sm:              var(--radius-sm);
+  --radius-md:              var(--radius-md);
+  --radius-lg:              var(--radius-lg);
+  --radius-xl:              var(--radius-xl);
+  --radius-2xl:             var(--radius-xxl);
+  --radius-full:            var(--radius-full);
+
+
+  /* ─── Shadows ─── */
+  --shadow-xs:              var(--shadow-xs);
+  --shadow-sm:              var(--shadow-sm);
+  --shadow-md:              var(--shadow-md);
+  --shadow-lg:              var(--shadow-lg);
+
+
+  /* ─── Heights — button scale ─── */
+  --height-btn-sm:          var(--btn-height-sm);    /* 44 */
+  --height-btn-md:          var(--btn-height-md);    /* 52 */
+  --height-btn-lg:          var(--btn-height-lg);    /* 60 */
+
+
+  /* ─── Container max widths (prose, content) ─── */
+  --container-prose:        72ch;
+  --container-content:      1040px;
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   Outfit — self-hosted variable font
+   One .woff2 covers weights 100–900. Subset: latin (PT/EN/ES).
+   font-display: swap → fallback renders instantly.
+   ───────────────────────────────────────────────────────────── */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/outfit/outfit-variable-latin.woff2') format('woff2-variations'),
+       url('/fonts/outfit/outfit-variable-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   Base layer — html/body defaults, focus, selection
+   Tailwind v4 preflight handles the heavy reset; we only add brand.
+   ───────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-size: 16px;
+    scroll-behavior: smooth;
+    /* Reserve scrollbar space so layout stays stable across pages
+       that do/don't overflow the viewport (typography vs colors).
+       Avoids horizontal shift in `mx-auto` containers. */
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    min-height: 100dvh;
+    /* Theme toggle fade — same Bézier as sidebar pill + view transitions
+       so the system has a single motion vocabulary. Built-in `ease` is
+       too soft against the rest of the curves. */
+    transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1),
+                color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Selection — subtle brand tint, works light + dark.
+     Consumes --color-success-tint-medium (sentinel @22%) instead of inline
+     rgba so the Semantic-Alpha Rule holds across the codebase. */
+  ::selection {
+    background: var(--color-success-tint-medium);
+  }
+
+  /* Focus ring — WCAG 2.1 AA, URBS accent teal */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   Reduced motion — WCAG 2.3.3
+   ───────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   Tailwind v4: dark mode via class
+   v4 default is `prefers-color-scheme`. We use `html.dark` (Tailwind 3
+   `darkMode: 'class'` parity), driven by ThemeToggle in TopBar.
+   ───────────────────────────────────────────────────────────── */
+@custom-variant dark (&:where(.dark, .dark *));
+
+
+/* ─────────────────────────────────────────────────────────────
+   View Transitions — fade limited to the main canvas
+   The <main> element in AppShell carries `transition:name="docs-main"`,
+   pulling itself out of the default `root` snapshot. Only the canvas
+   fades; TopBar and Sidebar (still in `root`) swap instantly so the
+   active-state highlight in the sidebar lands at the same moment the
+   new content starts entering.
+
+   Sequential motion: outgoing canvas fades to 0 first (160ms — snappy
+   dismiss, Jakub "exits subtler than enters"), then the incoming canvas
+   materializes from 0 + blur(2px) (220ms after a 160ms delay).
+
+   Total perceived duration ~380ms exceeds Emil's 300ms productivity
+   guideline by design — the sequential timing is what lets the sidebar
+   active-state pill land at the same instant content enters. Linear/
+   Vercel docs use the same pattern. Documented as deliberate exception.
+   ───────────────────────────────────────────────────────────── */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;  /* sidebar + topbar swap instantly */
+}
+::view-transition-old(docs-main) {
+  animation: ds-fade-out 160ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+::view-transition-new(docs-main) {
+  animation: ds-fade-in 220ms 160ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes ds-fade-out {
+  to { opacity: 0; }
+}
+@keyframes ds-fade-in {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+
+/* Note: the sidebar active pill is animated by a dedicated <div> with
+   pure CSS transition (transform/width/height) — see Sidebar.astro.
+   Pattern matches Linear / Vercel docs. View Transitions API morph
+   was tried but produced ghost overlap; transform-based slide is
+   smoother and more predictable. */
+
+/* Reduced motion: collapse to a near-instant swap (no fade).
+   Browsers without view transitions skip these rules entirely. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(docs-main),
+  ::view-transition-new(docs-main) {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+  }
+}

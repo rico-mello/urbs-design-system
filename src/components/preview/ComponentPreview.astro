@@ -1,0 +1,171 @@
+---
+/**
+ * ComponentPreview — container for live component demos.
+ *
+ * Critical rule: the preview "stage" always uses the REAL app background
+ * (white #FFFFFF for light context, navy #1C2A3A for dark-panel context),
+ * NOT the DS site's own bg. This keeps the preview visually faithful to
+ * the kiosk regardless of whether the docs chrome is in light or dark.
+ *
+ * Variants:
+ * - "light"  → single stage on white (default)
+ * - "dark"   → single stage on navy (kiosk dark-panel)
+ * - "toggle" → two stages, user flips via pill in header
+ *              Expects named slots: <slot name="light"> and <slot name="dark">
+ *
+ * Slots:
+ * - default  → content for single-variant previews
+ * - light    → content for toggle.light
+ * - dark     → content for toggle.dark
+ * - specs    → a flat list of <PreviewSpec> rows rendered in the footer grid
+ */
+
+export interface Props {
+  /** Small title shown at top-left of the preview card */
+  title: string;
+  /** Optional meta shown right-aligned in the header (e.g. "Default · Selected") */
+  caption?: string;
+  /** Which app surface to render the preview on */
+  variant?: 'light' | 'dark' | 'toggle';
+  /** Default active variant when variant="toggle" */
+  defaultVariant?: 'light' | 'dark';
+  /** Extra classes for the stage (e.g. min-h, padding tweaks) */
+  stageClass?: string;
+  /**
+   * Opt out of the `[data-preview-stage]` reset. Use on token catalogs
+   * (Spacing, Elevation, etc.) where the "stage" is decorative and
+   * kiosk-truth overrides would break docs-site AA contrast.
+   */
+  noStageReset?: boolean;
+}
+
+const {
+  title,
+  caption,
+  variant = 'light',
+  defaultVariant = 'light',
+  stageClass = '',
+  noStageReset = false,
+} = Astro.props;
+
+/** App-surface backgrounds — fixed to real kiosk colors */
+const stageBg = {
+  light: 'bg-white',
+  dark: 'bg-dark-panel',
+} as const;
+
+/** Unique id per preview so multiple toggles on one page don't collide */
+const previewId = `preview-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<article class="overflow-hidden rounded-2xl border border-border bg-surface">
+  {/* Header ─────────────────────────────────── */}
+  <header class="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3 sm:px-5">
+    {/* h2: each ComponentPreview is a section under the page's h1
+        (PageHeader). Skipping straight to h3 was a WCAG 1.3.1 violation
+        flagged by Lighthouse run #3. Visual size stays the same — text-sm
+        font-semibold, not bumped to a hero size. */}
+    <h2 class="text-sm font-semibold text-fg">{title}</h2>
+
+    <div class="flex items-center gap-3 sm:gap-4">
+      {caption && (
+        <span class="hidden text-xs text-fg-subtle sm:inline">{caption}</span>
+      )}
+
+      {variant === 'toggle' && (
+        <div
+          class="inline-flex rounded-full border border-border bg-surface-sunken p-0.5 text-[11px] font-medium"
+          data-preview-toggle={previewId}
+          role="tablist"
+          aria-label={`${title}: switch app surface`}
+        >
+          <button
+            type="button"
+            data-variant="light"
+            role="tab"
+            aria-selected={defaultVariant === 'light' ? 'true' : 'false'}
+            class="inline-flex min-h-[44px] items-center rounded-full px-3 py-1 text-fg-muted transition-colors aria-selected:bg-surface aria-selected:text-fg aria-selected:shadow-xs sm:min-h-0 sm:px-2.5"
+          >
+            Light
+          </button>
+          <button
+            type="button"
+            data-variant="dark"
+            role="tab"
+            aria-selected={defaultVariant === 'dark' ? 'true' : 'false'}
+            class="inline-flex min-h-[44px] items-center rounded-full px-3 py-1 text-fg-muted transition-colors aria-selected:bg-surface aria-selected:text-fg aria-selected:shadow-xs sm:min-h-0 sm:px-2.5"
+          >
+            Dark
+          </button>
+        </div>
+      )}
+    </div>
+  </header>
+
+  {/* Stage ─────────────────────────────────── */}
+  {variant === 'toggle' ? (
+    <div
+      class="preview-stages relative"
+      data-preview-stage={previewId}
+      data-variant={defaultVariant}
+    >
+      <div
+        data-stage="light"
+        class={`${stageBg.light} overflow-x-auto px-4 py-6 sm:px-6 sm:py-10 ${stageClass}`}
+      >
+        <slot name="light" />
+      </div>
+      <div
+        data-stage="dark"
+        class={`${stageBg.dark} overflow-x-auto px-4 py-6 sm:px-6 sm:py-10 ${stageClass}`}
+      >
+        <slot name="dark" />
+      </div>
+    </div>
+  ) : (
+    <div
+      data-preview-stage={noStageReset ? undefined : previewId}
+      class={`${stageBg[variant]} overflow-x-auto px-4 py-6 sm:px-6 sm:py-10 ${stageClass}`}
+    >
+      <slot />
+    </div>
+  )}
+
+  {/* Specs footer ─────────────────────────────────── */}
+  <dl class="grid grid-cols-1 gap-x-6 gap-y-4 border-t border-border px-4 py-4 sm:grid-cols-2 sm:px-5 lg:grid-cols-4">
+    <slot name="specs" />
+  </dl>
+</article>
+
+{variant === 'toggle' && (
+  <script is:inline define:vars={{ previewId }}>
+    (() => {
+      const toggle = document.querySelector(`[data-preview-toggle="${previewId}"]`);
+      const stage = document.querySelector(`[data-preview-stage="${previewId}"]`);
+      if (!toggle || !stage) return;
+
+      toggle.querySelectorAll('button[data-variant]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = btn.dataset.variant;
+          if (!next) return;
+          stage.dataset.variant = next;
+          toggle.querySelectorAll('button[data-variant]').forEach((b) => {
+            b.setAttribute('aria-selected', String(b.dataset.variant === next));
+          });
+        });
+      });
+    })();
+  </script>
+)}
+
+<style>
+  /* Toggle stages: show the active one, hide the other.
+     Using display instead of opacity to keep layout collapsing. */
+  .preview-stages > [data-stage] {
+    display: none;
+  }
+  .preview-stages[data-variant='light'] > [data-stage='light'],
+  .preview-stages[data-variant='dark'] > [data-stage='dark'] {
+    display: block;
+  }
+</style>

@@ -1,0 +1,83 @@
+---
+/**
+ * Button — kiosk TopBar / nav button (Exit, language-surface wrapper).
+ *
+ * Mirrors the Exit button + dark-context chrome conventions from
+ * `urbs-totem/src/components/TopBar.tsx`. Navy fill, minimum touch
+ * target, finite set of surface-aware variants.
+ *
+ * ⚠ Not the main flow CTA. For primary green CTAs (main-screen actions,
+ *   primary/secondary/ghost at sm/md/lg) use `CTAButton.astro`, which
+ *   mirrors `urbs-totem/src/components/Button.tsx`.
+ *
+ * Variants:
+ * - `primary`      → navy solid (`bg-fg`) on light or dark context.
+ * - `primary-dark` → same navy + subtle `white/15` border so it reads
+ *                    over the dark-panel / dark-overlay context.
+ * - `ghost-light`  → `white/92` fill + `border-strong` (used in
+ *                    onboarding secondary actions on light surfaces).
+ * - `ghost-dark`   → `white/10` fill + `white/25` border (dark
+ *                    surface secondary actions).
+ *
+ * Sizes:
+ * - md → kiosk full size (min-h-touch = 48px · text-[17px]).
+ * - sm → compact preview for docs / mobile (min-h:40px · text-[14px]).
+ *
+ * Icons are passed via the `leading` / `trailing` named slots.
+ */
+
+export interface Props {
+  variant?: 'primary' | 'primary-dark' | 'ghost-light' | 'ghost-dark';
+  size?: 'sm' | 'md';
+  /** Native button type */
+  type?: 'button' | 'submit' | 'reset';
+  /** Accessible label for icon-only or ambiguous buttons */
+  label?: string;
+  /** Extra classes for the root element */
+  class?: string;
+}
+
+const {
+  variant = 'primary',
+  size = 'md',
+  type = 'button',
+  label,
+  class: className = '',
+} = Astro.props;
+
+const sizing =
+  size === 'md'
+    ? 'min-h-touch gap-2.5 px-7 py-3 text-[17px]'
+    : 'min-h-[40px] gap-1.5 px-3.5 py-2 text-[14px]';
+
+/* White text is hard-coded (not `text-surface`) because the kiosk always
+   ships in a light theme — the button label stays white regardless of the
+   DS website's dark-mode state. Same rule applies to the LanguageButton.
+
+   `ghost-light` `bg-white/[0.92]` mirrors production's intentional inline
+   rgba (TopBar.tsx:96-97 same source as LanguageButton). `primary-dark`
+   border + `ghost-dark` bg/border consume on-dark-* tokens to match the
+   alpha values production uses elsewhere on the dark surface.
+
+   `ghost-dark` `text-white/80` (80%) has no matching on-dark-text-* token
+   — production uses `--color-on-dark-text-strong` (70%) on banknote-feed
+   labels, but this ghost-dark variant is a DS-only composition for the
+   docs preview (no production exit-button ships in the dark-overlay
+   context). Kept inline to avoid inventing a 1-use token. */
+const variantClass = {
+  'primary':      'bg-fg text-white',
+  'primary-dark': 'bg-fg text-white border-[1.5px] border-on-dark-border',
+  'ghost-light':  'bg-white/[0.92] text-wordmark border-[1.5px] border-border-strong',
+  'ghost-dark':   'bg-on-dark-surface text-white/80 border-[1.5px] border-on-dark-border-strong',
+}[variant];
+---
+
+<button
+  type={type}
+  aria-label={label}
+  class={`inline-flex items-center justify-center rounded-md font-bold ${sizing} ${variantClass} ${className}`}
+>
+  <slot name="leading" />
+  <slot />
+  <slot name="trailing" />
+</button>

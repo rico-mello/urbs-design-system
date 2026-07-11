@@ -1,0 +1,75 @@
+---
+/**
+ * BalancePill — TopBar indicator shown once the card is read.
+ *
+ * Mirrors the balance pill in `urbs-totem/src/components/TopBar.tsx`.
+ * Two surfaces (light / dark) × two states (ok / low).
+ *
+ * - `ok`  → value in `text-success` (URBS green).
+ * - `low` → value in `text-error` (caller wraps with the inline
+ *           "Low balance" warning when appropriate).
+ *
+ * Sizes (to match real clamp() values):
+ *   md → label 13px · value 22px (desktop / 1920px kiosk)
+ *   sm → label 11px · value 18px (mobile preview)
+ */
+
+export interface Props {
+  /** Uppercase label above the number */
+  label?: string;
+  /** Pre-formatted monetary value, e.g. "R$ 50,00" */
+  value: string;
+  /** Surface this pill sits on */
+  surface?: 'light' | 'dark';
+  /** ok = green value · low = red value (below ticket price) */
+  state?: 'ok' | 'low';
+  /** md = kiosk full size · sm = compact preview */
+  size?: 'sm' | 'md';
+  /** Extra classes for the outer container */
+  class?: string;
+}
+
+const {
+  label = 'Available balance',
+  value,
+  surface = 'light',
+  state = 'ok',
+  size = 'md',
+  class: className = '',
+} = Astro.props;
+
+const sizing =
+  size === 'md'
+    ? 'gap-4 px-5 py-3'
+    : 'gap-2.5 px-3 py-2';
+
+const labelSize = size === 'md' ? 'text-[13px]' : 'text-[11px]';
+const valueSize = size === 'md' ? 'text-[22px]' : 'text-lg';
+
+/* Light surface `bg-white/95` mirrors production's intentional inline
+   `rgba(255,255,255,0.95)` (TopBar.tsx:149-150 — single-use, kept inline
+   by design for legibility against the city photo). Dark surface
+   consumes the on-dark-* token family — same RGB values as production
+   (TopBar.tsx:150-151), but token-driven.
+
+   No backdrop-blur: production renders the pill on a transparent TopBar
+   over the dark-overlay multiply layer, no blur in the source
+   (TopBar.tsx:148-152). The earlier `backdrop-blur-sm` was invented
+   chrome and removed for fidelity. */
+const surfaceClass =
+  surface === 'light'
+    ? 'border-[1.5px] border-border bg-white/95'
+    : 'border-[1.5px] border-on-dark-border bg-on-dark-surface-faint';
+
+const labelColor = surface === 'light' ? 'text-fg-muted' : 'text-on-dark-text-muted';
+const valueColor = state === 'low' ? 'text-error' : 'text-success';
+---
+
+<div class={`inline-flex items-center rounded-md ${surfaceClass} ${sizing} ${className}`}>
+  <span class={`font-medium uppercase tracking-[0.06em] ${labelSize} ${labelColor}`}>
+    {label}
+  </span>
+  <span class={`font-extrabold leading-none tracking-[-0.5px] tabular-nums ${valueSize} ${valueColor}`}>
+    {value}
+  </span>
+</div>

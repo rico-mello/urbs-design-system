@@ -1,0 +1,88 @@
+---
+/**
+ * LanguageButton — PT / EN / ES selector used in the TopBar.
+ *
+ * Mirrors the React component in `urbs-totem/src/components/TopBar.tsx`
+ * (same sizing, colors, and flag assets). Two surfaces, two states.
+ *
+ * Active → teal fill, white text, no border, fw:700.
+ * Inactive light → white/92 fill, slate border + text.
+ * Inactive dark  → white/10 fill, white/25 border, white/65 text.
+ *
+ * Flags are served from /public/flags/* (pt-br, en-gb, es-es).
+ */
+
+export type LangCode = 'pt' | 'en' | 'es';
+
+export interface Props {
+  /** Which language button this renders */
+  code: LangCode;
+  /** True if this is the currently-selected language */
+  active?: boolean;
+  /** Background the button sits on — controls inactive styling */
+  surface?: 'light' | 'dark';
+  /** `md` matches the 1920px kiosk; `sm` is the DS preview mobile size */
+  size?: 'sm' | 'md';
+  /** Extra classes */
+  class?: string;
+}
+
+const {
+  code,
+  active = false,
+  surface = 'light',
+  size = 'md',
+  class: className = '',
+} = Astro.props;
+
+/* Flag metadata — keep filenames aligned with /public/flags */
+const flagMeta: Record<LangCode, { src: string; alt: string; label: string }> = {
+  pt: { src: '/flags/pt-br.svg', alt: 'Português', label: 'PT' },
+  en: { src: '/flags/en-gb.svg', alt: 'English',   label: 'EN' },
+  es: { src: '/flags/es-es.svg', alt: 'Español',   label: 'ES' },
+};
+
+const { src, alt, label } = flagMeta[code];
+
+/* Sizing — mirrors the clamp() values in TopBar.tsx at key breakpoints */
+const sizing =
+  size === 'md'
+    ? 'min-h-touch gap-2 px-5 py-3 text-[15px]'
+    : 'min-h-[40px] gap-1.5 px-3 py-2 text-[13px]';
+
+const flagDims =
+  size === 'md'
+    ? { width: 24, height: 17 }
+    : { width: 18, height: 13 };
+
+/* Active label stays literal `text-white` — the kiosk always ships in a
+   light theme and the white text is the active-state contract, regardless
+   of the DS website's dark-mode state.
+
+   Inactive-light `bg-white/[0.92]` mirrors production's intentional inline
+   `rgba(255,255,255,0.92)` (TopBar.tsx:96-97 — single-use, kept inline by
+   design). Inactive-dark consumes the on-dark-* token family — same RGB
+   values as production (TopBar.tsx:97/100), but token-driven so the
+   Semantic-Alpha Rule holds. */
+const state = active
+  ? 'bg-accent text-white font-bold'
+  : surface === 'light'
+    ? 'bg-white/[0.92] text-fg-muted font-medium border-[1.5px] border-border-strong'
+    : 'bg-on-dark-surface text-on-dark-text font-medium border-[1.5px] border-on-dark-border-strong';
+---
+
+<button
+  type="button"
+  aria-pressed={active}
+  aria-label={`${label} ${alt}`}
+  class={`inline-flex items-center rounded-md uppercase tracking-[0.02em] ${sizing} ${state} ${className}`}
+>
+  {label}
+  <img
+    src={src}
+    alt={alt}
+    width={flagDims.width}
+    height={flagDims.height}
+    class="rounded-[2px]"
+  />
+</button>

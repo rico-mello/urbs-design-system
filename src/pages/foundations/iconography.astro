@@ -1,0 +1,113 @@
+---
+/**
+ * Foundations · Iconography
+ *
+ * Font Awesome 6 Free (Solid) — the exact set the kiosk ships with.
+ * Inline SVGs inheriting `currentColor`. Sized 12–48px, paired with
+ * visible labels on all primary controls.
+ */
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import PageHeader from '../../components/docs/PageHeader.astro';
+import ComponentPreview from '../../components/preview/ComponentPreview.astro';
+import PreviewSpec from '../../components/preview/PreviewSpec.astro';
+import IconSun from '../../components/icons/IconSun.astro';
+import IconMoon from '../../components/icons/IconMoon.astro';
+import IconMenu from '../../components/icons/IconMenu.astro';
+import IconClose from '../../components/icons/IconClose.astro';
+import IconGithub from '../../components/icons/IconGithub.astro';
+import IconSearch from '../../components/icons/IconSearch.astro';
+import IconUrbsLogo from '../../components/icons/IconUrbsLogo.astro';
+import KioskIcon from '../../components/icons/KioskIcon.astro';
+import { kioskIconNames } from '../../lib/foundation-data';
+
+// DS-site chrome icons. Astro components can't live in .ts data files,
+// so we keep this map local to the page where it's used.
+const dsChromeIcons = [
+  { name: 'sun',    Comp: IconSun },
+  { name: 'moon',   Comp: IconMoon },
+  { name: 'menu',   Comp: IconMenu },
+  { name: 'close',  Comp: IconClose },
+  { name: 'search', Comp: IconSearch },
+  { name: 'github', Comp: IconGithub },
+];
+---
+
+<DocsLayout
+  title="Iconography"
+  description="Font Awesome 6 Solid glyphs the URBS kiosk ships with: 18 product icons + DS chrome set."
+>
+  <PageHeader
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Assets' },
+      { label: 'Iconography' },
+    ]}
+    eyebrow="Assets"
+    title="Iconography"
+  >
+    <Fragment slot="lede">
+      Font Awesome 6 Free (Solid), the exact set the kiosk ships with. Inline SVGs inheriting <code class="mx-1 rounded bg-surface-sunken px-1 py-0.5 font-mono text-sm">currentColor</code>. All 18 glyphs match the production app 1:1. Sized 12–48px, paired with visible labels on all primary controls.
+    </Fragment>
+  </PageHeader>
+
+  {/* ───── Kiosk product iconography ───── */}
+  <div class="mt-10">
+    <ComponentPreview
+      title="Kiosk glyphs"
+      caption="Product iconography · 18 glyphs shipped in the totem"
+      variant="toggle"
+    >
+      {/* Light */}
+      <div slot="light" class="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
+        {kioskIconNames.map((name) => (
+          <div class="flex flex-col items-center gap-2 rounded-xl border border-border bg-white p-5 text-fg transition-colors hover:border-primary hover:text-primary">
+            <KioskIcon name={name} size={24} />
+            <div class="font-mono text-xs">{name}</div>
+          </div>
+        ))}
+        <div class="flex flex-col items-center gap-2 rounded-xl border border-border bg-white p-5 text-accent-text">
+          <IconUrbsLogo size={24} />
+          <div class="font-mono text-xs">urbs-logo</div>
+        </div>
+      </div>
+
+      {/* Dark */}
+      <div slot="dark" class="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
+        {kioskIconNames.map((name) => (
+          <div class="flex flex-col items-center gap-2 rounded-xl border border-on-dark-border bg-on-dark-surface-faint p-5 text-white transition-colors hover:border-primary hover:text-primary">
+            <KioskIcon name={name} size={24} />
+            <div class="font-mono text-xs text-on-dark-text-muted">{name}</div>
+          </div>
+        ))}
+        <div class="flex flex-col items-center gap-2 rounded-xl border border-on-dark-border bg-on-dark-surface-faint p-5 text-white">
+          <IconUrbsLogo size={24} class="text-white" />
+          <div class="font-mono text-xs text-on-dark-text-muted">urbs-logo</div>
+        </div>
+      </div>
+
+      <PreviewSpec slot="specs" label="Size" value="24px" />
+      <PreviewSpec slot="specs" label="Light color" value="#1A2332" />
+      <PreviewSpec slot="specs" label="Dark color" value="#FFFFFF" />
+      <PreviewSpec slot="specs" label="Stroke" value="fill=currentColor" />
+    </ComponentPreview>
+  </div>
+
+  {/* ───── DS site chrome ───── */}
+  <div class="mt-8">
+    <ComponentPreview title="DS site chrome" caption="Docs chrome · not used inside the kiosk product" variant="light" noStageReset>
+      <div class="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
+        {dsChromeIcons.map(({ name, Comp }) => (
+          <div class="flex flex-col items-center gap-2 rounded-xl border border-border bg-surface p-4 text-fg-muted transition-colors hover:border-accent hover:bg-accent/5 hover:text-accent-text">
+            <Comp size={22} />
+            <div class="font-mono text-xs text-fg-subtle">{name}</div>
+          </div>
+        ))}
+      </div>
+
+      <PreviewSpec slot="specs" label="Count" value={`${dsChromeIcons.length} icons`} />
+      <PreviewSpec slot="specs" label="Source" value="Custom inline SVG" />
+      <PreviewSpec slot="specs" label="Size" value="22px" />
+      <PreviewSpec slot="specs" label="Usage" value="Doc chrome only" />
+    </ComponentPreview>
+  </div>
+</DocsLayout>

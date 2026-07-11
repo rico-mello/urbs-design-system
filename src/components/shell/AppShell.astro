@@ -1,0 +1,31 @@
+---
+/**
+ * AppShell — docs shell.
+ *
+ * Structure:
+ *   TopBar (sticky, full width)
+ *   ├── Sidebar (desktop ≥1024px, sticky below TopBar)
+ *   └── <main> (content slot)
+ *   MobileDrawer (mounted but hidden until opened)
+ */
+import TopBar from './TopBar.astro';
+import Sidebar from './Sidebar.astro';
+import MobileDrawer from './MobileDrawer.astro';
+---
+
+<TopBar />
+
+<div class="flex">
+  <Sidebar />
+  {/* Only the main canvas runs the view-transition fade. TopBar and
+      Sidebar are intentionally NOT named, so they stay outside the
+      transition snapshot pair and swap instantly without animation. */}
+  <main
+    transition:name="docs-main"
+    class="min-h-[calc(100dvh-var(--header-h))] min-w-0 flex-1"
+  >
+    <slot />
+  </main>
+</div>
+
+<MobileDrawer />

@@ -1,0 +1,277 @@
+---
+/**
+ * Foundations · Colors
+ *
+ * Three-layer token architecture: primitive (raw hex) → semantic
+ * (meaning aliases) → component (role-based brand & feedback).
+ */
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import PageHeader from '../../components/docs/PageHeader.astro';
+import ComponentPreview from '../../components/preview/ComponentPreview.astro';
+import PreviewSpec from '../../components/preview/PreviewSpec.astro';
+import ColorTile from '../../components/docs/ColorTile.astro';
+import {
+  primitive,
+  semantic,
+  component,
+  numpadTints,
+  onDarkTints,
+  onDarkRecessTints,
+  successTints,
+  accentTints,
+  feedbackTints,
+} from '../../lib/foundation-data';
+---
+
+<DocsLayout
+  title="Colors"
+  description="Three-layer color token architecture for the URBS Card Recharge Totem: primitive, semantic and component layers."
+>
+  <PageHeader
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Foundations' },
+      { label: 'Colors' },
+    ]}
+    eyebrow="Foundation"
+    title="Colors"
+    lede="Three-layer token architecture: raw hex values → semantic roles → component-specific assignments. Light background with green primary (#2ECE78) and teal accent (#00B4AE)."
+  />
+
+  {/* ───── Primitive ───── */}
+  <div class="mt-10">
+    <ComponentPreview title="Primitive" caption="Layer 1 · raw hex · never used directly in components" variant="light" noStageReset>
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        {primitive.map((c) => (
+          <ColorTile
+            swatch={c.hex}
+            name={c.name}
+            meta={c.hex}
+            role={c.role}
+            copyValue={c.hex}
+          />
+        ))}
+      </div>
+
+      <PreviewSpec slot="specs" label="Layer" value="1 · Primitive" />
+      <PreviewSpec slot="specs" label="Count" value={`${primitive.length} raw values`} />
+      <PreviewSpec slot="specs" label="Format" value="Hex (sRGB)" />
+      <PreviewSpec slot="specs" label="Defined in" value="tokens.css :root" />
+    </ComponentPreview>
+  </div>
+
+  {/* ───── Semantic ───── */}
+  <div class="mt-8">
+    <ComponentPreview title="Semantic" caption="Layer 2 · meaning aliases · use these in layouts" variant="light" noStageReset>
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        {semantic.map((c) => (
+          <ColorTile
+            swatch={`var(${c.cssVar})`}
+            name={c.name}
+            meta={c.cssVar}
+            role={c.role}
+            copyValue={`var(${c.cssVar})`}
+          />
+        ))}
+      </div>
+
+      <PreviewSpec slot="specs" label="Layer" value="2 · Semantic" />
+      <PreviewSpec slot="specs" label="Count" value={`${semantic.length} aliases`} />
+      <PreviewSpec slot="specs" label="Format" value="var(--color-*)" />
+      <PreviewSpec slot="specs" label="Dark mode" value="Flips at this layer" />
+    </ComponentPreview>
+  </div>
+
+  {/* ───── Component ───── */}
+  <div class="mt-8">
+    <ComponentPreview title="Component" caption="Layer 3 · role-based · used inside component styles" variant="light" noStageReset>
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        {component.map((c) => (
+          <ColorTile
+            swatch={`var(${c.cssVar})`}
+            name={c.name}
+            role={c.role}
+            copyValue={`var(${c.cssVar})`}
+          />
+        ))}
+      </div>
+
+      <PreviewSpec slot="specs" label="Layer" value="3 · Component" />
+      <PreviewSpec slot="specs" label="Count" value={`${component.length} tokens`} />
+      <PreviewSpec slot="specs" label="Format" value="var(--color-*)" />
+      <PreviewSpec slot="specs" label="Includes" value="Brand fills, feedback states" />
+    </ComponentPreview>
+  </div>
+
+  {/* ───── Translucent Tints — kiosk Layer 3 ───── */}
+  <div class="mt-8">
+    <ComponentPreview
+      title="Translucent Tints"
+      caption="Layer 3 · kiosk-specific · semi-transparent"
+      variant="light"
+      noStageReset
+    >
+      <div class="space-y-8">
+        {/* Numpad — green/red tints over the dark overlay */}
+        <div>
+          <div class="mb-3 text-xs font-semibold uppercase tracking-eyebrow text-accent-text">Numpad</div>
+          <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {numpadTints.map((t) => (
+              <ColorTile
+                swatch={`var(${t.cssVar})`}
+                swatchBase="var(--color-dark-panel)"
+                name={t.name}
+                meta={t.alpha}
+                role={t.role}
+                copyValue={`var(${t.cssVar})`}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* On-dark surfaces — white tints over dark panel */}
+        <div>
+          <div class="mb-3 text-xs font-semibold uppercase tracking-eyebrow text-accent-text">On-dark surfaces</div>
+          <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {onDarkTints.map((t) => (
+              <ColorTile
+                swatch={`var(${t.cssVar})`}
+                swatchBase="var(--color-dark-panel)"
+                name={t.name}
+                meta={t.alpha}
+                role={t.role}
+                copyValue={`var(${t.cssVar})`}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* On-dark recess + shadow — black tints over dark panel */}
+        <div>
+          <div class="mb-3 text-xs font-semibold uppercase tracking-eyebrow text-accent-text">Recess & shadow tints</div>
+          <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {onDarkRecessTints.map((t) => (
+              <ColorTile
+                swatch={`var(${t.cssVar})`}
+                swatchBase="var(--color-dark-panel)"
+                name={t.name}
+                meta={t.alpha}
+                role={t.role}
+                copyValue={`var(${t.cssVar})`}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Success — brand-green tints over light surface */}
+        <div>
+          <div class="mb-3 text-xs font-semibold uppercase tracking-eyebrow text-accent-text">Success tints</div>
+          <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {successTints.map((t) => (
+              <ColorTile
+                swatch={`var(${t.cssVar})`}
+                swatchBase="var(--color-surface)"
+                name={t.name}
+                meta={t.alpha}
+                role={t.role}
+                copyValue={`var(${t.cssVar})`}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Accent — brand-teal tints over light surface */}
+        <div>
+          <div class="mb-3 text-xs font-semibold uppercase tracking-eyebrow text-accent-text">Accent tints</div>
+          <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {accentTints.map((t) => (
+              <ColorTile
+                swatch={`var(${t.cssVar})`}
+                swatchBase="var(--color-surface)"
+                name={t.name}
+                meta={t.alpha}
+                role={t.role}
+                copyValue={`var(${t.cssVar})`}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Feedback — error + warning tints over light surface */}
+        <div>
+          <div class="mb-3 text-xs font-semibold uppercase tracking-eyebrow text-accent-text">Feedback tints</div>
+          <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {feedbackTints.map((t) => (
+              <ColorTile
+                swatch={`var(${t.cssVar})`}
+                swatchBase="var(--color-surface)"
+                name={t.name}
+                meta={t.alpha}
+                role={t.role}
+                copyValue={`var(${t.cssVar})`}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <PreviewSpec slot="specs" label="Layer" value="3 · Kiosk-specific" />
+      <PreviewSpec slot="specs" label="Count" value={`${numpadTints.length + onDarkTints.length + onDarkRecessTints.length + successTints.length + accentTints.length + feedbackTints.length} tokens · 6 families`} />
+      <PreviewSpec slot="specs" label="Naming" value="By intent, not by alpha number" />
+      <PreviewSpec slot="specs" label="Reference" value="The Semantic-Alpha Rule (DESIGN.md)" />
+    </ComponentPreview>
+  </div>
+</DocsLayout>
+
+<script>
+  // Single delegated handler for every <ColorTile> on the page. Re-attaches
+  // on Astro view-transition (astro:page-load); the bound flag prevents
+  // double-binding when the script runs again on the same DOM.
+  function initColorTiles() {
+    const tiles = document.querySelectorAll<HTMLButtonElement>('[data-color-copy]');
+
+    async function copy(btn: HTMLButtonElement) {
+      const value = btn.dataset.colorCopy ?? '';
+      const badge = btn.querySelector<HTMLElement>('[data-copy-badge]');
+
+      try {
+        await navigator.clipboard.writeText(value);
+      } catch {
+        // Fallback for non-secure contexts (file://, local http) where
+        // navigator.clipboard is unavailable. Same pattern as CodeBlock.
+        const ta = document.createElement('textarea');
+        ta.value = value;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'absolute';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } finally {
+          document.body.removeChild(ta);
+        }
+      }
+
+      if (!badge) return;
+      // Toggle data-visible — CSS in the component drives the
+      // opacity + scale + blur enter (Jakub icon-swap recipe).
+      badge.setAttribute('data-visible', 'true');
+      const prev = badge.dataset.resetTimer;
+      if (prev) window.clearTimeout(Number(prev));
+      const next = window.setTimeout(() => {
+        badge.setAttribute('data-visible', 'false');
+      }, 1200);
+      badge.dataset.resetTimer = String(next);
+    }
+
+    tiles.forEach((btn) => {
+      if (btn.dataset.colorCopyBound === '1') return;
+      btn.dataset.colorCopyBound = '1';
+      btn.addEventListener('click', () => copy(btn));
+    });
+  }
+
+  initColorTiles();
+  document.addEventListener('astro:page-load', initColorTiles);
+</script>

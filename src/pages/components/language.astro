@@ -1,0 +1,78 @@
+---
+/**
+ * Components · Language Buttons
+ *
+ * Three languages: PT / EN / ES. Active = teal bg + white text + flag.
+ * Light variant on TopBar; dark variant on ScreenSaver / Onboarding.
+ */
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import PageHeader from '../../components/docs/PageHeader.astro';
+import ComponentPreview from '../../components/preview/ComponentPreview.astro';
+import PreviewSpec from '../../components/preview/PreviewSpec.astro';
+import LanguageButton from '../../components/kiosk/LanguageButton.astro';
+import CodeBlock from '../../components/docs/CodeBlock.astro';
+import PropsTable from '../../components/docs/PropsTable.astro';
+import { languageButtonUsage } from '../../lib/usage-snippets';
+import { languageButtonProps } from '../../lib/component-props';
+---
+
+<DocsLayout
+  title="Language Buttons"
+  description="PT/EN/ES locale switcher for the URBS kiosk: light and dark surfaces."
+>
+  <PageHeader
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Components' },
+      { label: 'Language Buttons' },
+    ]}
+    eyebrow="Components"
+    title="Language Buttons"
+    lede="Three languages: PT / EN / ES. Active state: teal bg, white text + flag. Inactive: subtle bg with border. The app renders light variant on TopBar and dark variant on ScreenSaver / Onboarding (right-panel) contexts. Flip the stage to compare."
+  />
+
+  <div class="mt-8">
+    <ComponentPreview
+      title="Language selector"
+      caption="PT · EN · ES · active = PT"
+      variant="toggle"
+      defaultVariant="light"
+    >
+      <div slot="light" class="flex flex-wrap items-center justify-center gap-3">
+        <LanguageButton code="pt" active surface="light" size="md" />
+        <LanguageButton code="en"        surface="light" size="md" />
+        <LanguageButton code="es"        surface="light" size="md" />
+      </div>
+
+      <div slot="dark" class="flex flex-wrap items-center justify-center gap-3">
+        <LanguageButton code="pt" active surface="dark" size="md" />
+        <LanguageButton code="en"        surface="dark" size="md" />
+        <LanguageButton code="es"        surface="dark" size="md" />
+      </div>
+
+      <PreviewSpec slot="specs" label="Active BG" value="--color-accent" />
+      <PreviewSpec slot="specs" label="Active color" value="--color-surface · fw:700" />
+      <PreviewSpec slot="specs" label="Inactive BG light" value="--color-surface · 92%" />
+      <PreviewSpec slot="specs" label="Inactive BG dark" value="white · 10%" />
+      <PreviewSpec slot="specs" label="Inactive color light" value="slate-600 · fw:500" />
+      <PreviewSpec slot="specs" label="Inactive color dark" value="white · 65%" />
+      <PreviewSpec slot="specs" label="Border light" value="1.5px · --color-border-strong" />
+      <PreviewSpec slot="specs" label="Border dark" value="1.5px · white · 25%" />
+      <PreviewSpec slot="specs" label="Radius" value="--radius-md · 10px" />
+      <PreviewSpec slot="specs" label="Flag" value="22×16 · rounded 3px" />
+      <PreviewSpec slot="specs" label="Touch target" value="≥ 48px height (kiosk)" />
+    </ComponentPreview>
+  </div>
+
+  {/* Usage */}
+  <div class="mt-8">
+    <div class="mb-3 text-sm font-bold text-fg">Usage</div>
+    <CodeBlock code={languageButtonUsage} label="Copy usage" />
+  </div>
+
+  {/* Props */}
+  <div class="mt-6">
+    <div class="mb-3 text-sm font-bold text-fg">Props</div>
+    <PropsTable rows={languageButtonProps} />
+  </div>
+</DocsLayout>

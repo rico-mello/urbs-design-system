@@ -1,0 +1,326 @@
+---
+/**
+ * InteractiveNumpadDemo — clickable demo for /components/numpad.
+ *
+ * Renders the kiosk's right panel exactly as it appears in production
+ * (`urbs-totem/src/screens/ValueSelection.tsx:85-145`): preset rows +
+ * custom toggle + 3×4 numpad on the dark panel surface. No value display
+ * here — in the real app that lives on the LEFT split panel; this demo
+ * is scoped to the right panel only.
+ *
+ * Behaviour mirrors `:20-40` 1:1:
+ * - 4 preset rows (1/2/5/10 tickets × R$ 4,70) form a radiogroup with arrow
+ *   nav, matching the Card demo pattern.
+ * - "Custom amount" is a separate toggle (aria-pressed) — picking it clears
+ *   any preset selection and lets the numpad drive the value.
+ * - 3×4 numpad: 1–9, comma, 0, ⌫. Tapping a digit auto-enters custom mode
+ *   (mirrors production line :33).
+ *
+ * Visual feedback for digit taps without the left panel:
+ * - `:active` press effect on every key (scale-down + brighten)
+ * - sr-only aria-live region announces the running value to screen readers
+ *
+ * Chrome lives on each interactive target via static data-attributes:
+ *   preset row     → data-selected="true|false"  (drives selected chrome)
+ *   custom toggle  → data-active="true|false"    (drives active chrome)
+ * Tailwind data-* modifiers on each element apply the kiosk colors with no
+ * re-render — same single-attribute pattern as Card.astro's
+ * `data-card-state`.
+ *
+ * Keyboard contract:
+ * - Tab into the radiogroup → focuses the checked preset (or first if none)
+ * - Arrow Right/Down / Left/Up → moves between presets, selects + announces
+ * - Custom toggle: standard <button>, Tab/Space/Enter
+ * - Numpad keys: standard <button>s — Tab order follows DOM order
+ *
+ * Reduced motion: `transition-colors` on chrome and `transition-transform`
+ * on the press effect; both respected by the global prefers-reduced-motion
+ * rule in `globals.css`.
+ */
+import KioskIcon from '../icons/KioskIcon.astro';
+
+const TICKET_PRICE = 4.7;
+const PRESET_TICKETS = [1, 2, 5, 10] as const;
+const PRESETS = PRESET_TICKETS.map((tickets) => ({
+  tickets,
+  price: Number((TICKET_PRICE * tickets).toFixed(2)),
+}));
+
+/** pt-BR currency formatter — `R$ 4,70` style, matches `formatCurrency` in totem i18n. */
+const formatBRL = (n: number) =>
+  `R$ ${n.toFixed(2).replace('.', ',')}`;
+
+/** Unique id per demo so multiple instances on one page don't collide. */
+const demoId = `numpad-demo-${Math.random().toString(36).slice(2, 8)}`;
+
+/* Preset row — chrome flips on data-selected via Tailwind data-* modifiers. */
+const presetRowClass = [
+  'flex items-center justify-between rounded-lg px-5 py-3 cursor-pointer outline-none border transition-colors',
+  'border-numpad-key-border bg-numpad-key',
+  'data-[selected=true]:border-numpad-preset-selected-border data-[selected=true]:bg-numpad-preset-selected',
+  'focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-dark-panel',
+].join(' ');
+
+const presetPriceClass =
+  'font-mono text-[15px] font-bold tabular-nums text-on-dark-text-strong group-data-[selected=true]/preset:text-primary';
+
+/* `text-white/75` mirrors production's literal `rgba(255,255,255,0.75)`
+   in `urbs-totem/src/screens/ValueSelection.tsx:122` — the custom-row
+   label is the only 75% white in the kiosk and is intentionally inline
+   in the source (single-use, kept as-is). Tokenizing it would dictate
+   ahead of production. */
+const customToggleClass = [
+  'flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold cursor-pointer outline-none border transition-colors',
+  'border-numpad-key-border bg-numpad-key text-white/75',
+  'data-[active=true]:border-numpad-preset-selected-border data-[active=true]:bg-numpad-preset-selected data-[active=true]:text-primary',
+  'focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-dark-panel',
+].join(' ');
+
+/* Press feedback — `transform` + `filter` are both respected by the
+   global `prefers-reduced-motion` rule. Kept short (100ms) for a tactile
+   feel without layout impact. Sizes match production CSS in
+   `urbs-totem/src/screens/ValueSelection.tsx:131-141` (h-14, 22px). */
+const numKeyClass = [
+  'flex h-14 items-center justify-center rounded-lg border border-numpad-key-border bg-numpad-key text-[22px] font-medium text-white cursor-pointer outline-none',
+  'transition-[transform,colors,filter] duration-100',
+  'hover:bg-numpad-key/70 active:scale-[0.97] active:brightness-110',
+  'focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-dark-panel',
+].join(' ');
+
+const delKeyClass = [
+  'flex h-14 items-center justify-center rounded-lg border border-numpad-delete-border bg-numpad-delete text-white cursor-pointer outline-none',
+  'transition-[transform,colors,filter] duration-100',
+  'hover:bg-numpad-delete/80 active:scale-[0.97] active:brightness-110',
+  'focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-dark-panel',
+].join(' ');
+---
+
+<div
+  data-numpad-demo={demoId}
+  class="mx-auto flex w-full max-w-[600px] flex-col gap-6 text-white"
+>
+  {/* sr-only live region — announces the current value to screen readers
+      so the keypad has audible feedback even though the visible value
+      display lives on the LEFT panel of ValueSelection (not in this demo). */}
+  <span
+    data-numpad-live
+    data-value="23.5"
+    aria-live="polite"
+    aria-atomic="true"
+    class="sr-only"
+  >R$ 23,50</span>
+
+  {/* Presets + custom row */}
+  <div class="flex flex-col gap-1.5">
+    <div
+      role="radiogroup"
+      aria-label="Quick amount presets"
+      data-numpad-presets
+      class="flex flex-col gap-1.5"
+    >
+      {PRESETS.map((p) => {
+        const isInitial = p.tickets === 5;
+        return (
+          <button
+            type="button"
+            role="radio"
+            aria-checked={isInitial ? 'true' : 'false'}
+            data-selected={isInitial ? 'true' : 'false'}
+            tabindex={isInitial ? '0' : '-1'}
+            data-numpad-preset={String(p.tickets)}
+            data-numpad-price={p.price.toFixed(2)}
+            class={`group/preset ${presetRowClass}`}
+          >
+            <span class="text-[15px] font-semibold text-white">
+              +{p.tickets} {p.tickets === 1 ? 'Ticket' : 'Tickets'}
+            </span>
+            <span class={presetPriceClass}>{formatBRL(p.price)}</span>
+          </button>
+        );
+      })}
+    </div>
+
+    <button
+      type="button"
+      data-numpad-custom-toggle
+      data-active="false"
+      aria-pressed="false"
+      class={customToggleClass}
+    >
+      <KioskIcon name="pen" size={11} />
+      Custom amount
+    </button>
+  </div>
+
+  {/* 3×4 numpad */}
+  <div
+    role="group"
+    aria-label="Numeric keypad"
+    data-numpad-keys
+    class="grid w-full grid-cols-3 gap-2"
+  >
+    {['1', '2', '3', '4', '5', '6', '7', '8', '9', ',', '0'].map((k) => (
+      <button
+        type="button"
+        data-numpad-key={k}
+        aria-label={k === ',' ? 'Vírgula' : k}
+        class={numKeyClass}
+      >
+        {k}
+      </button>
+    ))}
+    <button
+      type="button"
+      data-numpad-key="del"
+      aria-label="Apagar"
+      class={delKeyClass}
+    >
+      <KioskIcon name="delete-left" size={18} />
+    </button>
+  </div>
+</div>
+
+<script is:inline define:vars={{ demoId }}>
+  (() => {
+    const root = document.querySelector(`[data-numpad-demo="${demoId}"]`);
+    if (!root) return;
+
+    const live = root.querySelector('[data-numpad-live]');
+    const presetButtons = Array.from(
+      root.querySelectorAll('button[data-numpad-preset]')
+    );
+    const customToggle = root.querySelector('[data-numpad-custom-toggle]');
+    const keyButtons = Array.from(
+      root.querySelectorAll('button[data-numpad-key]')
+    );
+    if (!live || !customToggle || presetButtons.length === 0) return;
+
+    /** State — mirrors ValueSelection.tsx 1:1. Initial state matches the
+        SSR markup: +5 Tickets pre-selected (chrome visible on first paint). */
+    let mode = 'preset'; // "preset" | "custom"
+    let preset = '5';
+    let value = 23.5;
+    let customInput = '';
+
+    function formatBRL(n) {
+      return 'R$ ' + n.toFixed(2).replace('.', ',');
+    }
+
+    /** Push state to the DOM — single render path for every interaction. */
+    function render() {
+      const currentValue =
+        mode === 'custom'
+          ? parseFloat(customInput.replace(',', '.')) || 0
+          : value;
+
+      live.textContent = formatBRL(currentValue);
+      live.setAttribute('data-value', String(currentValue));
+
+      presetButtons.forEach((btn) => {
+        const ticketCount = btn.getAttribute('data-numpad-preset');
+        const isChecked = mode === 'preset' && ticketCount === preset;
+        btn.setAttribute('aria-checked', String(isChecked));
+        btn.setAttribute('data-selected', String(isChecked));
+        btn.setAttribute('tabindex', isChecked ? '0' : '-1');
+      });
+
+      // If nothing is checked, keep the first preset focusable so Tab into
+      // the group still lands somewhere (WAI-ARIA radiogroup pattern).
+      if (mode !== 'preset' || !preset) {
+        presetButtons[0].setAttribute('tabindex', '0');
+      }
+
+      const isCustom = mode === 'custom';
+      customToggle.setAttribute('aria-pressed', String(isCustom));
+      customToggle.setAttribute('data-active', String(isCustom));
+    }
+
+    function selectPreset(ticketCount) {
+      const btn = presetButtons.find(
+        (b) => b.getAttribute('data-numpad-preset') === ticketCount
+      );
+      if (!btn) return;
+      const price = parseFloat(btn.getAttribute('data-numpad-price') || '0');
+      mode = 'preset';
+      preset = ticketCount;
+      value = price;
+      customInput = '';
+      render();
+    }
+
+    function moveFocus(currentBtn, direction) {
+      const idx = presetButtons.indexOf(currentBtn);
+      const nextIdx =
+        (idx + direction + presetButtons.length) % presetButtons.length;
+      const next = presetButtons[nextIdx];
+      const ticketCount = next.getAttribute('data-numpad-preset');
+      if (ticketCount) selectPreset(ticketCount);
+      next.focus();
+    }
+
+    presetButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const ticketCount = btn.getAttribute('data-numpad-preset');
+        if (ticketCount) {
+          selectPreset(ticketCount);
+          btn.focus();
+        }
+      });
+
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          moveFocus(btn, 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          moveFocus(btn, -1);
+        }
+      });
+    });
+
+    customToggle.addEventListener('click', () => {
+      mode = 'custom';
+      preset = '';
+      value = 0;
+      customInput = '';
+      render();
+    });
+
+    /** Numpad logic — copied directly from ValueSelection.tsx:28-34. */
+    function pressKey(key) {
+      // Auto-enter custom mode when any key is tapped — mirrors prod where
+      // the numpad is always usable and switching is implicit.
+      if (mode !== 'custom') {
+        mode = 'custom';
+        preset = '';
+        value = 0;
+        customInput = '';
+      }
+
+      if (key === 'del') {
+        customInput = customInput.slice(0, -1);
+        render();
+        return;
+      }
+
+      if (customInput.includes(',') && key === ',') return;
+
+      const next = customInput + key;
+      const num = parseFloat(next.replace(',', '.'));
+      if (!isNaN(num) && num <= 999.99) {
+        customInput = next;
+        render();
+      }
+    }
+
+    keyButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-numpad-key');
+        if (key) pressKey(key);
+      });
+    });
+
+    // Initial render — ensures aria-checked / aria-pressed reflect state.
+    render();
+  })();
+</script>

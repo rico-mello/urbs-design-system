@@ -1,0 +1,71 @@
+---
+/**
+ * PageHeader — consistent breadcrumb + eyebrow + h1 + lede block.
+ *
+ * `variant="hero"` uses `text-display` (52px / -1.5px tracking) for the landing.
+ * `variant="default"` uses `text-h1` (32px / -0.8px tracking) for foundations / components.
+ * Both consume the named DS tokens — letter-spacing comes from the token,
+ * never from a Tailwind utility.
+ *
+ * Pass `lede` as prop for plain text, or use the `lede` slot for HTML
+ * (e.g. inline <code>, links). Pass `breadcrumb` as an ordered list of
+ * { label, href? } — last item is the current page (no href).
+ */
+interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  breadcrumb?: BreadcrumbItem[];
+  eyebrow?: string;
+  title: string;
+  lede?: string;
+  variant?: 'default' | 'hero';
+}
+
+const { breadcrumb, eyebrow, title, lede, variant = 'default' } = Astro.props;
+
+const titleClass =
+  variant === 'hero'
+    ? 'text-display font-bold text-fg'
+    : 'text-h1 font-bold text-fg';
+
+const ledeClass = 'mt-5 max-w-prose text-base text-fg-muted sm:text-lg';
+const hasLedeSlot = Astro.slots.has('lede');
+---
+
+<header class="mb-12 lg:mb-16">
+  {breadcrumb && breadcrumb.length > 0 && (
+    <nav aria-label="Breadcrumb" class="mb-4">
+      <ol class="flex flex-wrap items-center gap-1.5 text-xs text-fg-subtle">
+        {breadcrumb.map((item, i) => (
+          <li class="flex items-center gap-1.5">
+            {i > 0 && <span aria-hidden="true" class="text-fg-subtle">/</span>}
+            {item.href ? (
+              <a href={item.href} class="rounded-sm transition-colors hover:text-fg">
+                {item.label}
+              </a>
+            ) : (
+              <span aria-current="page" class="font-medium text-fg-muted">
+                {item.label}
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )}
+
+  {eyebrow && (
+    <span class="text-xs font-semibold uppercase tracking-eyebrow text-accent-text">
+      {eyebrow}
+    </span>
+  )}
+  <h1 class:list={[eyebrow ? 'mt-3' : '', titleClass]}>{title}</h1>
+  {hasLedeSlot ? (
+    <p class={ledeClass}><slot name="lede" /></p>
+  ) : lede ? (
+    <p class={ledeClass}>{lede}</p>
+  ) : null}
+</header>

@@ -1,0 +1,147 @@
+---
+/**
+ * Components · TopBar
+ *
+ * Position: fixed top, z-index 100, transparent background.
+ * LEFT: URBS logo + balance pill. RIGHT: language buttons (PT/EN/ES) + exit.
+ * Light surface for most screens, dark for full-dark states.
+ */
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import PageHeader from '../../components/docs/PageHeader.astro';
+import ComponentPreview from '../../components/preview/ComponentPreview.astro';
+import PreviewSpec from '../../components/preview/PreviewSpec.astro';
+import LanguageButton from '../../components/kiosk/LanguageButton.astro';
+import BalancePill from '../../components/kiosk/BalancePill.astro';
+import KioskButton from '../../components/kiosk/Button.astro';
+import KioskIcon from '../../components/icons/KioskIcon.astro';
+import CodeBlock from '../../components/docs/CodeBlock.astro';
+import PropsTable from '../../components/docs/PropsTable.astro';
+import { kioskButtonUsage } from '../../lib/usage-snippets';
+import { kioskButtonProps } from '../../lib/component-props';
+---
+
+<DocsLayout
+  title="TopBar"
+  description="Persistent header for the URBS kiosk: logo, balance, language buttons and exit."
+>
+  <PageHeader
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Components' },
+      { label: 'TopBar' },
+    ]}
+    eyebrow="Components"
+    title="TopBar"
+    lede="Position: fixed top, z-index 100, transparent background. LEFT: URBS logo + balance pill. RIGHT: language buttons (PT/EN/ES) + exit button. Light surface for most screens, dark surface for full-dark states (ScreenSaver / ExitRemoveCard)."
+  />
+
+  <div class="mt-8">
+    <ComponentPreview
+      title="TopBar surfaces"
+      caption="Light · Dark (full-dark screens)"
+      variant="toggle"
+    >
+      <div slot="light" class="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-5">
+        <div class="flex items-center gap-3 sm:gap-5">
+          <img src="/logos/urbs-logo-light.svg" alt="URBS" class="h-9 w-auto sm:h-11" />
+          <div class="sm:hidden">
+            <BalancePill label="Balance" value="R$ 50,00" surface="light" size="sm" />
+          </div>
+          <div class="hidden sm:inline-flex">
+            <BalancePill value="R$ 50,00" surface="light" size="md" />
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-2 sm:justify-start sm:gap-5">
+          <div class="flex gap-1.5 sm:gap-2.5">
+            <div class="sm:hidden flex gap-1.5">
+              <LanguageButton code="pt" active surface="light" size="sm" />
+              <LanguageButton code="en" surface="light" size="sm" />
+              <LanguageButton code="es" surface="light" size="sm" />
+            </div>
+            <div class="hidden sm:flex gap-2.5">
+              <LanguageButton code="pt" active surface="light" size="md" />
+              <LanguageButton code="en" surface="light" size="md" />
+              <LanguageButton code="es" surface="light" size="md" />
+            </div>
+          </div>
+          <div class="sm:hidden">
+            <KioskButton variant="primary" size="sm" label="Exit">
+              Exit
+              <KioskIcon slot="trailing" name="right-from-bracket" size={13} />
+            </KioskButton>
+          </div>
+          <div class="hidden sm:inline-flex">
+            <KioskButton variant="primary" size="md" label="Exit">
+              Exit
+              <KioskIcon slot="trailing" name="right-from-bracket" size={16} />
+            </KioskButton>
+          </div>
+        </div>
+      </div>
+
+      <div slot="dark" class="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-5">
+        <div class="flex items-center gap-3 sm:gap-5">
+          <img src="/logos/urbs-logo-dark.svg" alt="URBS" class="h-9 w-auto sm:h-11" />
+          <div class="sm:hidden">
+            <BalancePill label="Balance" value="R$ 50,00" surface="dark" size="sm" />
+          </div>
+          <div class="hidden sm:inline-flex">
+            <BalancePill value="R$ 50,00" surface="dark" size="md" />
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-2 sm:justify-start sm:gap-5">
+          <div class="flex gap-1.5 sm:gap-2.5">
+            <div class="sm:hidden flex gap-1.5">
+              <LanguageButton code="pt" active surface="dark" size="sm" />
+              <LanguageButton code="en" surface="dark" size="sm" />
+              <LanguageButton code="es" surface="dark" size="sm" />
+            </div>
+            <div class="hidden sm:flex gap-2.5">
+              <LanguageButton code="pt" active surface="dark" size="md" />
+              <LanguageButton code="en" surface="dark" size="md" />
+              <LanguageButton code="es" surface="dark" size="md" />
+            </div>
+          </div>
+          <div class="sm:hidden">
+            <KioskButton variant="primary-dark" size="sm" label="Exit">
+              Exit
+              <KioskIcon slot="trailing" name="right-from-bracket" size={13} />
+            </KioskButton>
+          </div>
+          <div class="hidden sm:inline-flex">
+            <KioskButton variant="primary-dark" size="md" label="Exit">
+              Exit
+              <KioskIcon slot="trailing" name="right-from-bracket" size={16} />
+            </KioskButton>
+          </div>
+        </div>
+      </div>
+
+      <PreviewSpec slot="specs" label="Position" value="fixed top 0 · z-100" />
+      <PreviewSpec slot="specs" label="Padding" value="clamp 14-24px · 20-48px" />
+      <PreviewSpec slot="specs" label="Background" value="transparent (on screen BG)" />
+      <PreviewSpec slot="specs" label="Logo" value="urbs-logo · h:44px" />
+      <PreviewSpec slot="specs" label="Balance label" value='"Available balance" · uppercase 11-13px' />
+      <PreviewSpec slot="specs" label="Balance value" value="15-22px · fw:800 · tabular-nums" />
+      <PreviewSpec slot="specs" label="Lang button (active)" value="bg #00B4AE · fw:700 · no border" />
+      <PreviewSpec slot="specs" label="Lang button size" value="min-h:48px · radius 10" />
+      <PreviewSpec slot="specs" label="Lang inactive (light)" value="bg white 92% · 1.5px #C8CDD5" />
+      <PreviewSpec slot="specs" label="Lang inactive (dark)" value="bg white 10% · 1.5px white 25%" />
+      <PreviewSpec slot="specs" label="Exit button" value="bg #1A2332 · white text · fw:700" />
+      <PreviewSpec slot="specs" label="Exit icon" value="right-from-bracket · 12-17px" />
+      <PreviewSpec slot="specs" label="Dark-surface note" value="Exit hidden on ScreenSaver · ExitRemoveCard" />
+    </ComponentPreview>
+  </div>
+
+  {/* Usage */}
+  <div class="mt-8">
+    <div class="mb-3 text-sm font-bold text-fg">Usage</div>
+    <CodeBlock code={kioskButtonUsage} label="Copy usage" />
+  </div>
+
+  {/* Props */}
+  <div class="mt-6">
+    <div class="mb-3 text-sm font-bold text-fg">Props</div>
+    <PropsTable rows={kioskButtonProps} />
+  </div>
+</DocsLayout>

@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-04-29T00:00:00Z",
+  "title": "Design System: URBS Design System",
+  "extensions": {
+    "colorMeta": {
+      "urbs-brand-green": {
+        "role": "primary",
+        "displayName": "URBS Brand Green",
+        "canonical": "#2ECE78",
+        "tonalRamp": ["#0D3A22", "#136034", "#1A8447", "#22A85B", "#2ECE78", "#5BDB94", "#8DE7B3", "#C2F2D2"]
+      },
+      "urbs-brand-green-dark": {
+        "role": "primary",
+        "displayName": "URBS Brand Green Dark",
+        "canonical": "#25A862",
+        "tonalRamp": ["#082E1B", "#0E4E2B", "#15703E", "#1B8C4E", "#25A862", "#4FC07F", "#80D2A1", "#B5E5C7"]
+      },
+      "urbs-brand-teal": {
+        "role": "secondary",
+        "displayName": "URBS Brand Teal",
+        "canonical": "#00B4AE",
+        "tonalRamp": ["#003130", "#005451", "#007974", "#009893", "#00B4AE", "#3FCDC8", "#7BDDDA", "#BBEEEC"]
+      },
+      "urbs-brand-teal-aa": {
+        "role": "secondary",
+        "displayName": "URBS Brand Teal AA",
+        "canonical": "#006F6B",
+        "tonalRamp": ["#001E1D", "#003432", "#004B49", "#005D5B", "#006F6B", "#3F8C8A", "#7CABA9", "#BCD3D2"]
+      },
+      "urbs-aqua": {
+        "role": "tertiary",
+        "displayName": "URBS Aqua",
+        "canonical": "#B1FFFA",
+        "tonalRamp": ["#003330", "#015A55", "#03807A", "#02A29B", "#02C7BF", "#28E2D8", "#7DEFE8", "#B1FFFA"]
+      },
+      "curitiba-navy-deep": {
+        "role": "neutral",
+        "displayName": "Curitiba Navy Deep",
+        "canonical": "#1A2332",
+        "tonalRamp": ["#0A0E14", "#11161F", "#1A2332", "#2D3B4F", "#475568", "#6B7D90", "#9CABBA", "#D5DCE3"]
+      },
+      "curitiba-navy": {
+        "role": "neutral",
+        "displayName": "Curitiba Navy",
+        "canonical": "#1C2A3A",
+        "tonalRamp": ["#0B121A", "#121B26", "#1C2A3A", "#2F4257", "#4A5C71", "#6E7E92", "#A0AEBE", "#D8DEE6"]
+      },
+      "slate-deep": {
+        "role": "neutral",
+        "displayName": "Slate Deep",
+        "canonical": "#526679",
+        "tonalRamp": ["#1B232B", "#2A343F", "#3B4756", "#4A5868", "#526679", "#7A8B9D", "#A4B2C0", "#D2D9E1"]
+      },
+      "slate-aa": {
+        "role": "neutral",
+        "displayName": "Slate AA",
+        "canonical": "#5E6F81",
+        "tonalRamp": ["#202730", "#2F3843", "#404B59", "#525E6E", "#5E6F81", "#8693A3", "#ADB7C2", "#D6DBE2"]
+      },
+      "slate": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "#6B7B8D",
+        "tonalRamp": ["#252B33", "#363D47", "#48515D", "#5A6473", "#6B7B8D", "#909CAB", "#B3BCC7", "#D9DDE3"]
+      },
+      "slate-light": {
+        "role": "neutral",
+        "displayName": "Slate Light",
+        "canonical": "#9EAAB7",
+        "tonalRamp": ["#3A424B", "#4F5862", "#67717D", "#828C99", "#9EAAB7", "#B7C0CA", "#D0D6DD", "#E9ECEF"]
+      },
+      "slate-pale": {
+        "role": "neutral",
+        "displayName": "Slate Pale",
+        "canonical": "#C8CDD5",
+        "tonalRamp": ["#4D5158", "#646970", "#7E8389", "#9DA1A9", "#B5BAC1", "#C8CDD5", "#DEE1E5", "#F0F1F3"]
+      },
+      "slate-paler": {
+        "role": "neutral",
+        "displayName": "Slate Paler",
+        "canonical": "#E5E8ED",
+        "tonalRamp": ["#5C5F65", "#74787F", "#8E929A", "#ADB1B9", "#C7CAD1", "#DCDFE4", "#E5E8ED", "#F4F5F7"]
+      },
+      "urbs-grey": {
+        "role": "neutral",
+        "displayName": "URBS Grey",
+        "canonical": "#F0F2F5",
+        "tonalRamp": ["#5E6168", "#787C82", "#94989F", "#B1B5BB", "#CACDD2", "#DEE1E5", "#F0F2F5", "#F8F9FB"]
+      },
+      "urbs-white": {
+        "role": "neutral",
+        "displayName": "URBS White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": ["#5E6168", "#787C82", "#94989F", "#B1B5BB", "#CACDD2", "#DEE1E5", "#F4F5F7", "#FFFFFF"]
+      },
+      "feedback-error": {
+        "role": "feedback",
+        "displayName": "Feedback Error",
+        "canonical": "#E5484D",
+        "tonalRamp": ["#3A0C0E", "#5D1418", "#831C21", "#A5252B", "#C03035", "#E5484D", "#EE7E82", "#F5C0C2"]
+      },
+      "feedback-warning": {
+        "role": "feedback",
+        "displayName": "Feedback Warning",
+        "canonical": "#F5A623",
+        "tonalRamp": ["#3D2806", "#62410D", "#8B5C13", "#B17719", "#D08C1E", "#F5A623", "#F8C062", "#FBDDA9"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headlines on landing only. Single-tier — sub-headlines never escalate to display." },
+      "headline": { "displayName": "Headline (H1)", "purpose": "Page titles. One per page." },
+      "title": { "displayName": "Title (H2)", "purpose": "Section titles within a page." },
+      "body": { "displayName": "Body", "purpose": "Prose. Capped at 65–75ch (--container-prose: 72ch)." },
+      "label": { "displayName": "Label / Eyebrow", "purpose": "Uppercase eyebrows above headlines. Always urbs-brand-teal-aa for AA contrast." }
+    },
+    "shadows": [
+      { "name": "shadow-xs", "value": "0 1px 2px rgba(16, 24, 40, 0.04)", "purpose": "Subtle border-bottom on sticky headers. Almost imperceptible." },
+      { "name": "shadow-sm", "value": "0 1px 3px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.04)", "purpose": "Small pop-out elements, active dropdowns." },
+      { "name": "shadow-md", "value": "0 4px 8px -2px rgba(16, 24, 40, 0.08), 0 2px 4px -2px rgba(16, 24, 40, 0.04)", "purpose": "Cards in hover state. The 'pickable' signal." },
+      { "name": "shadow-lg", "value": "0 12px 16px -4px rgba(16, 24, 40, 0.08), 0 4px 6px -2px rgba(16, 24, 40, 0.04)", "purpose": "Modals, significant popovers. Reserved for true overlays." }
+    ],
+    "motion": [
+      { "name": "transition-default", "value": "200ms cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Default easing for hover/state transitions across components." },
+      { "name": "view-transition-fade-out", "value": "200ms cubic-bezier(0.4, 0, 0.2, 1) both", "purpose": "Outgoing main canvas fade. Sidebar/TopBar swap instantly outside this transition." },
+      { "name": "view-transition-fade-in", "value": "220ms 200ms cubic-bezier(0.4, 0, 0.2, 1) both", "purpose": "Incoming main canvas fade-in. Sequential after fade-out (200ms delay)." },
+      { "name": "card-lift", "value": "transform: translateY(-2px); transition: 200ms", "purpose": "Card hover lift. Pairs with shadow-md elevation." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" },
+      { "name": "viewport-kiosk", "value": "1920x1080" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main CTA across both docs site and kiosk. Brand green at rest, dark green on hover, teal focus ring at 2px offset.",
+      "html": "<button class=\"ds-btn-primary\">Continuar</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 24px; background: #2ECE78; color: #FFFFFF; font-family: 'Outfit', system-ui, sans-serif; font-size: 16px; font-weight: 600; line-height: 1; letter-spacing: normal; border: none; border-radius: 12px; cursor: pointer; transition: background 200ms cubic-bezier(0.4, 0, 0.2, 1), transform 200ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-primary:hover { background: #25A862; } .ds-btn-primary:focus-visible { outline: 2px solid #00B4AE; outline-offset: 2px; } .ds-btn-primary:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Neutral action. White surface with thin slate border. Promotes to grey-tinted background on hover.",
+      "html": "<button class=\"ds-btn-secondary\">Cancelar</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 24px; background: #FFFFFF; color: #1A2332; font-family: 'Outfit', system-ui, sans-serif; font-size: 16px; font-weight: 600; line-height: 1; border: 1px solid #C8CDD5; border-radius: 12px; cursor: pointer; transition: background 200ms cubic-bezier(0.4, 0, 0.2, 1), border-color 200ms; } .ds-btn-secondary:hover { background: #F0F2F5; border-color: #526679; } .ds-btn-secondary:focus-visible { outline: 2px solid #00B4AE; outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Lowest-emphasis tertiary action. No border, no background at rest. AA-safe teal text.",
+      "html": "<button class=\"ds-btn-ghost\">Saiba mais</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 16px; background: transparent; color: #006F6B; font-family: 'Outfit', system-ui, sans-serif; font-size: 16px; font-weight: 600; line-height: 1; border: none; border-radius: 12px; cursor: pointer; transition: background 200ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-ghost:hover { background: #F0F2F5; } .ds-btn-ghost:focus-visible { outline: 2px solid #00B4AE; outline-offset: 2px; }"
+    },
+    {
+      "name": "Navigation Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Landing nav card. Flat at rest, lifts on hover with shadow-md and a subtle teal border tint.",
+      "html": "<a class=\"ds-card-nav\" href=\"#\"><span class=\"ds-card-nav__eyebrow\">Foundation</span><h3 class=\"ds-card-nav__title\">Foundations</h3><p class=\"ds-card-nav__desc\">Tokens, scales and primitives.</p><span class=\"ds-card-nav__cta\">Explore →</span></a>",
+      "css": ".ds-card-nav { display: flex; flex-direction: column; padding: 24px; background: #FFFFFF; color: #1A2332; border: 1px solid #E5E8ED; border-radius: 14px; text-decoration: none; transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1), border-color 200ms, box-shadow 200ms; } .ds-card-nav:hover { transform: translateY(-2px); border-color: rgba(0, 180, 174, 0.4); box-shadow: 0 4px 8px -2px rgba(16, 24, 40, 0.08), 0 2px 4px -2px rgba(16, 24, 40, 0.04); } .ds-card-nav:focus-visible { outline: 2px solid #00B4AE; outline-offset: 2px; } .ds-card-nav__eyebrow { font-family: 'Outfit', system-ui, sans-serif; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: #006F6B; } .ds-card-nav__title { margin: 8px 0 0; font-family: 'Outfit', system-ui, sans-serif; font-size: 24px; font-weight: 700; line-height: 1.25; color: #1A2332; } .ds-card-nav__desc { margin: 12px 0 0; font-family: 'Outfit', system-ui, sans-serif; font-size: 14px; line-height: 1.5; color: #526679; } .ds-card-nav__cta { margin-top: 24px; font-family: 'Outfit', system-ui, sans-serif; font-size: 14px; font-weight: 600; color: #006F6B; transition: transform 200ms; } .ds-card-nav:hover .ds-card-nav__cta { transform: translateX(2px); }"
+    },
+    {
+      "name": "Input Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Form input. White surface with slate border. Teal focus ring. Same focus treatment as buttons.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Digite o valor\" />",
+      "css": ".ds-input { display: block; width: 100%; height: 52px; padding: 0 16px; background: #FFFFFF; color: #1A2332; font-family: 'Outfit', system-ui, sans-serif; font-size: 16px; line-height: 1.5; border: 1px solid #C8CDD5; border-radius: 8px; transition: border-color 200ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-input::placeholder { color: #9EAAB7; } .ds-input:focus-visible { outline: 2px solid #00B4AE; outline-offset: 2px; border-color: #00B4AE; }"
+    },
+    {
+      "name": "Spec Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Hero spec chip from landing — translucent teal background with leading dot. Used for technical specs (resolution, locale, framework).",
+      "html": "<span class=\"ds-chip-spec\"><span class=\"ds-chip-spec__dot\"></span>1920 × 1080 light theme</span>",
+      "css": ".ds-chip-spec { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: rgba(0, 180, 174, 0.08); color: #526679; font-family: 'Outfit', system-ui, sans-serif; font-size: 14px; font-weight: 500; line-height: 1; border: 1px solid rgba(0, 180, 174, 0.2); border-radius: 8px; } .ds-chip-spec__dot { width: 6px; height: 6px; background: #00B4AE; border-radius: 999px; }"
+    },
+    {
+      "name": "Eyebrow Label",
+      "kind": "custom",
+      "refersTo": "label",
+      "description": "Semantic eyebrow above headlines. 12px, 600 weight, uppercase, 0.12em tracking. Always urbs-brand-teal-aa for AA contrast.",
+      "html": "<span class=\"ds-eyebrow\">URBS</span>",
+      "css": ".ds-eyebrow { display: inline-block; font-family: 'Outfit', system-ui, sans-serif; font-size: 12px; font-weight: 600; line-height: 1; letter-spacing: 0.12em; color: #006F6B; text-transform: uppercase; }"
+    },
+    {
+      "name": "Balance Pill",
+      "kind": "custom",
+      "refersTo": "balance-pill",
+      "description": "Signature kiosk component — rounded-full white pill with brand-green tabular-nums currency. Flat (no shadow) over both white and dark surfaces.",
+      "html": "<div class=\"ds-balance-pill\"><span class=\"ds-balance-pill__label\">Saldo</span><span class=\"ds-balance-pill__value\">R$ 12,40</span></div>",
+      "css": ".ds-balance-pill { display: inline-flex; align-items: baseline; gap: 12px; padding: 12px 24px; background: #FFFFFF; border-radius: 999px; font-family: 'Outfit', system-ui, sans-serif; } .ds-balance-pill__label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: #526679; } .ds-balance-pill__value { font-size: 24px; font-weight: 700; line-height: 1; color: #2ECE78; font-variant-numeric: tabular-nums; letter-spacing: -0.5px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Civic Specimen",
+    "overview": "Cada componente do URBS DS está exposto como peça de evidência num gabinete civil — etiquetado, contextualizado, com proveniência. A docs site não é uma vitrine SaaS, é um catálogo: micro-tipografia precisa, eyebrows com função semântica, composição quase museológica. O sistema serve a um produto público real (totem de recarga em terminais de Curitiba) e essa origem civic-utility é a âncora estética. A página é o produto. O register é brand: hero forte, foundations apresentadas como artefatos, process/ exposto como camada de portfolio. Mas a personalidade herdada do produto-mãe é Confiável · Civil · Eficiente — e isso significa que mesmo sendo brand, o sistema rejeita ornamento gratuito. Tudo o que aparece tem função de evidência ou de orientação. Não há decoração. O DS rejeita explicitamente: site de prefeitura genérico (.gov.br), SaaS template (Linear-clone, Stripe-clone, hero gradient roxo), dashboard Vercel/Notion (sidebar + grid de cards cinza-claro), portfolio AI-gerado (Inter font, gradient mesh, glassmorphism, cards aninhados). A docs site usa o próprio sistema que documenta — token violation no chrome da própria doc é falha de credibilidade.",
+    "keyCharacteristics": [
+      "Civic-utility sobre tech-startup. Transit-grade sobre cinematic.",
+      "Three-layer token architecture exposta. Componentes consomem a camada componente; hex no componente é bug.",
+      "Light theme primário (#F0F2F5 bg / #FFFFFF surface); dark theme calibrado (#0A0A0A / #111111) com brand green flipando para aqua.",
+      "Outfit variable (latin subset, self-hosted, ~30KB woff2). Sem Google Fonts request.",
+      "Flat-by-default; sombras só aparecem como resposta a estado (hover, focus, active).",
+      "Kiosk-truth: preview stages renderizam componentes em #FFFFFF / #1C2A3A (surfaces reais do produto), nunca no chrome da doc."
+    ],
+    "rules": [
+      { "name": "The Aqua-Flip Rule", "body": "Em dark mode, --color-primary e --color-accent flipam para urbs-aqua (#B1FFFA). O brand green saturado quebra o ritmo monochrome-aqua dark. Apenas --color-success (checkmarks, feedback positivo) permanece verde — a função semântica supera a coerência cromática.", "section": "colors" },
+      { "name": "The Tinted-Neutral Rule", "body": "Não há #000 nem cinza puro no sistema. Slate é tintada para slightly-blue (chroma toward navy hue). A única exceção é dark mode, onde o sistema usa neutros achromáticos (#0A0A0A, #111111) — decisão deliberada para que o aqua mark fique elétrico contra eles.", "section": "colors" },
+      { "name": "The Kiosk-Truth Reset Rule", "body": "Componentes embarcados em preview stages ([data-preview-stage]) sempre renderizam com os tokens primitivos do kiosk, nunca com os tokens AA-shifted da doc. O contrato 1:1 com produção é absoluto, mesmo quando força exceção WCAG documentada.", "section": "colors" },
+      { "name": "The Single-Family Rule", "body": "Outfit carrega tudo. Não há serif para display, nem mono para subtítulos. Hierarquia vem de peso (400/600/700/800) + tamanho + tracking — nunca de família.", "section": "typography" },
+      { "name": "The Negative-Tracking Rule", "body": "Display e Headline usam tracking negativo (-1.5px / -0.8px) para que peso 700 não pareça inflated em tamanhos grandes. Body e abaixo usam normal ou positivo — texto pequeno precisa de respiro.", "section": "typography" },
+      { "name": "The Eyebrow Rule", "body": "Eyebrows são 12px, 600, uppercase, tracking 0.12em, sempre em urbs-brand-teal-aa. São rótulos semânticos (URBS, FOUNDATION, etc.), não decoração — quando aparecem, classificam o conteúdo abaixo.", "section": "typography" },
+      { "name": "The Flat-At-Rest Rule", "body": "Surfaces são planas. Sombra é sempre evento, nunca estado padrão. Se um componente carrega sombra parado, é bug — exceto modais/popovers que existem precisamente para flutuar.", "section": "elevation" },
+      { "name": "The Geist-Soft Rule", "body": "Sombras são neutras (rgba(16, 24, 40, ...), navy-tinted), opacity ≤8%, offsets ≤12px. Sem drop-shadow forte, sem box-shadow colorido por brand. A profundidade é elegante, não dramática.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do consumir tokens da camada componente (--color-primary, --space-6, --radius-lg). Hex no componente é bug.",
+      "Do usar Outfit weight contrast para hierarquia (400 body / 600 label / 700 título / 800 número kiosk).",
+      "Do começar componentes flat. Sombra entra apenas em hover/focus/active.",
+      "Do usar urbs-brand-teal-aa (#006F6B) para qualquer texto teal sobre urbs-grey ou urbs-white. AA 4.5:1 obrigatório.",
+      "Do usar [data-preview-stage] em qualquer container que renderize componente real do kiosk — força reset para tokens de produção.",
+      "Do capear linhas de prose em 65–75ch (--container-prose: 72ch).",
+      "Do respeitar prefers-reduced-motion em CSS e em código JS (Framer Motion useReducedMotion).",
+      "Do flipar --color-primary e --color-accent para urbs-aqua em dark mode. --color-success permanece verde por função semântica.",
+      "Do posicionar a Curitiba Navy (#1C2A3A) sempre como ::before com mix-blend-mode: multiply sobre a foto-base — nunca como cor sólida."
+    ],
+    "donts": [
+      "Don't usar #000 ou cinza puro. Tudo que for neutro passa pela slate-* scale (slightly navy-tinted).",
+      "Don't usar Inter, system fonts, ou Google Fonts CDN. Outfit é self-hosted, latin-only.",
+      "Don't usar border-left ou border-right >1px como acento colorido em cards, callouts ou alerts. Side-stripe borders são banidas.",
+      "Don't aplicar background-clip: text com gradient (gradient text). Ênfase via peso ou tamanho, sempre.",
+      "Don't usar glassmorphism ou backdrop-blur como decoração. Backdrop-blur é permitido apenas no TopBar (sticky chrome) com bg semi-opaco.",
+      "Don't aninhar cards. Card dentro de card é always wrong (regra absoluta do impeccable).",
+      "Don't usar gradient mesh, hero gradient roxo, ou qualquer chrome SaaS-template. Anti-reference declarada em PRODUCT.md.",
+      "Don't usar em dash em copy. Use vírgulas, dois-pontos, ponto-e-vírgula, parênteses ou ponto. -- também não.",
+      "Don't animar layout properties (width, height, top, left). Use transform e opacity.",
+      "Don't usar bounce/elastic easing. Curvas exponenciais (ease-out-quart, quint, expo) only.",
+      "Don't quebrar o contrato kiosk-truth nas previews. Se um token AA-safe da doc renderiza diferente da produção dentro de [data-preview-stage], é bug — não decisão criativa.",
+      "Don't introduzir um componente novo sem que ele exista (ou esteja para existir) no urbs-totem/. A docs site espelha produção, não cria patterns."
+    ]
+  }
+}

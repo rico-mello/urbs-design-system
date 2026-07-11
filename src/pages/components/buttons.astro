@@ -1,0 +1,103 @@
+---
+/**
+ * Components · Buttons (CTAButton)
+ *
+ * Three variants × three sizes. Primary green for affirmative actions,
+ * secondary for alternatives, ghost for lower emphasis.
+ */
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import PageHeader from '../../components/docs/PageHeader.astro';
+import ComponentPreview from '../../components/preview/ComponentPreview.astro';
+import PreviewSpec from '../../components/preview/PreviewSpec.astro';
+import CTAButton from '../../components/kiosk/CTAButton.astro';
+import KioskIcon from '../../components/icons/KioskIcon.astro';
+import CodeBlock from '../../components/docs/CodeBlock.astro';
+import PropsTable from '../../components/docs/PropsTable.astro';
+import { ctaButtonUsage } from '../../lib/usage-snippets';
+import { ctaButtonProps } from '../../lib/component-props';
+---
+
+<DocsLayout
+  title="Buttons"
+  description="CTA buttons for the URBS Card Recharge Totem: three variants × three sizes."
+>
+  <PageHeader
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Components' },
+      { label: 'Buttons' },
+    ]}
+    eyebrow="Components"
+    title="Buttons"
+  >
+    <Fragment slot="lede">
+      Three variants × three sizes. Primary (green <span class="font-mono">#2ECE78</span>) for affirmative actions, secondary for alternatives, ghost for lower emphasis.
+    </Fragment>
+  </PageHeader>
+
+  {/* Variants */}
+  <div class="mt-8">
+    <ComponentPreview title="Variants" caption="Primary · Secondary · Ghost" variant="light">
+      <div class="flex flex-wrap items-center gap-4">
+        <CTAButton variant="primary" size="lg">
+          Primary
+          <KioskIcon slot="trailing" name="arrow-right" size={18} />
+        </CTAButton>
+        <CTAButton variant="secondary" size="lg">
+          <KioskIcon slot="leading" name="arrow-left" size={18} />
+          Secondary
+        </CTAButton>
+        <CTAButton variant="ghost" size="lg">Ghost</CTAButton>
+      </div>
+
+      <PreviewSpec slot="specs" label="Primary BG" value="#2ECE78" />
+      <PreviewSpec slot="specs" label="Primary Color" value="#FFFFFF · fw:700" />
+      <PreviewSpec slot="specs" label="Secondary Border" value="2px solid #C8CDD5" />
+      <PreviewSpec slot="specs" label="Ghost Border" value="2px solid transparent" />
+      <PreviewSpec slot="specs" label="Radius" value="10–14px" />
+      <PreviewSpec slot="specs" label="Icon size" value="18px · arrow-right / arrow-left" />
+    </ComponentPreview>
+  </div>
+
+  {/* Sizes */}
+  <div class="mt-6">
+    <ComponentPreview title="Sizes" caption="sm · md · lg" variant="light">
+      <div class="flex flex-wrap items-center gap-4">
+        <CTAButton variant="primary" size="sm">
+          Small · 44px
+          <KioskIcon slot="trailing" name="arrow-right" size={14} />
+        </CTAButton>
+        <CTAButton variant="primary" size="md">
+          Medium · 52px
+          <KioskIcon slot="trailing" name="arrow-right" size={16} />
+        </CTAButton>
+        <CTAButton variant="primary" size="lg">
+          Large · 60px
+          <KioskIcon slot="trailing" name="arrow-right" size={18} />
+        </CTAButton>
+      </div>
+
+      <PreviewSpec slot="specs" label="sm height" value="44px" />
+      <PreviewSpec slot="specs" label="sm padding" value="0 20px" />
+      <PreviewSpec slot="specs" label="sm font" value="14px / r:10" />
+      <PreviewSpec slot="specs" label="md height" value="52px" />
+      <PreviewSpec slot="specs" label="md padding" value="0 28px" />
+      <PreviewSpec slot="specs" label="md font" value="16px / r:12" />
+      <PreviewSpec slot="specs" label="lg height" value="60px" />
+      <PreviewSpec slot="specs" label="lg padding" value="0 36px" />
+      <PreviewSpec slot="specs" label="lg font" value="18px / r:14" />
+    </ComponentPreview>
+  </div>
+
+  {/* Usage */}
+  <div class="mt-8">
+    <div class="mb-3 text-sm font-bold text-fg">Usage</div>
+    <CodeBlock code={ctaButtonUsage} label="Copy usage" />
+  </div>
+
+  {/* Props */}
+  <div class="mt-6">
+    <div class="mb-3 text-sm font-bold text-fg">Props</div>
+    <PropsTable rows={ctaButtonProps} />
+  </div>
+</DocsLayout>

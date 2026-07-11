@@ -1,0 +1,89 @@
+---
+/**
+ * Components · Balance Pill
+ *
+ * TopBar indicator that appears once the user's card is read.
+ * OK (green) and Low (red, below R$ 4,70 — the ticket price).
+ */
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import PageHeader from '../../components/docs/PageHeader.astro';
+import ComponentPreview from '../../components/preview/ComponentPreview.astro';
+import PreviewSpec from '../../components/preview/PreviewSpec.astro';
+import KioskBalancePill from '../../components/kiosk/BalancePill.astro';
+import KioskIcon from '../../components/icons/KioskIcon.astro';
+import CodeBlock from '../../components/docs/CodeBlock.astro';
+import PropsTable from '../../components/docs/PropsTable.astro';
+import { balancePillUsage } from '../../lib/usage-snippets';
+import { balancePillProps } from '../../lib/component-props';
+---
+
+<DocsLayout
+  title="Balance Pill"
+  description="TopBar balance indicator for the URBS kiosk: OK / Low states across light and dark surfaces."
+>
+  <PageHeader
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Components' },
+      { label: 'Balance Pill' },
+    ]}
+    eyebrow="Components"
+    title="Balance Pill"
+  >
+    <Fragment slot="lede">
+      TopBar indicator that appears once the user's card is read. Two value states: <strong class="text-fg">OK</strong> (green) and <strong class="text-fg">Low</strong> (red, below R$&nbsp;4,70, the ticket price). Ships on both light screens and the dark-panel screens (onboarding, value-selection, screen-saver). Flip the stage above to compare.
+    </Fragment>
+  </PageHeader>
+
+  <div class="mt-8">
+    <ComponentPreview
+      title="Balance states"
+      caption="OK · Low"
+      variant="toggle"
+      defaultVariant="light"
+    >
+      <div slot="light" class="flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
+        <KioskBalancePill label="Balance" value="R$ 50,00" surface="light" state="ok" size="sm" />
+        <div class="inline-flex items-center gap-3">
+          <KioskBalancePill label="Balance" value="R$ 2,50" surface="light" state="low" size="sm" />
+          <div class="inline-flex items-center gap-1.5 text-error">
+            <KioskIcon name="triangle-exclamation" size={13} />
+            <span class="text-[13px] font-semibold">Low balance</span>
+          </div>
+        </div>
+      </div>
+
+      <div slot="dark" class="flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
+        <KioskBalancePill label="Balance" value="R$ 50,00" surface="dark" state="ok" size="sm" />
+        <div class="inline-flex items-center gap-3">
+          <KioskBalancePill label="Balance" value="R$ 2,50" surface="dark" state="low" size="sm" />
+          <div class="inline-flex items-center gap-1.5 text-error">
+            <KioskIcon name="triangle-exclamation" size={13} />
+            <span class="text-[13px] font-semibold">Low balance</span>
+          </div>
+        </div>
+      </div>
+
+      <PreviewSpec slot="specs" label="BG light" value="--color-surface · 95%" />
+      <PreviewSpec slot="specs" label="BG dark"  value="white · 6%" />
+      <PreviewSpec slot="specs" label="Border light" value="1.5px · --color-border" />
+      <PreviewSpec slot="specs" label="Border dark"  value="1.5px · white · 15%" />
+      <PreviewSpec slot="specs" label="Radius" value="--radius-md · 10px" />
+      <PreviewSpec slot="specs" label="Label" value="11px · 500 · --color-text-secondary" />
+      <PreviewSpec slot="specs" label="Value OK"  value="18px · 800 · --color-primary" />
+      <PreviewSpec slot="specs" label="Value Low" value="18px · 800 · --color-error" />
+    </ComponentPreview>
+  </div>
+
+  {/* Usage */}
+  <div class="mt-8">
+    <div class="mb-3 text-sm font-bold text-fg">Usage</div>
+    <CodeBlock code={balancePillUsage} label="Copy usage" />
+  </div>
+
+  {/* Props */}
+  <div class="mt-6">
+    <div class="mb-3 text-sm font-bold text-fg">Props</div>
+    <PropsTable rows={balancePillProps} />
+  </div>
+</DocsLayout>

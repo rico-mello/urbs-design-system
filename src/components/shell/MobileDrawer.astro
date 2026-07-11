@@ -1,0 +1,201 @@
+---
+/**
+ * MobileDrawer — off-canvas nav for <1024px.
+ *
+ * Anchor-based (same config as Sidebar). Clicking a link scrolls to the
+ * section and closes the drawer. Opened by TopBar's mobile-menu-toggle,
+ * closed by backdrop click, close button, Escape key, link click, or
+ * resize to desktop.
+ */
+import { nav } from '../../config/nav.ts';
+import IconClose from '../icons/IconClose.astro';
+
+const norm = (p: string) => (p.length > 1 && p.endsWith('/') ? p.slice(0, -1) : p);
+
+const currentPath = norm(Astro.url.pathname);
+const isLanding = currentPath === '/';
+
+function isActivePath(href: string): boolean {
+  if (href.startsWith('/#') || href === '/') {
+    return href === '/' && isLanding;
+  }
+  return currentPath === norm(href);
+}
+---
+
+<div
+  id="mobile-drawer"
+  class="fixed inset-0 z-[60] lg:hidden"
+  aria-hidden="true"
+  data-open="false"
+  inert
+>
+  <!-- Backdrop -->
+  <div
+    data-backdrop
+    class="absolute inset-0 bg-dark-panel/40 opacity-0 transition-opacity duration-200 ease-out data-[open=true]:opacity-100"
+    data-open="false"
+  ></div>
+
+  <!-- Panel — div (not aside) because role="dialog" is incompatible with
+       <aside>'s implicit "complementary" landmark role. Lighthouse a11y
+       audit "Uses ARIA roles only on compatible elements" flagged this. -->
+  <div
+    class="absolute left-0 top-0 flex h-full -translate-x-full flex-col border-r border-border bg-surface transition-transform duration-200 ease-out data-[open=true]:translate-x-0 data-[open=true]:shadow-lg"
+    style="width: var(--sidebar-w)"
+    data-panel
+    data-open="false"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Navigation menu"
+  >
+    <div class="flex h-[var(--header-h)] items-center justify-between border-b border-border px-4">
+      <span class="text-sm font-semibold text-fg">Menu</span>
+      <button
+        id="mobile-drawer-close"
+        type="button"
+        aria-label="Close menu"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-md text-fg-muted transition-colors hover:bg-surface-sunken hover:text-fg"
+      >
+        <IconClose size={18} />
+      </button>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto px-3 py-4">
+      {nav.map((group) => (
+        <div class="mb-6">
+          <h3 class="mb-2 px-2 text-xs font-semibold uppercase tracking-wide text-accent-text">
+            {group.label}
+          </h3>
+          <ul class="flex flex-col gap-0.5">
+            {group.items.map((item) => {
+              const active = isActivePath(item.href);
+              return (
+                <li>
+                  <a
+                    href={item.href}
+                    data-drawer-link
+                    aria-current={active ? 'page' : undefined}
+                    class:list={[
+                      'flex min-h-[48px] items-center rounded-md px-2 py-2 text-sm transition-colors hover:bg-surface-sunken hover:text-fg',
+                      active
+                        ? 'bg-accent/10 font-medium text-accent-text'
+                        : 'text-fg-muted',
+                    ]}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+
+      {/* Author byline — mirrors the desktop TopBar pill */}
+      <div class="mt-2 border-t border-border px-2 pt-4">
+        <a
+          href="https://ricomello.design"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Author portfolio (opens new tab)"
+          class="inline-flex min-h-[44px] items-center rounded-md border border-border bg-surface px-3 text-sm font-medium text-fg-muted transition-colors hover:border-accent/40 hover:bg-accent/5 hover:text-accent-text"
+        >
+          Rico Mello
+        </a>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<script>
+  // Re-attaches every Astro view-transition (astro:page-load).
+  // Drawer DOM is re-rendered between routes; old listeners point to
+  // detached nodes. The bound-flag on each button prevents double-bind.
+  function initMobileDrawer() {
+    const drawer = document.getElementById('mobile-drawer');
+    const toggle = document.getElementById('mobile-menu-toggle');
+    const closeBtn = document.getElementById('mobile-drawer-close');
+    const backdrop = drawer?.querySelector<HTMLElement>('[data-backdrop]');
+    const panel = drawer?.querySelector<HTMLElement>('[data-panel]');
+    const links = drawer?.querySelectorAll<HTMLAnchorElement>('[data-drawer-link]');
+    if (!drawer || !toggle) return;
+
+    function setOpen(open: boolean) {
+      if (!drawer || !backdrop || !panel || !toggle) return;
+      drawer.setAttribute('aria-hidden', String(!open));
+      if (open) drawer.removeAttribute('inert');
+      else drawer.setAttribute('inert', '');
+      drawer.dataset.open = String(open);
+      backdrop.dataset.open = String(open);
+      panel.dataset.open = String(open);
+      toggle.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+
+    if (toggle.dataset.drawerBound !== '1') {
+      toggle.dataset.drawerBound = '1';
+      toggle.addEventListener('click', () => setOpen(true));
+    }
+    if (closeBtn && closeBtn.dataset.drawerBound !== '1') {
+      closeBtn.dataset.drawerBound = '1';
+      closeBtn.addEventListener('click', () => setOpen(false));
+    }
+    if (backdrop && backdrop.dataset.drawerBound !== '1') {
+      backdrop.dataset.drawerBound = '1';
+      backdrop.addEventListener('click', () => setOpen(false));
+    }
+    links?.forEach((a) => {
+      if (a.dataset.drawerBound !== '1') {
+        a.dataset.drawerBound = '1';
+        a.addEventListener('click', () => setOpen(false));
+      }
+    });
+  }
+
+  // Document-level listeners are bound once (page-load re-runs would
+  // double-bind escape and matchMedia handlers).
+  let docBound = false;
+  function bindDocOnce() {
+    if (docBound) return;
+    docBound = true;
+
+    document.addEventListener('keydown', (e) => {
+      const drawer = document.getElementById('mobile-drawer');
+      if (e.key === 'Escape' && drawer?.dataset.open === 'true') {
+        drawer.setAttribute('aria-hidden', 'true');
+        drawer.setAttribute('inert', '');
+        drawer.dataset.open = 'false';
+        const tog = document.getElementById('mobile-menu-toggle');
+        tog?.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      }
+    });
+
+    const mql = window.matchMedia('(min-width: 1024px)');
+    mql.addEventListener('change', (e) => {
+      if (!e.matches) return;
+      const drawer = document.getElementById('mobile-drawer');
+      if (drawer && drawer.dataset.open === 'true') {
+        drawer.setAttribute('aria-hidden', 'true');
+        drawer.setAttribute('inert', '');
+        drawer.dataset.open = 'false';
+        document.body.style.overflow = '';
+      }
+    });
+  }
+
+  initMobileDrawer();
+  bindDocOnce();
+  document.addEventListener('astro:page-load', initMobileDrawer);
+</script>
+
+<style>
+  /* Ensure drawer root is truly invisible when closed (avoid capturing clicks) */
+  #mobile-drawer[data-open='false'] {
+    pointer-events: none;
+  }
+  #mobile-drawer[data-open='true'] {
+    pointer-events: auto;
+  }
+</style>

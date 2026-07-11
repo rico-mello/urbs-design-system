@@ -1,0 +1,33 @@
+---
+/**
+ * PreviewSpec — key/value row inside a ComponentPreview specs grid.
+ *
+ * Usage inside <slot name="specs">:
+ *
+ *   <PreviewSpec label="Default BG" value="#FFFFFF" />
+ *   <PreviewSpec label="Radius" value="16px" />
+ *
+ * For multi-line or rich values, pass children instead of `value`:
+ *
+ *   <PreviewSpec label="Glow">
+ *     <code>0 4px 20px rgba(46,206,120,0.12)</code>
+ *   </PreviewSpec>
+ */
+
+export interface Props {
+  label: string;
+  /** Simple string value — for rich content, use children instead */
+  value?: string;
+}
+
+const { label, value } = Astro.props;
+---
+
+<div>
+  <dt class="text-[10px] font-bold uppercase tracking-wide text-fg-subtle">
+    {label}
+  </dt>
+  <dd class="mt-1 font-mono text-xs font-semibold text-fg">
+    {value ?? <slot />}
+  </dd>
+</div>

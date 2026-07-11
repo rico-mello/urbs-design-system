@@ -1,0 +1,86 @@
+---
+/**
+ * ColorTile — clickable color swatch with one-tap clipboard copy.
+ *
+ * Used by /foundations/colors. Each tile carries a swatch above and a
+ * 2-3 line label block below (name, optional mono meta, optional role).
+ * Click copies `copyValue` to the clipboard; a "Copied" badge fades in
+ * for 1.2s on the top-right of the swatch.
+ *
+ * Wiring lives in the page (single delegated handler over `[data-color-copy]`)
+ * so multiple grids on the same page share one script instance.
+ */
+
+export interface Props {
+  /** CSS color value rendered as the swatch background. */
+  swatch: string;
+  /** Display name (e.g. "green-400" or "primary"). */
+  name: string;
+  /** Optional mono meta line — typically the hex or var name. */
+  meta?: string;
+  /** Optional role description shown below the meta line. */
+  role?: string;
+  /** Value written to the clipboard on click. */
+  copyValue: string;
+  /**
+   * Optional opaque base painted under the swatch — required for
+   * translucent tints (rgba) so the docs preview matches the surface
+   * the token ships against (e.g. dark navy for on-dark families).
+   * When omitted the swatch sits directly on the tile's white surface.
+   */
+  swatchBase?: string;
+}
+
+const { swatch, name, meta, role, copyValue, swatchBase } = Astro.props;
+---
+
+<button
+  type="button"
+  data-color-copy={copyValue}
+  aria-label={`Copy ${copyValue}`}
+  class="group relative flex w-full cursor-pointer flex-col overflow-hidden rounded-xl border border-border bg-surface p-0 text-left transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-md"
+>
+  <div
+    class="block w-full shrink-0"
+    style={
+      swatchBase
+        ? `height:72px;background-color:${swatchBase};background-image:linear-gradient(${swatch},${swatch})`
+        : `height:72px;background:${swatch}`
+    }
+  ></div>
+  <div class="flex-1 px-3.5 py-3">
+    <div class="text-xs font-bold text-fg">{name}</div>
+    {meta && (
+      <div class="mt-0.5 font-mono text-xs tabular-nums text-fg-muted">{meta}</div>
+    )}
+    {role && (
+      <div class:list={[meta ? 'mt-1' : 'mt-0.5', 'font-mono text-xs text-fg-subtle']}>
+        {role}
+      </div>
+    )}
+  </div>
+
+  {/* Copy feedback — top-right floating badge. Materialize-style enter
+      (opacity + scale + blur, Jakub icon-swap recipe) so the
+      micro-confirmation feels tactile rather than pop-in. The JS island
+      toggles `data-visible` on click; CSS handles the rest. */}
+  <span
+    data-copy-badge
+    class="pointer-events-none absolute right-2 top-2 inline-flex items-center gap-1 rounded-md bg-success px-2 py-1 text-[11px] font-semibold text-white opacity-0 scale-[0.9] blur-[2px] transition-[opacity,scale,filter] duration-150 data-[visible=true]:opacity-100 data-[visible=true]:scale-100 data-[visible=true]:blur-none"
+  >
+    <svg
+      width="11"
+      height="11"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="3"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
+    Copied
+  </span>
+</button>

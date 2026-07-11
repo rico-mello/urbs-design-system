@@ -1,0 +1,103 @@
+---
+/**
+ * PropsTable — renders a component API surface (props + slots).
+ *
+ * Layout follows the Shadcn/Stripe convention:
+ * - sm+ : proper <table> with Prop / Type / Default / Description columns
+ * - <sm : each row collapses into a stacked key-value card (horizontal
+ *         table scroll on mobile is a known a11y + UX pain, so we stack)
+ *
+ * Slot rows get a subtle `slot` chip so consumers can tell props from
+ * slots at a glance — Astro doesn't expose slots via `Astro.props`, but
+ * the consumer still needs the info.
+ *
+ * Data comes from `src/lib/component-props.ts`. Keep the visual language
+ * aligned with ComponentPreview's specs grid: mono for identifiers,
+ * fg-muted for supporting text, accent colour for types.
+ */
+
+import type { PropRow } from '../../lib/component-props';
+
+export interface Props {
+  /** Catalog of prop + slot rows for this component */
+  rows: PropRow[];
+  /** Extra classes for the outer wrapper */
+  class?: string;
+}
+
+const { rows, class: className = '' } = Astro.props;
+---
+
+<div class={`overflow-hidden rounded-xl border border-border bg-surface ${className}`}>
+  {/* ─── Desktop / tablet — proper table ─────────────────────────────── */}
+  <table class="hidden w-full table-fixed border-collapse text-left text-sm sm:table">
+    <thead>
+      <tr class="border-b-2 border-border bg-fg/[0.04] text-[11px] font-semibold uppercase tracking-wide text-fg-muted">
+        <th class="w-[22%] px-5 py-3">Prop</th>
+        <th class="w-[26%] px-5 py-3">Type</th>
+        <th class="w-[14%] px-5 py-3">Default</th>
+        <th class="px-5 py-3">Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row: PropRow) => (
+        <tr class="border-b border-border/60 align-top last:border-b-0">
+          <td class="px-5 py-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <code class="font-mono text-[13px] font-semibold text-fg">{row.name}</code>
+              {row.kind === 'slot' && (
+                <span class="inline-flex rounded border border-border-strong bg-fg/[0.06] px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-fg-muted">
+                  slot
+                </span>
+              )}
+              {row.required && (
+                <span class="inline-flex rounded bg-warning/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-warning">
+                  required
+                </span>
+              )}
+            </div>
+          </td>
+          <td class="px-5 py-3">
+            <code class="font-mono text-[12.5px] text-accent-text">{row.type}</code>
+          </td>
+          <td class="px-5 py-3">
+            <code class="font-mono text-[12.5px] text-fg-muted">{row.default}</code>
+          </td>
+          <td class="px-5 py-3 text-[13px] leading-relaxed text-fg-muted">{row.description}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  {/* ─── Mobile — stacked cards ─────────────────────────────────────── */}
+  <ul class="divide-y divide-border sm:hidden">
+    {rows.map((row: PropRow) => (
+      <li class="flex flex-col gap-2 px-4 py-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <code class="font-mono text-[13px] font-semibold text-fg">{row.name}</code>
+          {row.kind === 'slot' && (
+            <span class="inline-flex rounded border border-border-strong bg-fg/[0.06] px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-fg-muted">
+              slot
+            </span>
+          )}
+          {row.required && (
+            <span class="inline-flex rounded bg-warning/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-warning">
+              required
+            </span>
+          )}
+        </div>
+
+        <dl class="grid grid-cols-[64px_1fr] gap-x-3 gap-y-1.5 text-[12.5px]">
+          <dt class="font-semibold uppercase tracking-wide text-fg-subtle">Type</dt>
+          <dd><code class="break-words font-mono text-accent-text">{row.type}</code></dd>
+
+          <dt class="font-semibold uppercase tracking-wide text-fg-subtle">Default</dt>
+          <dd><code class="break-words font-mono text-fg-muted">{row.default}</code></dd>
+
+          <dt class="font-semibold uppercase tracking-wide text-fg-subtle">Desc</dt>
+          <dd class="leading-relaxed text-fg-muted">{row.description}</dd>
+        </dl>
+      </li>
+    ))}
+  </ul>
+</div>

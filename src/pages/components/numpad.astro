@@ -1,0 +1,58 @@
+---
+/**
+ * Components · Numpad + Ticket Presets
+ *
+ * Right panel of the ValueSelection screen. Ticket preset rows + 3×4
+ * numpad on dark panel background. Keys have subtle white borders;
+ * delete key in red.
+ */
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import PageHeader from '../../components/docs/PageHeader.astro';
+import ComponentPreview from '../../components/preview/ComponentPreview.astro';
+import PreviewSpec from '../../components/preview/PreviewSpec.astro';
+import InteractiveNumpadDemo from '../../components/preview/InteractiveNumpadDemo.astro';
+---
+
+<DocsLayout
+  title="Numpad"
+  description="Ticket preset rows + 3×4 numeric keypad shipped on the ValueSelection screen of the URBS kiosk."
+>
+  <PageHeader
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Components' },
+      { label: 'Numpad' },
+    ]}
+    eyebrow="Components"
+    title="Numpad + Ticket Presets"
+  >
+    <Fragment slot="lede">
+      Right panel of the ValueSelection screen. Ticket preset rows + 3×4 numpad on dark panel background (<span class="font-mono">--color-dark-overlay</span>). Keys have subtle white borders; delete key in red. Full-width layout.
+    </Fragment>
+  </PageHeader>
+
+  <div class="mt-8">
+    <ComponentPreview
+      title="ValueSelection · right panel (dark)"
+      caption="Ticket presets + numpad as in the real app"
+      variant="dark"
+    >
+      <InteractiveNumpadDemo />
+
+      <PreviewSpec slot="specs" label="Try it" value="click + arrow keys" />
+
+      <PreviewSpec slot="specs" label="Key height" value="56px" />
+      <PreviewSpec slot="specs" label="Key BG" value="--color-numpad-key" />
+      <PreviewSpec slot="specs" label="Key border" value="--color-numpad-key-border" />
+      <PreviewSpec slot="specs" label="Key radius" value="8px" />
+      <PreviewSpec slot="specs" label="Key font" value="22px w500 #FFFFFF" />
+      <PreviewSpec slot="specs" label="Delete BG" value="--color-numpad-delete" />
+      <PreviewSpec slot="specs" label="Delete border" value="--color-numpad-delete-border" />
+      <PreviewSpec slot="specs" label="Grid gap" value="8px" />
+      <PreviewSpec slot="specs" label="Preset default BG" value="--color-numpad-key" />
+      <PreviewSpec slot="specs" label="Preset sel BG" value="--color-numpad-preset-selected" />
+      <PreviewSpec slot="specs" label="Preset sel border" value="--color-numpad-preset-selected-border" />
+      <PreviewSpec slot="specs" label="Preset price" value="--color-primary" />
+    </ComponentPreview>
+  </div>
+</DocsLayout>

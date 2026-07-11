@@ -1,0 +1,53 @@
+---
+/**
+ * Resources · Token Export
+ *
+ * Style Dictionary–compatible JSON and CSS custom properties.
+ * Values match the production app 1:1.
+ */
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import PageHeader from '../../components/docs/PageHeader.astro';
+import CodeBlock from '../../components/docs/CodeBlock.astro';
+import { getTokens, styleDictionaryJSON, cssVarsSnippet } from '../../lib/tokens';
+
+const tokens = getTokens();
+const tokensJSON = styleDictionaryJSON(tokens);
+const tokensCSS = cssVarsSnippet(tokens);
+---
+
+<DocsLayout
+  title="Token Export"
+  description="Style Dictionary JSON and CSS custom properties for the URBS design tokens."
+>
+  <PageHeader
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Resources' },
+      { label: 'Token Export' },
+    ]}
+    eyebrow="Resources"
+    title="Token Export"
+  >
+    <Fragment slot="lede">
+      Style Dictionary–compatible JSON and CSS custom properties. All values match the production app (<a href="https://urbs-card-recharge-totem.vercel.app" target="_blank" rel="noopener noreferrer" class="font-medium text-accent-text hover:underline">urbs-card-recharge-totem.vercel.app</a>).
+    </Fragment>
+  </PageHeader>
+
+  <div class="mt-8 space-y-6">
+    <div>
+      <div class="mb-3 text-sm font-bold text-fg">Style Dictionary JSON</div>
+      <CodeBlock code={tokensJSON} label="Copy Style Dictionary JSON" />
+    </div>
+
+    <div>
+      <div class="mb-3 text-sm font-bold text-fg">CSS custom properties</div>
+      <CodeBlock code={tokensCSS} label="Copy CSS custom properties" />
+    </div>
+
+    <p class="text-sm text-fg-muted">
+      Source of truth:
+      <a href="https://github.com/rico-mello/urbs-design-system" target="_blank" rel="noopener noreferrer" class="ml-1 font-medium text-accent-text hover:underline">rico-mello/urbs-design-system</a>
+      → <code class="mx-1 rounded bg-surface-sunken px-1 py-0.5 font-mono text-xs">src/styles/tokens.css</code>
+    </p>
+  </div>
+</DocsLayout>

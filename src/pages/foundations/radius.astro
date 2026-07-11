@@ -1,0 +1,75 @@
+---
+/**
+ * Foundations · Radius & Borders
+ *
+ * Corner radius scale 6px → 16px. Border weights:
+ * 1px subtle · 1.5px balance · 2px interactive · 3px selected.
+ */
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import PageHeader from '../../components/docs/PageHeader.astro';
+import ComponentPreview from '../../components/preview/ComponentPreview.astro';
+import PreviewSpec from '../../components/preview/PreviewSpec.astro';
+import { radii, borderWeights } from '../../lib/foundation-data';
+---
+
+<DocsLayout
+  title="Radius & Borders"
+  description="Corner radius scale (6–16px) and semantic border weights for the URBS kiosk."
+>
+  <PageHeader
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Foundations' },
+      { label: 'Radius & Borders' },
+    ]}
+    eyebrow="Foundation"
+    title="Radius & Borders"
+    lede="Corner radius scale from 6px (smallest) to 16px (cards). Border widths: 1px (subtle), 1.5px (balance pill), 2px (interactive), 3px (selected state)."
+  />
+
+  <div class="mt-10">
+    <ComponentPreview title="Radius scale" caption="xs · sm · md · lg · xl · 2xl · full" variant="light" noStageReset>
+      <div class="flex flex-wrap gap-6">
+        {radii.map((r) => (
+          <div class="flex flex-col items-center gap-2.5">
+            <div class="h-20 w-20 border-2 border-accent bg-accent/15" style={`border-radius:var(${r.cssVar})`}></div>
+            <div class="text-center">
+              <div class="text-xs font-bold text-fg">{r.token}</div>
+              <div class="mt-0.5 font-mono text-xs text-fg-subtle">{r.px === 999 ? 'pill' : `${r.px}px`}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <PreviewSpec slot="specs" label="Stops" value={`${radii.length} steps`} />
+      <PreviewSpec slot="specs" label="Smallest" value="xs · 6px" />
+      <PreviewSpec slot="specs" label="Largest" value="2xl · 16px" />
+      <PreviewSpec slot="specs" label="Full" value="999px (pill)" />
+    </ComponentPreview>
+  </div>
+
+  <div class="mt-8">
+    <ComponentPreview title="Border weights" caption="subtle · balance · interactive · selected" variant="light" noStageReset>
+      <div class="flex flex-wrap gap-6">
+        {borderWeights.map((b) => (
+          <div class="flex flex-col items-center gap-2.5">
+            <div
+              class="h-20 w-20 rounded-xl bg-surface"
+              style={`border:${b.weight} solid var(--color-accent)`}
+            ></div>
+            <div class="text-center">
+              <div class="text-xs font-bold text-fg">{b.label}</div>
+              <div class="mt-0.5 font-mono text-xs text-fg-subtle">{b.weight}</div>
+              <div class="mt-0.5 text-xs text-fg-muted">{b.note}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <PreviewSpec slot="specs" label="Subtle" value="1px · card outlines" />
+      <PreviewSpec slot="specs" label="Balance" value="1.5px · balance pill" />
+      <PreviewSpec slot="specs" label="Interactive" value="2px · buttons, inputs" />
+      <PreviewSpec slot="specs" label="Selected" value="3px · selected card state" />
+    </ComponentPreview>
+  </div>
+</DocsLayout>

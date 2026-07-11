@@ -1,0 +1,187 @@
+---
+/**
+ * CodeBlock — dark-panel code snippet with a top-right Copy button.
+ *
+ * Used by the Token Export section to render multi-line snippets that
+ * consumers want to paste into their own codebase. Keeps the visual
+ * treatment (bg-dark-panel, green monospaced text, max-height scroll)
+ * identical to the hand-rolled blocks it replaces.
+ *
+ * Behavior:
+ * - Click → copy `code` prop contents to clipboard via navigator.clipboard.
+ * - Button label swaps to "Copied!" with a check icon for 1.5s, then resets.
+ * - Fixed min-width on the button so the label swap doesn't shift layout.
+ *
+ * Scope: docs-site only. Not consumed inside the kiosk previews.
+ */
+
+export interface Props {
+  /** The raw code to render AND copy — no syntax highlighting. */
+  code: string;
+  /**
+   * Accessible label for the copy button, e.g. "Copy Style Dictionary JSON".
+   * Defaults to "Copy code".
+   */
+  label?: string;
+  /** Cap on the rendered block height before it scrolls. */
+  maxHeight?: string;
+  /** Extra classes for the outer container. */
+  class?: string;
+}
+
+const {
+  code,
+  label = 'Copy code',
+  maxHeight = '300px',
+  class: className = '',
+} = Astro.props;
+
+/** Unique id so multiple CodeBlocks on one page don't collide in the script. */
+const blockId = `codeblock-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<div
+  class={`relative overflow-hidden rounded-xl border border-white/10 bg-dark-panel px-4 pb-4 pt-14 sm:p-6 ${className}`}
+  data-codeblock={blockId}
+>
+  {/* Copy button — absolute, top-right */}
+  <button
+    type="button"
+    data-copy-trigger={blockId}
+    aria-label={label}
+    class="absolute right-3 top-3 z-10 inline-flex min-h-[40px] min-w-[72px] items-center justify-center gap-1.5 rounded-md border border-white/15 bg-white/10 px-3 py-1.5 text-[11px] font-medium text-white/70 transition-colors hover:bg-white/15 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:min-h-0 sm:px-2.5 sm:py-1"
+  >
+    {/* Idle state — clipboard icon */}
+    <span data-copy-idle class="inline-flex items-center gap-1.5">
+      <svg
+        width="12"
+        height="12"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+      </svg>
+      Copy
+    </span>
+
+    {/* Success state — check icon, hidden by default */}
+    <span data-copy-done class="hidden items-center gap-1.5 text-success">
+      <svg
+        width="12"
+        height="12"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <polyline points="20 6 9 17 4 12" />
+      </svg>
+      Copied!
+    </span>
+  </button>
+
+  <pre
+    class="overflow-auto pr-2 font-mono text-[12.5px] leading-[1.7] text-primary"
+    style={`max-height: ${maxHeight};`}
+  ><code data-copy-source={blockId}>{code}</code></pre>
+</div>
+
+<style>
+  /* Scoped scrollbar — slim, no track chrome, no arrows.
+     Matches dark-panel aesthetic: thumb is a low-alpha white pill that
+     lights up on hover. Setas nativas ficam escondidas (::button display:none). */
+  pre {
+    /* Firefox */
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+  }
+
+  /* WebKit / Blink */
+  pre::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  pre::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  pre::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 999px;
+  }
+
+  pre::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.28);
+  }
+
+  pre::-webkit-scrollbar-button {
+    display: none;
+  }
+
+  pre::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+</style>
+
+<script is:inline define:vars={{ blockId }}>
+  (() => {
+    const trigger = document.querySelector(`[data-copy-trigger="${blockId}"]`);
+    const source = document.querySelector(`[data-copy-source="${blockId}"]`);
+    if (!(trigger instanceof HTMLButtonElement) || !source) return;
+
+    const idle = trigger.querySelector('[data-copy-idle]');
+    const done = trigger.querySelector('[data-copy-done]');
+    if (!(idle instanceof HTMLElement) || !(done instanceof HTMLElement)) return;
+
+    let resetTimer = 0;
+
+    async function copy() {
+      const text = source.textContent ?? '';
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        // Fallback for http/insecure contexts — hidden textarea + execCommand.
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'absolute';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          // execCommand is deprecated but still the only fallback that works
+          // in non-secure contexts (file://, local http). navigator.clipboard
+          // is preferred and used above when available.
+          document.execCommand('copy');
+        } finally {
+          document.body.removeChild(ta);
+        }
+      }
+
+      idle.classList.add('hidden');
+      idle.classList.remove('inline-flex');
+      done.classList.remove('hidden');
+      done.classList.add('inline-flex');
+
+      window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(() => {
+        done.classList.add('hidden');
+        done.classList.remove('inline-flex');
+        idle.classList.remove('hidden');
+        idle.classList.add('inline-flex');
+      }, 1500);
+    }
+
+    trigger.addEventListener('click', copy);
+  })();
+</script>

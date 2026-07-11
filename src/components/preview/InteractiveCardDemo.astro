@@ -1,0 +1,131 @@
+---
+/**
+ * InteractiveCardDemo — radio-style interactive demo for /components/cards.
+ *
+ * Wraps two <Card> instances in <button>s and manages radio selection via
+ * a vanilla-JS island, mirroring the WAI-ARIA radiogroup contract used in
+ * production (`urbs-totem/src/screens/PaymentMethod.tsx:34-40`). The
+ * selection state lives in `data-card-state` on each Card root — JS swaps
+ * the attribute on click / arrow-key; the Tailwind data-* modifiers in
+ * `Card.astro` apply the chrome (border, shadow, tile, badge) without
+ * any re-render.
+ *
+ * Used only on the Cards docs page. Numpad demo (future) will follow the
+ * same pattern with a display-string state.
+ *
+ * Keyboard contract:
+ * - Tab focuses the currently-checked radio (tabindex managed dynamically)
+ * - Arrow Right / Down  → next radio (wraps), selects it
+ * - Arrow Left  / Up    → previous radio (wraps), selects it
+ * - Space / Enter        → select focused radio (default <button> behaviour)
+ *
+ * Reduced motion: nothing animates here beyond Card.astro's own
+ * `transition-colors`, which is already CSS-prop-only and respects the
+ * global `prefers-reduced-motion` rule in `globals.css`.
+ */
+import Card from '../kiosk/Card.astro';
+import KioskIcon from '../icons/KioskIcon.astro';
+
+/** Unique id per demo so multiple instances on one page don't collide. */
+const groupId = `card-radio-${Math.random().toString(36).slice(2, 8)}`;
+
+/* Shared button chrome — strips native button styling and renders a focus
+   ring around the Card surface (offset by 4px so it sits outside the
+   selected-state green glow rather than fighting it). */
+const buttonClass =
+  'group/card-btn flex w-full max-w-[440px] cursor-pointer flex-col rounded-xl border-0 bg-transparent p-0 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 sm:flex-1';
+---
+
+<div
+  role="radiogroup"
+  aria-label="Payment method"
+  data-card-radio={groupId}
+  class="mx-auto flex w-full max-w-[900px] flex-col items-center justify-center gap-6 sm:flex-row sm:flex-wrap sm:items-stretch"
+>
+  <button
+    type="button"
+    role="radio"
+    aria-checked="false"
+    aria-label="Cash · Insert banknotes"
+    tabindex="-1"
+    data-card-radio-value="cash"
+    class={buttonClass}
+  >
+    <Card variant="default" height={260}>
+      {/* Icon glyph color is inherited from the tile so the chrome stays
+          in sync with `data-card-state` (no per-state class on the icon). */}
+      <KioskIcon slot="icon" name="money-bill" size={28} />
+      Cash
+      <span slot="subtitle">Insert banknotes</span>
+      <KioskIcon slot="check-icon" name="check" size={14} />
+    </Card>
+  </button>
+
+  <button
+    type="button"
+    role="radio"
+    aria-checked="true"
+    aria-label="Card · Tap contactless card"
+    tabindex="0"
+    data-card-radio-value="card"
+    class={buttonClass}
+  >
+    <Card variant="selected" height={260}>
+      <KioskIcon slot="icon" name="credit-card" size={28} />
+      Card
+      <span slot="subtitle">Tap contactless card</span>
+      <KioskIcon slot="check-icon" name="check" size={14} />
+    </Card>
+  </button>
+</div>
+
+<script is:inline define:vars={{ groupId }}>
+  (() => {
+    const group = document.querySelector(`[data-card-radio="${groupId}"]`);
+    if (!group) return;
+
+    const buttons = Array.from(
+      group.querySelectorAll('button[data-card-radio-value]')
+    );
+    if (buttons.length === 0) return;
+
+    /** Flip selection: aria-checked + tabindex on the wrapper button,
+        data-card-state on the inner Card root (CSS does the rest). */
+    function select(target) {
+      buttons.forEach((btn) => {
+        const isTarget = btn === target;
+        btn.setAttribute('aria-checked', String(isTarget));
+        btn.setAttribute('tabindex', isTarget ? '0' : '-1');
+        const card = btn.querySelector('[data-card-state]');
+        if (card) {
+          card.setAttribute('data-card-state', isTarget ? 'selected' : 'default');
+        }
+      });
+    }
+
+    function moveFocus(currentBtn, direction) {
+      const idx = buttons.indexOf(currentBtn);
+      const nextIdx = (idx + direction + buttons.length) % buttons.length;
+      const next = buttons[nextIdx];
+      next.focus();
+      select(next);
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        select(btn);
+        btn.focus();
+      });
+
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          moveFocus(btn, 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          moveFocus(btn, -1);
+        }
+      });
+    });
+  })();
+</script>

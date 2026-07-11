@@ -1,0 +1,71 @@
+---
+/**
+ * Components · Cards
+ *
+ * White surface cards with a 2px border and an embedded 64×64 icon tile.
+ * Ships on PaymentMethod where two cards are pinned at a fixed height
+ * so they stay aligned side by side.
+ */
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import PageHeader from '../../components/docs/PageHeader.astro';
+import ComponentPreview from '../../components/preview/ComponentPreview.astro';
+import PreviewSpec from '../../components/preview/PreviewSpec.astro';
+import InteractiveCardDemo from '../../components/preview/InteractiveCardDemo.astro';
+import CodeBlock from '../../components/docs/CodeBlock.astro';
+import PropsTable from '../../components/docs/PropsTable.astro';
+import { cardUsage } from '../../lib/usage-snippets';
+import { cardProps } from '../../lib/component-props';
+---
+
+<DocsLayout
+  title="Cards"
+  description="White surface cards with default and selected states, used on the PaymentMethod screen."
+>
+  <PageHeader
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Components' },
+      { label: 'Cards' },
+    ]}
+    eyebrow="Components"
+    title="Cards"
+  >
+    <Fragment slot="lede">
+      White surface cards with a 2px border and an embedded 64×64 icon tile. Default: 2px <span class="font-mono">#E5E8ED</span>. Selected: 3px <span class="font-mono">#2ECE78</span> + green glow shadow and a floating check badge. Ships on the PaymentMethod screen, where two cards are pinned to a fixed pixel height so they stay aligned side by side.
+    </Fragment>
+  </PageHeader>
+
+  {/* PaymentMethod — the only place Card ships in production. Interactive
+      demo uses a vanilla-JS island to mirror the radiogroup contract from
+      `urbs-totem/src/screens/PaymentMethod.tsx`. */}
+  <div class="mt-8">
+    <ComponentPreview title="Payment method" caption="Try it · click or arrow keys to flip selection" variant="light">
+      <InteractiveCardDemo />
+
+      <PreviewSpec slot="specs" label="BG" value="--color-surface" />
+      <PreviewSpec slot="specs" label="Border default" value="2px · --color-border" />
+      <PreviewSpec slot="specs" label="Border selected" value="3px · --color-primary" />
+      <PreviewSpec slot="specs" label="Radius" value="--radius-lg · 12px" />
+      <PreviewSpec slot="specs" label="Height" value="260px (pinned for side-by-side alignment)" />
+      <PreviewSpec slot="specs" label="Icon tile" value="64×64 · --radius-lg · --color-bg / --color-primary · 12%" />
+      <PreviewSpec slot="specs" label="Icon glyph" value="money-bill · credit-card · 28px" />
+      <PreviewSpec slot="specs" label="Title · Subtitle" value="28px/700 · 14px/regular" />
+      <PreviewSpec slot="specs" label="Shadow default" value="0 2px 8px · black 3%" />
+      <PreviewSpec slot="specs" label="Glow selected" value="0 4px 20px · --color-primary · 12%" />
+      <PreviewSpec slot="specs" label="Check badge" value="32px circle · --color-primary" />
+      <PreviewSpec slot="specs" label="Interaction" value="ARIA radiogroup · click + Arrow keys" />
+    </ComponentPreview>
+  </div>
+
+  {/* Usage */}
+  <div class="mt-8">
+    <div class="mb-3 text-sm font-bold text-fg">Usage</div>
+    <CodeBlock code={cardUsage} label="Copy usage" />
+  </div>
+
+  {/* Props */}
+  <div class="mt-6">
+    <div class="mb-3 text-sm font-bold text-fg">Props</div>
+    <PropsTable rows={cardProps} />
+  </div>
+</DocsLayout>

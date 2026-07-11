@@ -1,0 +1,303 @@
+/* ─────────────────────────────────────────────────────────────
+   URBS Design System — Design Tokens v2.0
+   Three-layer architecture: Primitive → Semantic → Component
+   Ported 1:1 from the production URBS Card Recharge Totem.
+   Reference: https://urbs-card-recharge-totem.vercel.app
+
+   Never use primitive values directly in components.
+   Components consume semantic/component tokens only.
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  /* ───── Layer 1 — Primitive ─────
+     Raw values. The only place hex colors live.
+     Never reference these in components. */
+
+  /* URBS brand greens (primary) */
+  --primitive-green-400:     #2ECE78;
+  --primitive-green-600:     #25A862;
+
+  /* URBS teal (accent) */
+  --primitive-teal-500:      #00B4AE;
+  --primitive-teal-700:      #006F6B;  /* AA 4.5:1 on grey-100, for text usage only */
+
+  /* URBS aqua — official logo color in dark contexts (from urbs-logo-dark.svg) */
+  --primitive-aqua-100:      #B1FFFA;
+
+  /* Navy (dark panel + body text) */
+  --primitive-navy-900:      #1A2332;
+  --primitive-navy-800:      #1C2A3A;
+
+  /* Neutral slate scale */
+  --primitive-slate-600:     #526679;
+  --primitive-slate-550:     #5E6F81;  /* AA 5:1 on white — for meta/tertiary text on docs site */
+  --primitive-slate-500:     #6B7B8D;
+  --primitive-slate-400:     #9EAAB7;
+  --primitive-slate-300:     #C8CDD5;
+  --primitive-slate-200:     #E5E8ED;
+  --primitive-grey-100:      #F0F2F5;
+  --primitive-white:         #FFFFFF;
+
+  /* Feedback */
+  --primitive-red-500:       #E5484D;
+  --primitive-amber-500:     #F5A623;
+
+
+  /* ───── Layer 2 — Semantic ─────
+     Meaning-based aliases. Use these in components. */
+
+  /* Surfaces */
+  --color-bg:                var(--primitive-grey-100);
+  --color-surface:           var(--primitive-white);
+  --color-surface-raised:    var(--primitive-white);
+  --color-surface-sunken:    var(--primitive-grey-100);
+  --color-dark-panel:        var(--primitive-navy-800);
+
+  /* Dark overlay — navy-800 @ 98% used as the multiply layer over the
+     Curitiba cityscape on dark-layout / split-panel right side.
+     Never consumed as a solid color; always as an ::before overlay with
+     mix-blend-mode: multiply. */
+  --color-dark-overlay:      rgba(28, 42, 58, 0.98);
+
+  /* Text
+     `text-secondary` points to slate-600 on the docs site to pass WCAG AA
+     (4.5:1 on bg grey-100). Component previews override this back to
+     slate-500 via [data-preview-stage] so kiosk renders 1:1 with production. */
+  --color-text:              var(--primitive-navy-900);
+  --color-text-secondary:    var(--primitive-slate-600);
+  /* `text-muted` points to slate-550 on the docs site to pass WCAG AA (5:1 on
+     white). Preview stages reset this back to slate-400 below so kiosk renders
+     1:1 with production. */
+  --color-text-muted:        var(--primitive-slate-550);
+
+  /* Lines */
+  --color-border:            var(--primitive-slate-200);
+  --color-border-strong:     var(--primitive-slate-300);
+
+  /* Brand wordmark — context-aware URBS logo color.
+     Slate on light surfaces, aqua on dark. Consumers never pick the hex. */
+  --color-wordmark:          var(--primitive-slate-600);
+
+
+  /* ───── Layer 3 — Component ─────
+     Role-based brand and feedback colors. */
+
+  --color-primary:           var(--primitive-green-400);
+  --color-primary-dark:      var(--primitive-green-600);
+  --color-accent:            var(--primitive-teal-500);
+  /* AA-safe teal for text on light surfaces (prose, eyebrows, chip copy).
+     Kept separate from --color-accent so brand teal remains unchanged
+     for borders, backgrounds, icons and decorative touches. */
+  --color-accent-text:       var(--primitive-teal-700);
+
+  /* URBS brand identity color (from official logo) — used for wordmark,
+     select brand touches, never as a functional CTA token */
+  --color-urbs-aqua:         var(--primitive-aqua-100);
+
+  --color-success:           var(--primitive-green-400);
+  --color-error:             var(--primitive-red-500);
+  --color-warning:           var(--primitive-amber-500);
+
+
+  /* Numpad — kiosk ValueSelection right panel.
+     Default key/preset uses navy-800 over white at 15% opacity (mirrors
+     ValueSelection.tsx 1:1). Selected preset is brand-green tint. Delete
+     key is red-500 tint. Translucent values are required: the parent
+     stage is the dark-overlay multiply layer over the Curitiba bg, so
+     keys sit slightly transparent over the city skyline. */
+  --color-numpad-key:                     rgba(28, 42, 58, 0.85);
+  --color-numpad-key-border:              rgba(255, 255, 255, 0.15);
+  --color-numpad-preset-selected:         rgba(46, 206, 120, 0.25);
+  --color-numpad-preset-selected-border:  rgba(46, 206, 120, 0.5);
+  --color-numpad-delete:                  rgba(229, 72, 77, 0.7);
+  --color-numpad-delete-border:           rgba(229, 72, 77, 0.85);
+
+
+  /* On-dark surfaces — kiosk panels and overlays.
+     White-tinted layers sit over the dark-overlay multiply on the Curitiba
+     cityscape (or over solid navy-900). Each level expresses a hierarchy
+     position (faint surface → strong text), not raw opacity: components
+     pick by intent, never by alpha number. */
+  --color-on-dark-surface-faint:   rgba(255, 255, 255, 0.06);
+  --color-on-dark-surface:         rgba(255, 255, 255, 0.10);
+  --color-on-dark-surface-strong:  var(--color-numpad-key);
+  --color-on-dark-border:          rgba(255, 255, 255, 0.15);
+  --color-on-dark-border-strong:   rgba(255, 255, 255, 0.25);
+  --color-on-dark-text:            rgba(255, 255, 255, 0.65);
+  --color-on-dark-text-strong:     rgba(255, 255, 255, 0.70);
+  --color-on-dark-text-muted:      rgba(255, 255, 255, 0.55);
+  --color-on-dark-text-faint:      rgba(255, 255, 255, 0.40);
+
+  /* On-dark recesses + shadow tints — black tints used for "burrowed"
+     surfaces (card slot, hint pill) and inner detail (magnetic stripe,
+     drop-shadow filter). Two levels, no further granularity needed. */
+  --color-on-dark-recess:          rgba(0, 0, 0, 0.30);
+  --color-on-dark-shadow-tint:     rgba(0, 0, 0, 0.40);
+
+  /* Success tints — brand green at progressive intensities. Seven levels
+     preserve hand-tuned shadow values (Confirmation success check 0.22,
+     PaymentMethod selected card 0.12 / 0.35) that were dialed in by eye
+     and shouldn't be flattened. Lower numbers are bg fills, higher are
+     borders and shadows. */
+  --color-success-bg-faint:        rgba(46, 206, 120, 0.04);
+  --color-success-bg:              rgba(46, 206, 120, 0.10);
+  --color-success-tint-soft:       rgba(46, 206, 120, 0.12);
+  --color-success-border-faint:    rgba(46, 206, 120, 0.15);
+  --color-success-tint-medium:     rgba(46, 206, 120, 0.22);
+  --color-success-border:          rgba(46, 206, 120, 0.30);
+  --color-success-tint-strong:     rgba(46, 206, 120, 0.35);
+
+  /* Accent tints — brand teal. Three levels: faint bg, default border
+     (also used by SplashLoader ring), and strong (ScreenSaver gradient). */
+  --color-accent-bg-faint:         rgba(0, 180, 174, 0.06);
+  --color-accent-border:           rgba(0, 180, 174, 0.20);
+  --color-accent-strong:           rgba(0, 180, 174, 0.40);
+
+  /* Error tints — red feedback for failure states. */
+  --color-error-bg:                rgba(229, 72, 77, 0.10);
+  --color-error-border:            rgba(229, 72, 77, 0.30);
+
+  /* Warning tints — amber for caution prompts (cash, instructions). */
+  --color-warning-bg:              rgba(245, 166, 35, 0.08);
+  --color-warning-border:          rgba(245, 166, 35, 0.20);
+
+
+  /* ───── Typography ───── */
+  --font-sans:               'Outfit', system-ui, -apple-system, sans-serif;
+  --font-mono:               ui-monospace, SFMono-Regular, Menlo, Monaco, 'Cascadia Mono', 'Roboto Mono', monospace;
+
+
+  /* ───── Spacing (4px base) ───── */
+  --space-1:                 4px;
+  --space-xs:                6px;
+  --space-2:                 8px;
+  --space-3:                 12px;
+  --space-4:                 16px;
+  --space-6:                 24px;
+  --space-8:                 32px;
+  --space-12:                48px;
+  --space-16:                64px;
+
+
+  /* ───── Border Radius ───── */
+  --radius-xs:               6px;
+  --radius-sm:               8px;
+  --radius-md:               10px;
+  --radius-lg:               12px;
+  --radius-xl:               14px;
+  --radius-xxl:              16px;
+  --radius-full:             999px;
+
+
+  /* ───── Elevation / Shadows ─────
+     Subtle, neutral. Geist-inspired — low opacity, small offsets. */
+  --shadow-xs:               0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-sm:               0 1px 3px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-md:               0 4px 8px -2px rgba(16, 24, 40, 0.08), 0 2px 4px -2px rgba(16, 24, 40, 0.04);
+  --shadow-lg:               0 12px 16px -4px rgba(16, 24, 40, 0.08), 0 4px 6px -2px rgba(16, 24, 40, 0.04);
+
+
+  /* ───── Component-level tokens ─────
+     Cross-cutting values the totem product depends on. */
+  --btn-height-sm:           44px;
+  --btn-height-md:           52px;
+  --btn-height-lg:           60px;
+  --card-border-radius:      16px;
+  --topbar-z:                100;
+  --viewport-w:              1920px;
+  --viewport-h:              1080px;
+  --idle-timeout:            30000ms;
+
+
+  /* ───── Layout — DS website ─────
+     Sidebar + content shell for docs (not product-facing). */
+  --sidebar-w:               280px;
+  --content-max:             1040px;
+  --header-h:                64px;
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   Dark mode
+   Applied via `html.dark` (Tailwind darkMode: 'class').
+   Inverts surfaces + text, keeps brand greens/teal calibrated.
+   ───────────────────────────────────────────────────────────── */
+html.dark {
+  --color-bg:                #0A0A0A;
+  --color-surface:           #111111;
+  --color-surface-raised:    #17181A;
+  --color-surface-sunken:    #0A0A0A;
+
+  --color-text:              #EDEDED;
+  --color-text-secondary:    #A1A1A1;
+  --color-text-muted:        #707070;
+
+  --color-border:            #2A2A2A;
+  --color-border-strong:     #3A3A3A;
+
+  /* Wordmark flips to the official aqua mark in dark context */
+  --color-wordmark:          var(--primitive-aqua-100);
+
+  /* Accent flips to aqua on dark — same brand family as the wordmark.
+     Keeps dark-mode highlights consistent (kickers, chips, links, badges). */
+  --color-accent:            var(--primitive-aqua-100);
+  /* AA text alias also flips — aqua #B1FFFA has ~17:1 contrast on #0A0A0A. */
+  --color-accent-text:       var(--primitive-aqua-100);
+
+  /* Primary also flips to aqua on dark — kills the saturated brand green
+     that otherwise breaks the monochrome-aqua visual rhythm.
+     Semantic success (checkmarks, positive feedback) stays green below,
+     so functional affordances are preserved. */
+  --color-primary:            var(--primitive-aqua-100);
+  --color-primary-dark:       var(--primitive-aqua-100);
+  --color-success:            var(--primitive-green-400);
+
+  /* Shadows are near-invisible on dark; keep them minimal */
+  --shadow-xs:               0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm:               0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md:               0 4px 8px -2px rgba(0, 0, 0, 0.5);
+  --shadow-lg:               0 12px 16px -4px rgba(0, 0, 0, 0.6);
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   Preview stage — kiosk-truth overrides
+   The URBS kiosk ships 1:1 from production. Preview stages must
+   render with the exact primitive values the totem uses, regardless
+   of the DS website's theme OR any AA-shift we apply to docs tokens.
+   Applies whenever a component is embedded inside a preview.
+   ───────────────────────────────────────────────────────────── */
+[data-preview-stage],
+[data-stage] {
+  /* Docs-site shifts these for AA; previews force back to the original
+     kiosk-truth primitives so kiosk renders match production 1:1. */
+  --color-text-secondary:    var(--primitive-slate-500);
+  --color-text-muted:        var(--primitive-slate-400);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Preview stage — dark-mode freeze
+   When the DS website is in dark mode, preview stages additionally
+   reset surfaces + brand colors back to their light-theme primitives.
+   ───────────────────────────────────────────────────────────── */
+html.dark [data-preview-stage],
+html.dark [data-stage] {
+  --color-bg:                var(--primitive-grey-100);
+  --color-surface:           var(--primitive-white);
+  --color-surface-raised:    var(--primitive-white);
+  --color-surface-sunken:    var(--primitive-grey-100);
+
+  --color-text:              var(--primitive-navy-900);
+  --color-text-secondary:    var(--primitive-slate-500);
+  --color-text-muted:        var(--primitive-slate-400);
+
+  --color-border:            var(--primitive-slate-200);
+  --color-border-strong:     var(--primitive-slate-300);
+  --color-wordmark:          var(--primitive-slate-600);
+
+  --color-primary:           var(--primitive-green-400);
+  --color-primary-dark:      var(--primitive-green-600);
+  --color-accent:            var(--primitive-teal-500);
+  --color-accent-text:       var(--primitive-teal-700);
+  --color-success:           var(--primitive-green-400);
+}

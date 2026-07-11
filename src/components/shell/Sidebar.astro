@@ -1,0 +1,237 @@
+---
+/**
+ * Sidebar — desktop-only (>=1024px).
+ *
+ * Hybrid active-state model (multi-page transition, Onda B1):
+ *   - Path items ("/foundations/colors"): SSR `aria-current="page"` when
+ *     Astro.url.pathname matches.
+ *   - Anchor items ("/#buttons"): client-side scroll-spy via
+ *     IntersectionObserver, only when we're on the landing ("/").
+ *
+ * Items are rendered with `data-href` so the script can find them by
+ * full href, and `data-section` (anchor only) for scroll-spy targeting.
+ */
+import { nav } from '../../config/nav.ts';
+
+// Normalize trailing slash so "/foundations/colors" and
+// "/foundations/colors/" compare equal regardless of Astro's
+// trailingSlash mode or platform-specific URL behaviour.
+const norm = (p: string) => (p.length > 1 && p.endsWith('/') ? p.slice(0, -1) : p);
+
+const currentPath = norm(Astro.url.pathname);
+const isLanding = currentPath === '/';
+
+function isActivePath(href: string): boolean {
+  if (href.startsWith('/#') || href === '/') {
+    return href === '/' && isLanding;
+  }
+  return currentPath === norm(href);
+}
+---
+
+<aside
+  transition:persist="docs-sidebar"
+  class="hidden border-r border-border bg-surface lg:block"
+  style="width: var(--sidebar-w)"
+  aria-label="Main navigation"
+>
+  <nav
+    id="sidebar-nav"
+    class="relative sticky top-[var(--header-h)] h-[calc(100dvh-var(--header-h))] overflow-y-auto px-3 py-6"
+  >
+    {/* Active pill — positioned absolutely by JS, animated via CSS
+        transition. Linear / Vercel docs sidebar pattern. SSR ships
+        `data-pill-ready="0"` so the pill stays opacity:0 until JS
+        measures the active link (avoids a top-left flash). */}
+    <div id="sidebar-pill" data-pill-ready="0" aria-hidden="true"></div>
+
+    {nav.map((group) => (
+      <div class="mb-7">
+        <h2 class="mb-2 px-2 text-xs font-semibold uppercase tracking-wide text-accent-text">
+          {group.label}
+        </h2>
+        <ul class="flex flex-col gap-0.5">
+          {group.items.map((item) => {
+            const active = isActivePath(item.href);
+            const sectionId = item.href.startsWith('/#') ? item.href.slice(2) : null;
+            return (
+              <li>
+                <a
+                  href={item.href}
+                  data-href={item.href}
+                  data-section={sectionId}
+                  aria-current={active ? 'page' : undefined}
+                  class:list={[
+                    'sidebar-link relative z-[1] flex items-center rounded-md px-2.5 py-2 text-sm transition-colors hover:text-fg',
+                    active ? 'font-medium text-accent-text' : 'text-fg-muted hover:bg-surface-sunken',
+                  ]}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    ))}
+  </nav>
+</aside>
+
+<script>
+  // Sidebar persists across navigations (transition:persist), so SSR
+  // never re-renders the active state on subsequent routes. We compute
+  // aria-current in JS, then slide the pill via a single CSS transition.
+
+  function norm(p: string): string {
+    return p.length > 1 && p.endsWith('/') ? p.slice(0, -1) : p;
+  }
+
+  /** Compute the active link for the current location and update DOM. */
+  function refreshActiveLink() {
+    const nav = document.getElementById('sidebar-nav');
+    if (!nav) return;
+
+    const currentPath = norm(window.location.pathname);
+    const isLanding = currentPath === '/';
+
+    nav.querySelectorAll<HTMLAnchorElement>('.sidebar-link').forEach((link) => {
+      const href = link.dataset.href || '';
+      let active: boolean;
+      if (href.startsWith('/#') || href === '/') {
+        active = href === '/' && isLanding;
+      } else {
+        active = currentPath === norm(href);
+      }
+
+      if (active) {
+        link.setAttribute('aria-current', 'page');
+        link.classList.remove('text-fg-muted');
+        link.classList.add('font-medium', 'text-accent-text');
+      } else {
+        link.removeAttribute('aria-current');
+        link.classList.remove('font-medium', 'text-accent-text');
+        link.classList.add('text-fg-muted');
+      }
+    });
+  }
+
+  /** Translate the pill to whichever link currently carries aria-current. */
+  function positionPill(animate = true) {
+    const nav = document.getElementById('sidebar-nav');
+    const pill = document.getElementById('sidebar-pill');
+    if (!nav || !pill) return;
+
+    const active = nav.querySelector<HTMLElement>(
+      '.sidebar-link[aria-current]',
+    );
+    if (!active) {
+      pill.style.opacity = '0';
+      pill.dataset.pillReady = '0';
+      return;
+    }
+
+    // First measurement: skip animation so the pill snaps to its
+    // initial slot without flying in from top-left.
+    if (!animate) pill.style.transition = 'none';
+
+    pill.style.transform = `translate3d(${active.offsetLeft}px, ${active.offsetTop}px, 0)`;
+    pill.style.width = `${active.offsetWidth}px`;
+    pill.style.height = `${active.offsetHeight}px`;
+    pill.style.opacity = '1';
+    pill.dataset.pillReady = '1';
+
+    if (!animate) {
+      void pill.offsetWidth; // force reflow
+      pill.style.transition = '';
+    }
+  }
+
+  // Scroll-spy: only relevant on the landing page. Updates aria-current
+  // as anchor sections enter the viewport, then nudges the pill.
+  let observer: IntersectionObserver | undefined;
+
+  function initScrollSpy() {
+    observer?.disconnect();
+
+    const isLanding = norm(window.location.pathname) === '/';
+    if (!isLanding) return;
+
+    const links = document.querySelectorAll<HTMLAnchorElement>(
+      '.sidebar-link[data-section]',
+    );
+    if (links.length === 0) return;
+
+    const linkBySection = new Map<string, HTMLAnchorElement>();
+    links.forEach((a) => {
+      const id = a.dataset.section;
+      if (id) linkBySection.set(id, a);
+    });
+
+    function setActive(id: string) {
+      linkBySection.forEach((a, sectionId) => {
+        if (sectionId === id) {
+          a.classList.remove('text-fg-muted');
+          a.classList.add('font-medium', 'text-accent-text');
+          a.setAttribute('aria-current', 'true');
+        } else {
+          a.classList.remove('font-medium', 'text-accent-text');
+          a.classList.add('text-fg-muted');
+          a.removeAttribute('aria-current');
+        }
+      });
+      positionPill(true);
+    }
+
+    observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActive(visible.target.id);
+      },
+      { rootMargin: '-30% 0px -60% 0px', threshold: [0, 0.25, 0.5, 0.75, 1] },
+    );
+
+    linkBySection.forEach((_, id) => {
+      const section = document.getElementById(id);
+      if (section) observer!.observe(section);
+    });
+  }
+
+  // First load: snap pill instantly to the SSR-rendered active link.
+  positionPill(false);
+  initScrollSpy();
+
+  window.addEventListener('resize', () => positionPill(true));
+
+  // Cross-document navigation: aside is persisted, so neither this
+  // script nor SSR re-runs. Manually update aria-current + slide pill.
+  document.addEventListener('astro:after-swap', () => {
+    refreshActiveLink();
+    positionPill(true);
+    initScrollSpy();
+  });
+</script>
+
+<style>
+  #sidebar-pill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+    border-radius: var(--radius-md);
+    z-index: 0;
+    opacity: 0;
+    will-change: transform, width, height;
+    transition:
+      transform 240ms cubic-bezier(0.4, 0, 0.2, 1),
+      width 240ms cubic-bezier(0.4, 0, 0.2, 1),
+      height 240ms cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 160ms ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #sidebar-pill { transition: none !important; }
+  }
+</style>

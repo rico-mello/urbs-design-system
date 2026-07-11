@@ -1,0 +1,99 @@
+---
+/**
+ * Resources · Methodology
+ *
+ * Stub page summarizing the design-system principles. Full document
+ * lives at /design-system/METHODOLOGY.md and is the canonical source.
+ * Inline rendering of the markdown happens in a future onda.
+ */
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import PageHeader from '../../components/docs/PageHeader.astro';
+import IconGithub from '../../components/icons/IconGithub.astro';
+
+const principles = [
+  {
+    label: 'Three-layer tokens',
+    body: 'Primitive (raw hex) → Semantic (meaning aliases) → Component (role-based). Components consume semantic / component tokens only, never primitives. One swap of a paint changes one token line, not N components.',
+  },
+  {
+    label: 'Kiosk-truth',
+    body: 'The shipped totem is the source of truth. The DS website renders previews inside `[data-preview-stage]` containers that reset CSS variables back to the kiosk’s primitive values, even when the docs theme shifts colours for AA. What you see in the preview is exactly what ships.',
+  },
+  {
+    label: 'AA exceptions, documented',
+    body: 'Brand green #2ECE78 measures 2.05:1 on light backgrounds, below WCAG AA (4.5:1). Used only for non-text affordances (CTA fills, success glyphs) where contrast carries via fill colour + stroke + label. The exception is explicit, not silent.',
+  },
+  {
+    label: 'Two surfaces, one system',
+    body: 'Light (most screens) and dark (ScreenSaver / ExitRemoveCard / split-panel right side) are first-class citizens. Every component renders 1:1 on both. The dark-overlay pattern (rgba navy 98%) is solid, not mix-blend, so framer-motion stacking contexts don’t break it.',
+  },
+  {
+    label: 'Sync over duplicate',
+    body: 'Tokens are declared once in the DS’s `tokens.css` and copied into the app via `npm run sync-tokens`. The app’s `@theme inline` block references the same vars. No drift, no two-source-of-truth.',
+  },
+];
+---
+
+<DocsLayout
+  title="Methodology"
+  description="The five principles that drive the URBS Design System."
+>
+  <PageHeader
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Resources' },
+      { label: 'Methodology' },
+    ]}
+    eyebrow="Resources"
+    title="Methodology"
+    lede="The principles behind the URBS Design System, distilled. Each one is the answer to a real trade-off encountered while shipping. The full reasoning lives in METHODOLOGY.md on GitHub."
+  />
+
+  <ol class="mt-10 flex flex-col gap-6">
+    {principles.map((p, i) => (
+      <li class="rounded-xl border border-border bg-surface p-6 transition-colors hover:border-accent/40">
+        <div class="flex items-baseline gap-3">
+          <span class="font-mono text-sm font-bold text-accent-text tabular-nums">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <h2 class="text-lg font-semibold text-fg sm:text-xl">{p.label}</h2>
+        </div>
+        <p class="mt-3 max-w-prose text-sm text-fg-muted sm:text-base">{p.body}</p>
+      </li>
+    ))}
+  </ol>
+
+  <aside class="mt-12 border-t border-border pt-8">
+    <div class="flex flex-col gap-3">
+      <a
+        href="https://ricomello.design/case-03-urbs-totem"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 text-sm font-semibold text-fg underline underline-offset-4 transition-colors hover:text-accent-text"
+      >
+        Read the strategic case study ↗
+      </a>
+      <a
+        href="https://github.com/rico-mello/urbs-design-system/blob/main/METHODOLOGY.md"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 text-sm font-semibold text-fg underline underline-offset-4 transition-colors hover:text-accent-text"
+      >
+        <IconGithub size={16} />
+        Read METHODOLOGY.md on GitHub →
+      </a>
+      <a
+        href="https://github.com/rico-mello/urbs-design-system/tree/main/process"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 text-sm font-semibold text-fg underline underline-offset-4 transition-colors hover:text-accent-text"
+      >
+        <IconGithub size={16} />
+        Browse audits, debug reports and lessons-learned →
+      </a>
+    </div>
+    <p class="mt-3 max-w-prose text-sm text-fg-muted">
+      Strategic narrative (origin, team credits, design decisions) lives on the portfolio. Detailed reasoning and the contribution model live in the repo. The audit trail (design critique, code reviews, debug reports, lessons learned) lives in <code class="rounded bg-accent/10 px-1.5 py-0.5 font-mono text-xs text-accent-text">/process</code>.
+    </p>
+  </aside>
+</DocsLayout>

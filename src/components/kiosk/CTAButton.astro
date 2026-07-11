@@ -1,0 +1,81 @@
+---
+/**
+ * CTAButton — kiosk primary call-to-action button.
+ *
+ * Mirrors `urbs-totem/src/components/Button.tsx` 1:1. Green fill primary,
+ * outlined secondary, text-only ghost. Fixed heights at three scale steps
+ * (44 / 52 / 60) matching `--btn-height-sm/md/lg`.
+ *
+ * ⚠ Distinct from `kiosk/Button.astro`, which is the navy TopBar/Exit
+ *   nav button. Consumers shipping main-flow actions want CTAButton;
+ *   consumers shipping TopBar chrome want Button.
+ *
+ * Variants:
+ * - primary   → green fill + white label · fw:700
+ * - secondary → transparent + border-strong + fg label · fw:600
+ * - ghost     → transparent + transparent border + fg-muted label · fw:500
+ *
+ * Sizes:
+ * - sm → 44px · 14px text · radius-md · px-5
+ * - md → 52px · 16px text · radius-lg · px-7
+ * - lg → 60px · 18px text · radius-xl · px-9
+ *
+ * Icons via `leading` / `trailing` named slots — consumer passes the icon
+ * with the size they want. App convention: 14/16/18px for sm/md/lg.
+ */
+
+export interface Props {
+  variant?: 'primary' | 'secondary' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  /** Native button type */
+  type?: 'button' | 'submit' | 'reset';
+  /** Accessible label for icon-only or ambiguous buttons */
+  label?: string;
+  /** Stretch to container width — mirrors app's `fullWidth` prop */
+  fullWidth?: boolean;
+  /** Extra classes for the root element */
+  class?: string;
+}
+
+const {
+  variant = 'primary',
+  size = 'md',
+  type = 'button',
+  label,
+  fullWidth = false,
+  class: className = '',
+} = Astro.props;
+
+const sizing = {
+  sm: 'h-btn-sm px-5 text-sm rounded-md',
+  md: 'h-btn-md px-7 text-base rounded-lg',
+  lg: 'h-btn-lg px-9 text-lg rounded-xl',
+}[size];
+
+/* White text is hard-coded (not `text-surface`) because the kiosk always
+   ships in a light theme — the primary label stays white regardless of
+   the DS website's dark-mode state. Same rule as Button / LanguageButton. */
+/* `transition-colors` (not `transition-all`) — only border-color and
+   bg-color change on hover, and `transition-all` would also transition
+   any future layout-affecting prop (margin, width, etc.) silently. */
+const variantClass = {
+  primary:
+    'border-2 border-primary bg-primary text-white font-bold transition-colors hover:border-primary-dark hover:bg-primary-dark',
+  secondary:
+    'border-2 border-border-strong bg-transparent text-fg font-semibold transition-colors hover:border-fg-muted',
+  ghost:
+    'border-2 border-transparent bg-transparent text-fg-muted font-medium transition-colors hover:text-fg',
+}[variant];
+
+const widthClass = fullWidth ? 'w-full' : '';
+---
+
+<button
+  type={type}
+  aria-label={label}
+  class={`inline-flex items-center justify-center gap-2.5 tracking-[-0.01em] ${sizing} ${variantClass} ${widthClass} ${className}`}
+>
+  <slot name="leading" />
+  <slot />
+  <slot name="trailing" />
+</button>

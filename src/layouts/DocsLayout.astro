@@ -1,0 +1,52 @@
+---
+/**
+ * DocsLayout — wraps content in the docs AppShell.
+ *
+ * Content is centered with a max-width suited for prose + tables. Pages
+ * that need full bleed can skip this layout and use BaseLayout directly.
+ */
+import BaseLayout from './BaseLayout.astro';
+import AppShell from '../components/shell/AppShell.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Optional page title shown at the top of the content area */
+  pageTitle?: string;
+  /** Optional subtitle / lede under the page title */
+  pageLede?: string;
+}
+
+const { title, description, pageTitle, pageLede } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <AppShell>
+    <article class="mx-auto flex min-h-[calc(100dvh-var(--header-h))] max-w-content flex-col px-6 py-12 lg:px-12 lg:py-20">
+      {(pageTitle || pageLede) && (
+        <header class="mb-12 lg:mb-16">
+          {pageTitle && (
+            <h1 class="text-4xl font-semibold tracking-tight text-fg sm:text-5xl">
+              {pageTitle}
+            </h1>
+          )}
+          {pageLede && (
+            <p class="mt-4 max-w-prose text-lg text-fg-muted sm:text-xl">
+              {pageLede}
+            </p>
+          )}
+        </header>
+      )}
+      {/* flex-1 wrapper pushes the specimen-plate footer to the bottom of
+          the viewport when page content is short (Methodology, Token Export). */}
+      <div class="flex-1">
+        <slot />
+      </div>
+
+      {/* ── Specimen plate footer — content canvas only, not sidebar ── */}
+      <footer class="mt-24 border-t border-border pt-8 text-xs text-fg-subtle">
+        URBS Design System · Curitiba 2026 · Built with Astro 5 + Tailwind 4
+      </footer>
+    </article>
+  </AppShell>
+</BaseLayout>

@@ -1,0 +1,53 @@
+---
+/**
+ * ThemeToggle — light/dark switch
+ *
+ * Works without hydration: the button is rendered server-side, and the
+ * click handler is a regular inline script that targets `html.dark`.
+ * Preference is stored in localStorage under key "theme".
+ */
+import IconSun from '../icons/IconSun.astro';
+import IconMoon from '../icons/IconMoon.astro';
+---
+
+<button
+  id="theme-toggle"
+  type="button"
+  aria-label="Toggle theme"
+  title="Toggle theme"
+  class="relative inline-flex h-11 w-11 items-center justify-center rounded-md text-fg-muted transition-colors hover:bg-surface-sunken hover:text-fg"
+>
+  <span class="sr-only">Toggle theme</span>
+
+  {/* Sun shown in dark mode (click to go light) */}
+  <span class="hidden dark:inline-flex">
+    <IconSun size={20} />
+  </span>
+
+  {/* Moon shown in light mode (click to go dark) */}
+  <span class="inline-flex dark:hidden">
+    <IconMoon size={20} />
+  </span>
+</button>
+
+<script>
+  // Re-attach the click handler on every Astro view-transition load.
+  // The TopBar gets re-rendered between routes; the previous listener
+  // still references the old DOM node and would silently no-op.
+  function attachThemeToggle() {
+    const btn = document.getElementById('theme-toggle');
+    if (!btn || btn.dataset.themeBound === '1') return;
+    btn.dataset.themeBound = '1';
+    btn.addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.classList.contains('dark') ? 'light' : 'dark';
+      root.classList.toggle('dark', next === 'dark');
+      try {
+        localStorage.setItem('theme', next);
+      } catch { /* no-op */ }
+    });
+  }
+
+  attachThemeToggle();
+  document.addEventListener('astro:page-load', attachThemeToggle);
+</script>
