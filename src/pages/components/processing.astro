@@ -4,7 +4,7 @@
  *
  * Four sequential steps with three visually distinct states: done
  * (light green bg + green check), active (light teal bg + teal
- * spinner), pending (white bg + gray dot + opacity 0.4).
+ * spinner), pending (white bg + gray dot + gray label).
  */
 import DocsLayout from '../../layouts/DocsLayout.astro';
 import PageHeader from '../../components/docs/PageHeader.astro';
@@ -27,7 +27,7 @@ import KioskIcon from '../../components/icons/KioskIcon.astro';
     title="Processing Steps"
   >
     <Fragment slot="lede">
-      Four sequential steps with three visually distinct states: done (light green bg + green check), active (light teal bg + teal spinner), pending (white bg + gray dot + opacity 0.4). Real labels from <span class="font-mono">TotemContext.tsx</span>. Matches <span class="font-mono">Processing.tsx</span> in the prototype.
+      Four sequential steps with three visually distinct states: done (light green bg + green check), active (light teal bg + teal spinner), pending (white bg + gray dot + gray label). Real labels from <span class="font-mono">TotemContext.tsx</span>. Matches <span class="font-mono">Processing.tsx</span> in the prototype.
     </Fragment>
   </PageHeader>
 
@@ -38,13 +38,13 @@ import KioskIcon from '../../components/icons/KioskIcon.astro';
           <span class="flex h-[22px] w-[22px] items-center justify-center text-primary">
             <KioskIcon name="circle-check" size={16} />
           </span>
-          <span class="text-[15px] text-primary">Verifying payment</span>
+          <span class="text-[15px] text-fg">Verifying payment</span>
         </div>
         <div class="flex items-center gap-3 rounded-lg border border-success-border-faint bg-success-bg-faint px-5 py-2.5">
           <span class="flex h-[22px] w-[22px] items-center justify-center text-primary">
             <KioskIcon name="circle-check" size={16} />
           </span>
-          <span class="text-[15px] text-primary">Connecting to URBS server</span>
+          <span class="text-[15px] text-fg">Connecting to URBS server</span>
         </div>
         <div class="flex items-center gap-3 rounded-lg border border-accent-border bg-accent-bg-faint px-5 py-2.5">
           {/* Spinner uses --color-accent (kiosk teal #00B4AE) per
@@ -56,9 +56,9 @@ import KioskIcon from '../../components/icons/KioskIcon.astro';
           </span>
           <span class="text-[15px] font-semibold text-fg">Crediting balance to card</span>
         </div>
-        <div class="flex items-center gap-3 rounded-lg border border-border bg-white px-5 py-2.5 opacity-40">
+        <div class="flex items-center gap-3 rounded-lg border border-border bg-white px-5 py-2.5">
           <span class="flex h-[22px] w-[22px] items-center justify-center text-fg-subtle">•</span>
-          <span class="text-[15px] text-fg-subtle">Finalizing transaction</span>
+          <span class="text-[15px] text-fg-muted">Finalizing transaction</span>
         </div>
       </div>
 
@@ -66,7 +66,7 @@ import KioskIcon from '../../components/icons/KioskIcon.astro';
       <PreviewSpec slot="specs" label="Done border" value="1px · --color-success-border-faint" />
       <PreviewSpec slot="specs" label="Active BG" value="--color-accent-bg-faint" />
       <PreviewSpec slot="specs" label="Active border" value="1px · --color-accent-border" />
-      <PreviewSpec slot="specs" label="Pending BG" value="--color-surface · opacity 0.4" />
+      <PreviewSpec slot="specs" label="Pending BG" value="--color-surface" />
       <PreviewSpec slot="specs" label="Pending border" value="1px · --color-border" />
       <PreviewSpec slot="specs" label="Padding" value="10px 20px" />
       <PreviewSpec slot="specs" label="Radius" value="--radius-sm · 8px" />

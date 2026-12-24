@@ -94,6 +94,9 @@ const blockId = `codeblock-${Math.random().toString(36).slice(2, 8)}`;
   </button>
 
   <pre
+    tabindex="0"
+    role="group"
+    aria-label={t('codeblock.region')}
     class="overflow-auto pr-2 font-mono text-[12.5px] leading-[1.7] text-primary"
     style={`max-height: ${maxHeight};`}
   ><code data-copy-source={blockId}>{code}</code></pre>

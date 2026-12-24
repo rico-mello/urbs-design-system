@@ -44,6 +44,7 @@
 
   --color-success:          var(--color-success);
   --color-error:            var(--color-error);
+  --color-error-text:       var(--color-error-text);
   --color-warning:          var(--color-warning);
 
   /* Translucent tints — surfaced to Tailwind so components consume them

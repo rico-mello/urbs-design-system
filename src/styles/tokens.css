@@ -40,6 +40,7 @@
 
   /* Feedback */
   --primitive-red-500:       #E5484D;
+  --primitive-red-600:       #C8323A;  /* AA 5.29:1 on white, 4.7:1 on grey-100: text on light surfaces */
   --primitive-amber-500:     #F5A623;
 
 
@@ -96,6 +97,8 @@
 
   --color-success:           var(--primitive-green-400);
   --color-error:             var(--primitive-red-500);
+  /* Red text on light surfaces. Icons, borders and the 72px balance keep --color-error. */
+  --color-error-text:        var(--primitive-red-600);
   --color-warning:           var(--primitive-amber-500);
 
 

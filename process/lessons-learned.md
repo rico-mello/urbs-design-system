@@ -609,7 +609,46 @@ língua via `localePath()`. Verificar o sitemap buildado, não confiar.
 
 ---
 
-## 11. Quando evoluir este documento
+## 11. A documentação diz a verdade do protótipo (2026-12-24, PRs #38 e #39)
+
+### 11.1 Protótipo não é produção
+O site dizia "production app" e "shipped" sobre um protótipo que nunca foi
+instalado. Regra: a home e os guias dizem o estado real (projeto independente,
+não oficial, nunca instalado). Antes de publicar, procurar `production`,
+`shipped`, `live` e `in use` no texto visível, em EN e PT.
+
+### 11.2 Catálogo se confere contra o código, não contra a lista
+A página de ícones mostrava seis que nenhuma tela usa e não tinha três que o
+protótipo usa. Regra: a lista sai dos imports de `urbs-totem/src`. Agora são 15.
+
+### 11.3 A demonstração usa a mesma conta do protótipo
+O teclado de valores vendia passagem inteira, com tarifa antiga. Regra: mudou
+tarifa ou cálculo no protótipo, mudar aqui no mesmo dia. A tarifa é valor
+público: conferir na fonte e anotar a data (R$ 5,90 a partir de janeiro de 2027).
+
+### 11.4 Exceção de contraste aparece onde a cor aparece
+A página de cores dizia que o verde da marca não era usado em texto, e ele está
+nos botões e no saldo. Regra: a exceção fica escrita na própria página, com o
+conserto ao lado. O valor é 2,0556 contra branco: arredondado, 2,06; o axe corta
+e mostra 2,05. Os dois estão certos.
+
+### 11.5 Script que procura uma frase tem que parar quando ela some
+`build-public-mirror.py` inseria uma nota no README procurando a frase de aviso.
+A frase mudou e a nota sumiu da cópia pública, sem erro. Agora o script para.
+Regra: toda âncora de texto em script tem `assert`; e, antes de trocar uma frase
+do README, procurar por ela em `scripts/`.
+
+### 11.6 Falha de contraste se compara com a lista de exceções
+O axe acusava o teclado, o saldo e outros textos, e tudo parecia aberto. Parte
+já era exceção escrita em `ACCESSIBILITY.md`; outra parte ninguém tinha
+registrado (aviso de saldo baixo, aviso de nota rasgada, etapas do
+processamento). Regra: cada falha ou está na lista, com o motivo, ou se corrige.
+O axe também não mede texto sobre foto ou fundo translúcido: esses se conferem
+na conta, com a cor de verdade do fundo.
+
+---
+
+## 12. Quando evoluir este documento
 
 - Ao encontrar padrão novo que se repetiu ≥2x → adicionar seção
 - Ao tomar decisão arquitetural não-óbvia → adicionar ao Trade-offs

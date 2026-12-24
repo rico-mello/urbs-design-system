@@ -20,6 +20,10 @@ Latest audit: Lighthouse mobile (2026-04-22) — **Perf 100 · A11y 97 · BP 100
 | Token catalog captions | `text-fg-muted` inside `[data-preview-stage]` (4.33:1) | `noStageReset` prop on `ComponentPreview` opts Spacing/Elevation out of kiosk-truth reset | WCAG 1.4.3 |
 | Touch targets | Icon tabs 25px, CodeBlock Copy 27px, header controls 40px, hamburger 40px, logo anchor 32px | All ≥44px on mobile via `min-h-[44px]` or `h-11 w-11` | WCAG 2.5.5 |
 | ExitRemoveCard countdown | `rgba(255,255,255,0.35)` on navy (3.10:1) | `rgba(255,255,255,0.55)` (5.46:1) — same tier as the subtitle above. The countdown was removed in December 2026: the screen now waits until the card is out | WCAG 1.4.3 |
+| Low balance text (Dec 2026) | red-500 on white (3.91:1) | new `--color-error-text` = red-600 (5.29:1). Icons and the 72 px balance keep red-500 | WCAG 1.4.3 |
+| Cash warning (Dec 2026) | 13 px amber on pale amber (1.91:1) | `--color-text` (navy-900). The icon stays amber | WCAG 1.4.3 |
+| Processing steps (Dec 2026) | Done label green on pale green (1.99:1); pending row at 40% opacity | Done label navy-900, with the green check; pending label slate-500 at full opacity | WCAG 1.4.3 |
+| Docs site (Dec 2026) | "Required" tag amber on pale amber (1.88:1); code samples could not be scrolled with the keyboard | Tag in `text-fg`; code samples take focus and have a name | WCAG 1.4.3, 2.1.1 |
 
 ## Deliberate exceptions
 
@@ -28,7 +32,7 @@ that reproduce the real kiosk verbatim. Changing them on the docs site would
 break the 1:1 fidelity contract; changing them on the kiosk would override a
 product-level brand decision. Lighthouse typically reports 5–8 instances per
 run, varying by which previews it captured first, but they all fall into the
-four categories below.
+categories below.
 
 ### Primary filled CTA — `bg-primary` + `text-white`
 
@@ -50,7 +54,11 @@ four categories below.
 
 - Computed contrast: **2.06:1**
 - Colors: `#2ECE78` (URBS green-400) + `#FFFFFF`
-- Affected: the "R$ 50,00" / balance-amount element in the Card preview.
+- Affected: the "R$ 50,00" / balance-amount element in the Card preview, and
+  the amount to insert on the cash screen (40 px bold, 1.91:1 on grey). The
+  same green is used for the smaller amounts: balance and tickets after the
+  top-up, tickets available, and the notes already inserted. Lighthouse and axe
+  skip most of them, because they sit on a photo or a translucent panel.
 - Why we keep it anyway: same green as primary. Semantically it is "success /
   positive value"; visually it has to match the primary brand green so that
   the CTA and the remaining balance feel part of one system.

@@ -28,6 +28,7 @@ export const primitive = [
   { name: 'grey-100',   hex: '#F0F2F5', role: 'bg',             rolePt: 'bg' },
   { name: 'white',      hex: '#FFFFFF', role: 'surface',        rolePt: 'surface' },
   { name: 'red-500',    hex: '#E5484D', role: 'error',          rolePt: 'error' },
+  { name: 'red-600',    hex: '#C8323A', role: 'error-text',     rolePt: 'error-text' },
   { name: 'amber-500',  hex: '#F5A623', role: 'warning',        rolePt: 'warning' },
 ] as const;
 
@@ -52,6 +53,7 @@ export const component = [
   { name: 'accent',        cssVar: '--color-accent',        role: 'Highlight / links',    rolePt: 'Destaque / links' },
   { name: 'success',       cssVar: '--color-success',       role: 'Positive feedback',    rolePt: 'Feedback positivo' },
   { name: 'error',         cssVar: '--color-error',         role: 'Destructive / errors', rolePt: 'Destrutivo / erros' },
+  { name: 'error-text',    cssVar: '--color-error-text',    role: 'Red text on light',    rolePt: 'Texto vermelho no claro' },
   { name: 'warning',       cssVar: '--color-warning',       role: 'Caution',              rolePt: 'Atenção' },
 ] as const;
 

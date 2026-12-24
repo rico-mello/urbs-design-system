@@ -6,7 +6,7 @@
  * Two surfaces (light / dark) × two states (ok / low).
  *
  * - `ok`  → value in `text-success` (URBS green).
- * - `low` → value in `text-error` (caller wraps with the inline
+ * - `low` → value in `text-error-text` on light, `text-error` on dark (caller wraps with the inline
  *           "Low balance" warning when appropriate).
  *
  * Sizes (to match real clamp() values):
@@ -62,7 +62,8 @@ const surfaceClass =
     : 'border-[1.5px] border-on-dark-border bg-on-dark-surface-faint';
 
 const labelColor = surface === 'light' ? 'text-fg-muted' : 'text-on-dark-text-muted';
-const valueColor = state === 'low' ? 'text-error' : 'text-success';
+const valueColor =
+  state === 'low' ? (surface === 'light' ? 'text-error-text' : 'text-error') : 'text-success';
 ---
 
 <div class={`inline-flex items-center rounded-md ${surfaceClass} ${sizing} ${className}`}>
