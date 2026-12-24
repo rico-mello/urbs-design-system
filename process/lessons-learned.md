@@ -646,6 +646,11 @@ processamento). Regra: cada falha ou está na lista, com o motivo, ou se corrige
 O axe também não mede texto sobre foto ou fundo translúcido: esses se conferem
 na conta, com a cor de verdade do fundo.
 
+### 11.7 Trocou o token no componente, procurar o nome antigo nas páginas
+O saldo baixo passou a usar `--color-error-text`, e a ficha da página continuou
+dizendo `--color-error`, nas duas línguas. Nenhum teste acusa isso. Regra: depois
+de trocar um token, `grep` do nome antigo em `src/pages`.
+
 ---
 
 ## 12. Quando evoluir este documento
