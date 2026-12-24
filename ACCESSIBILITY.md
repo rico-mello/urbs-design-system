@@ -5,7 +5,8 @@ made, and the deliberate exceptions we made. Every exception is a
 **kiosk-truth** tradeoff: the DS site mirrors the real totem UI 1:1, and the
 brand palette was locked before the docs site existed.
 
-Latest audit: Lighthouse mobile (2026-04-22) — **Perf 100 · A11y 97 · BP 100 · SEO 100**.
+Latest audits: axe on 23 pages, EN and PT (2026-12-24), where only the
+exceptions below remain; Lighthouse mobile (2026-04-22) — **Perf 100 · A11y 97 · BP 100 · SEO 100**.
 
 ## What we fixed
 
@@ -115,6 +116,14 @@ categories below.
   7:1. Real kiosk distance and text size (≥15 px) make this readable in
   context.
 
+### Low balance on the dark pill — `text-error` on navy
+
+- Computed contrast: **3.72:1** (red-500 on `#1C2A3A`)
+- Affected: the value in the dark version of the Balance Pill, 18 px bold.
+- Why we keep it anyway: the dark version is documented, but no screen uses it.
+  At the real size (22 px bold) it clears AA for large text (3:1), and the
+  "Low balance" label next to it is white at 70%.
+
 ### Recommendations for the next product iteration
 
 - If the brand revisits the palette, prefer a darker accent green (or switch
@@ -127,7 +136,8 @@ categories below.
 
 - Lighthouse mobile via `chrome-launcher` + Puppeteer-bundled Chromium
   (local runner scripts, kept outside this repo).
-- Spot checks with axe DevTools in Chrome against the live site.
+- axe-core 4.10.2 on the live site: 23 pages of this site and 15 screens of the
+  prototype. Every failure is compared with the exceptions above.
 - Touch targets verified by injecting a 360×800 iframe and measuring via
   `getBoundingClientRect` on each interactive node.
 
