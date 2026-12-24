@@ -7,7 +7,7 @@
  * translated (D2 spec).
  *
  * TopBar indicator that appears once the user's card is read.
- * OK (green) and Low (red, below R$ 4,70 — the ticket price).
+ * OK (green) and Low (red, below R$ 5,90 — the ticket price).
  */
 import DocsLayout from '../../../layouts/DocsLayout.astro';
 import PageHeader from '../../../components/docs/PageHeader.astro';
@@ -35,7 +35,7 @@ import { balancePillProps } from '../../../lib/component-props';
     title="Balance Pill"
   >
     <Fragment slot="lede">
-      Indicador na TopBar que aparece assim que o cartão do usuário é lido. Dois estados de valor: <strong class="text-fg">OK</strong> (verde) e <strong class="text-fg">Low</strong> (vermelho, abaixo de R$&nbsp;4,70, o preço da passagem). Presente tanto nas telas light quanto nas telas de painel dark (onboarding, value-selection, screen-saver). Alterne o preview acima para comparar.
+      Indicador na TopBar que aparece assim que o cartão do usuário é lido. Dois estados de valor: <strong class="text-fg">OK</strong> (verde) e <strong class="text-fg">Low</strong> (vermelho, abaixo de R$&nbsp;5,90, o preço da passagem). Aparece da tela de saldo até a confirmação, sempre sobre fundo claro. A versão escura está documentada, mas nenhuma tela a usa hoje.
     </Fragment>
   </PageHeader>
 

@@ -3,7 +3,7 @@
  * Components · Balance Pill
  *
  * TopBar indicator that appears once the user's card is read.
- * OK (green) and Low (red, below R$ 4,70 — the ticket price).
+ * OK (green) and Low (red, below R$ 5,90 — the ticket price).
  */
 import DocsLayout from '../../layouts/DocsLayout.astro';
 import PageHeader from '../../components/docs/PageHeader.astro';
@@ -31,7 +31,7 @@ import { balancePillProps } from '../../lib/component-props';
     title="Balance Pill"
   >
     <Fragment slot="lede">
-      TopBar indicator that appears once the user's card is read. Two value states: <strong class="text-fg">OK</strong> (green) and <strong class="text-fg">Low</strong> (red, below R$&nbsp;4,70, the ticket price). Ships on both light screens and the dark-panel screens (onboarding, value-selection, screen-saver). Flip the stage above to compare.
+      TopBar indicator that appears once the user's card is read. Two value states: <strong class="text-fg">OK</strong> (green) and <strong class="text-fg">Low</strong> (red, below R$&nbsp;5,90, the ticket price). It shows from the balance screen to the confirmation, always over a light background. The dark version is documented, but no screen uses it today.
     </Fragment>
   </PageHeader>
 

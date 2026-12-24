@@ -7,7 +7,7 @@
  * translated (D2 spec).
  *
  * Three base templates that sit on the Curitiba cityscape background.
- * 1920×1080 base, scaled via Math.min(w/1920, h/1080).
+ * 1920×1080 base, scaled via Math.max(w/1920, h/1080).
  */
 import DocsLayout from '../../../layouts/DocsLayout.astro';
 import PageHeader from '../../../components/docs/PageHeader.astro';
@@ -35,7 +35,7 @@ const bgImage = await getImage({ src: urbsDsBg, format: 'webp', width: 640, qual
     title="Layouts de tela"
   >
     <Fragment slot="lede">
-      Três templates base assentam sobre o fundo com a paisagem urbana de Curitiba. O <span class="font-mono">split-layout</span> e o <span class="font-mono">centered-layout</span> empilham painéis brancos semitransparentes sobre o bg (a cidade transparece a 8%); o <span class="font-mono">dark-layout</span> usa a mesma imagem sob um overlay navy sólido com 98% de opacidade. Base de 1920×1080, escalada via <span class="font-mono">Math.min(w/1920, h/1080)</span>. Idle timeout: 30s dev / 3min prod.
+      Três templates base assentam sobre o fundo com a paisagem urbana de Curitiba. O <span class="font-mono">split-layout</span> e o <span class="font-mono">centered-layout</span> empilham painéis brancos semitransparentes sobre o bg (a cidade transparece a 8%); o <span class="font-mono">dark-layout</span> usa a mesma imagem sob um overlay navy sólido com 98% de opacidade. Base de 1920×1080, escalada via <span class="font-mono">Math.max(w/1920, h/1080)</span>. Depois de 30 segundos sem toque, o kiosk pede o cartão e espera até ele sair.
     </Fragment>
   </PageHeader>
 
@@ -105,7 +105,7 @@ const bgImage = await getImage({ src: urbsDsBg, format: 'webp', width: 640, qual
     </ComponentPreview>
 
     {/* Scaling & viewport */}
-    <ComponentPreview title="Escala & viewport" caption="Preenchimento Math.min, preserva a proporção" variant="light" noStageReset>
+    <ComponentPreview title="Escala & viewport" caption="Preenchimento Math.max, sem barras laterais" variant="light" noStageReset>
       <div class="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
         <div class="flex gap-3">
           <div class="font-semibold text-fg">Base</div>
@@ -113,7 +113,7 @@ const bgImage = await getImage({ src: urbsDsBg, format: 'webp', width: 640, qual
         </div>
         <div class="flex gap-3">
           <div class="font-semibold text-fg">Escala</div>
-          <code class="rounded bg-accent/10 px-1.5 py-0.5 font-mono text-xs text-accent-text">Math.min(w/1920, h/1080)</code>
+          <code class="rounded bg-accent/10 px-1.5 py-0.5 font-mono text-xs text-accent-text">Math.max(w/1920, h/1080)</code>
         </div>
         <div class="flex gap-3">
           <div class="font-semibold text-fg">Imagem de BG</div>
@@ -130,7 +130,7 @@ const bgImage = await getImage({ src: urbsDsBg, format: 'webp', width: 640, qual
       </div>
 
       <PreviewSpec slot="specs" label="Proporção" value="16 : 9" />
-      <PreviewSpec slot="specs" label="Idle timeout" value="30s dev · 3min prod" />
+      <PreviewSpec slot="specs" label="Idle timeout" value="30 s · pausa com dinheiro dentro" />
       <PreviewSpec slot="specs" label="Fonte do BG" value="BRT de Curitiba (Pexels, Abner Lobo)" />
       <PreviewSpec slot="specs" label="Pipeline de imagem" value="Astro Image · webp Q80" />
     </ComponentPreview>

@@ -152,9 +152,19 @@ export const shadows = [
 
 // ────── Iconography — kiosk glyphs (FA 6 Solid) ──────
 export const kioskIconNames = [
-  'credit-card', 'bus', 'arrow-right', 'arrow-left',
-  'check', 'circle-check', 'triangle-exclamation',
-  'pen', 'delete-left', 'money-bill', 'microchip',
-  'wifi', 'magnet', 'spinner', 'globe',
-  'hand-pointer', 'rotate-left', 'right-from-bracket',
+  'credit-card',
+  'arrow-right',
+  'arrow-left',
+  'check',
+  'circle-check',
+  'triangle-exclamation',
+  'pen',
+  'delete-left',
+  'money-bill',
+  'spinner',
+  'hand-pointer',
+  'receipt',
+  'rotate-right',
+  'xmark',
+  'right-from-bracket',
 ] as const;

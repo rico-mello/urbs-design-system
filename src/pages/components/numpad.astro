@@ -15,7 +15,7 @@ import InteractiveNumpadDemo from '../../components/preview/InteractiveNumpadDem
 
 <DocsLayout
   title="Numpad"
-  description="Ticket preset rows + 3×4 numeric keypad shipped on the ValueSelection screen of the URBS kiosk."
+  description="Ticket preset rows + 3×4 numeric keypad from the ValueSelection screen of the URBS kiosk."
 >
   <PageHeader
     breadcrumb={[
@@ -27,14 +27,14 @@ import InteractiveNumpadDemo from '../../components/preview/InteractiveNumpadDem
     title="Numpad + Ticket Presets"
   >
     <Fragment slot="lede">
-      Right panel of the ValueSelection screen. Ticket preset rows + 3×4 numpad on dark panel background (<span class="font-mono">--color-dark-overlay</span>). Keys have subtle white borders; delete key in red. Full-width layout.
+      Right panel of the ValueSelection screen. Ticket preset rows, each charging only what is missing, + 3×4 numpad on dark panel background (<span class="font-mono">--color-dark-overlay</span>). Keys have subtle white borders; delete key in red. Full-width layout.
     </Fragment>
   </PageHeader>
 
   <div class="mt-8">
     <ComponentPreview
       title="ValueSelection · right panel (dark)"
-      caption="Ticket presets + numpad as in the real app"
+      caption="Ticket presets + numpad as in the prototype, with R$ 47,50 on the card"
       variant="dark"
     >
       <InteractiveNumpadDemo />

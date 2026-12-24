@@ -340,7 +340,7 @@ rodar 2–3 vezes.
 
 ### 7.2 Brand verde #2ECE78 é incompatível com AA em fill + white text
 
-2.05:1. Darker variant (#25A862) → 3.11:1 (ainda falha). Passar 4.5:1 exige
+2.06:1. Darker variant (#25A862) → 3.11:1 (ainda falha). Passar 4.5:1 exige
 ~#0A6A32, fora da identidade. **Decisão tomada:** aceitar, documentar, mitigar
 por contexto (distância kiosk, tamanho botão, ausência de ambiguidade visual).
 

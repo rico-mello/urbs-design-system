@@ -4,12 +4,12 @@ Design system for the **URBS Card Recharge Totem** — tokens, components,
 and documentation for a self-service kiosk that recharges transport cards
 on the bus network of Curitiba, Brazil.
 
-**Live:** [urbs-design-system.vercel.app](https://urbs-design-system.vercel.app)
+**Live:** [urbs-ds.ricomello.design](https://urbs-ds.ricomello.design)
 
-Companion to the production app at
+Companion to the working prototype at
 [urbs-card-recharge-totem.vercel.app](https://urbs-card-recharge-totem.vercel.app).
 
-> Portfolio project. Not official URBS property.
+> Portfolio project. Never installed, and not official URBS property.
 
 > **About this repository.** This is the curated public snapshot of the
 > working repo: full source, docs, and the process layer (audits, debug
@@ -19,8 +19,8 @@ Companion to the production app at
 ## What this is
 
 A design system built against a specific, working product. Every
-component on the docs site corresponds to a component the kiosk actually
-ships — same dimensions, same tokens, same interaction states. The site
+component on the docs site corresponds to a component the prototype
+actually has — same dimensions, same tokens, same interaction states. The site
 uses the app's real source code as the canonical reference, so when the
 kiosk changes, the docs follow.
 
@@ -32,7 +32,7 @@ The system is engineered around three ideas:
 - **Kiosk-truth.** Preview stages render components on the real kiosk
   surfaces (`#FFFFFF` / `#1C2A3A`), not the docs chrome. This holds even
   when it forces a documented WCAG exception — the alternative breaks the
-  1:1 contract with production.
+  1:1 contract with the prototype.
 - **Three-layer tokens.** `primitive → semantic → component`. Components
   only ever consume the component layer, so a brand refresh is a
   semantic-layer edit, not a sweep across files.
@@ -45,7 +45,7 @@ The reasoning behind each decision is written up in
 - [**METHODOLOGY.md**](./METHODOLOGY.md) — the eight principles behind the
   system, each with a worked example from the codebase.
 - [**ACCESSIBILITY.md**](./ACCESSIBILITY.md) — full WCAG 2.1 AA audit,
-  every fix that shipped, and the kiosk-truth exceptions with
+  every fix made, and the kiosk-truth exceptions with
   rationale and contrast ratios.
 - [**CHANGELOG.md**](./CHANGELOG.md) — release history, semver-tagged,
   from `1.0.0` (v1 HTML DS) through the current alpha.
@@ -110,7 +110,7 @@ see `process/lessons-learned.md §9` for the implementation patterns.
 Rico Mello — design + engineering. [ricomello.design](https://ricomello.design)
 
 For strategic context and the full design narrative:
-[ricomello.design/case-04-urbs-totem](https://ricomello.design/case-04-urbs-totem).
+[ricomello.design/case-05-urbs-totem](https://ricomello.design/case-05-urbs-totem).
 
 Not affiliated with URBS (Urbanização de Curitiba) or the municipality of
 Curitiba.

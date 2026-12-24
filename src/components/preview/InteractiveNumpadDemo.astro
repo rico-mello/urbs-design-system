@@ -2,19 +2,20 @@
 /**
  * InteractiveNumpadDemo — clickable demo for /components/numpad.
  *
- * Renders the kiosk's right panel exactly as it appears in production
- * (`urbs-totem/src/screens/ValueSelection.tsx:85-145`): preset rows +
+ * Renders the kiosk's right panel exactly as it appears in the prototype
+ * (`urbs-totem/src/screens/ValueSelection.tsx`): preset rows +
  * custom toggle + 3×4 numpad on the dark panel surface. No value display
  * here — in the real app that lives on the LEFT split panel; this demo
  * is scoped to the right panel only.
  *
- * Behaviour mirrors `:20-40` 1:1:
- * - 4 preset rows (1/2/5/10 tickets × R$ 4,70) form a radiogroup with arrow
- *   nav, matching the Card demo pattern.
- * - "Custom amount" is a separate toggle (aria-pressed) — picking it clears
+ * Behaviour mirrors that screen 1:1:
+ * - 4 preset rows (1/2/5/10 tickets) form a radiogroup with arrow nav,
+ *   matching the Card demo pattern. Each row charges only what is missing
+ *   for that many trips, given what is already on the card.
+ * - "Other amount" is a separate toggle (aria-pressed) — picking it clears
  *   any preset selection and lets the numpad drive the value.
  * - 3×4 numpad: 1–9, comma, 0, ⌫. Tapping a digit auto-enters custom mode
- *   (mirrors production line :33).
+ *   (same as the prototype).
  *
  * Visual feedback for digit taps without the left panel:
  * - `:active` press effect on every key (scale-down + brighten)
@@ -39,14 +40,17 @@
  */
 import KioskIcon from '../icons/KioskIcon.astro';
 
-const TICKET_PRICE = 4.7;
+/* Same rule as `amountToComplete` in `urbs-totem/src/constants.ts`, in cents. */
+const FARE = 590;
+const BALANCE = 4750;
 const PRESET_TICKETS = [1, 2, 5, 10] as const;
 const PRESETS = PRESET_TICKETS.map((tickets) => ({
   tickets,
-  price: Number((TICKET_PRICE * tickets).toFixed(2)),
+  price: (tickets * FARE - (BALANCE % FARE)) / 100,
 }));
+const INITIAL = PRESETS[2].price; // +5 tickets
 
-/** pt-BR currency formatter — `R$ 4,70` style, matches `formatCurrency` in totem i18n. */
+/** pt-BR currency formatter — `R$ 5,90` style, matches `formatCurrency` in totem i18n. */
 const formatBRL = (n: number) =>
   `R$ ${n.toFixed(2).replace('.', ',')}`;
 
@@ -65,7 +69,7 @@ const presetPriceClass =
   'font-mono text-[15px] font-bold tabular-nums text-on-dark-text-strong group-data-[selected=true]/preset:text-primary';
 
 /* `text-white/75` mirrors production's literal `rgba(255,255,255,0.75)`
-   in `urbs-totem/src/screens/ValueSelection.tsx:122` — the custom-row
+   in `urbs-totem/src/screens/ValueSelection.tsx` — the custom-row
    label is the only 75% white in the kiosk and is intentionally inline
    in the source (single-use, kept as-is). Tokenizing it would dictate
    ahead of production. */
@@ -79,7 +83,7 @@ const customToggleClass = [
 /* Press feedback — `transform` + `filter` are both respected by the
    global `prefers-reduced-motion` rule. Kept short (100ms) for a tactile
    feel without layout impact. Sizes match production CSS in
-   `urbs-totem/src/screens/ValueSelection.tsx:131-141` (h-14, 22px). */
+   `urbs-totem/src/screens/ValueSelection.tsx` (h-14, 22px). */
 const numKeyClass = [
   'flex h-14 items-center justify-center rounded-lg border border-numpad-key-border bg-numpad-key text-[22px] font-medium text-white cursor-pointer outline-none',
   'transition-[transform,colors,filter] duration-100',
@@ -104,14 +108,18 @@ const delKeyClass = [
       display lives on the LEFT panel of ValueSelection (not in this demo). */}
   <span
     data-numpad-live
-    data-value="23.5"
+    data-value={String(INITIAL)}
     aria-live="polite"
     aria-atomic="true"
     class="sr-only"
-  >R$ 23,50</span>
+  >{formatBRL(INITIAL)}</span>
 
   {/* Presets + custom row */}
   <div class="flex flex-col gap-1.5">
+    <div class="flex justify-between px-5 pb-1 text-sm font-medium text-on-dark-text-strong">
+      <span>Tickets</span>
+      <span>Amount to complete</span>
+    </div>
     <div
       role="radiogroup"
       aria-label="Quick amount presets"
@@ -132,7 +140,7 @@ const delKeyClass = [
             class={`group/preset ${presetRowClass}`}
           >
             <span class="text-[15px] font-semibold text-white">
-              +{p.tickets} {p.tickets === 1 ? 'Ticket' : 'Tickets'}
+              +{p.tickets} {p.tickets === 1 ? 'ticket' : 'tickets'}
             </span>
             <span class={presetPriceClass}>{formatBRL(p.price)}</span>
           </button>
@@ -148,7 +156,7 @@ const delKeyClass = [
       class={customToggleClass}
     >
       <KioskIcon name="pen" size={11} />
-      Custom amount
+      Other amount
     </button>
   </div>
 
@@ -180,7 +188,7 @@ const delKeyClass = [
   </div>
 </div>
 
-<script is:inline define:vars={{ demoId }}>
+<script is:inline define:vars={{ demoId, initial: INITIAL }}>
   (() => {
     const root = document.querySelector(`[data-numpad-demo="${demoId}"]`);
     if (!root) return;
@@ -196,10 +204,10 @@ const delKeyClass = [
     if (!live || !customToggle || presetButtons.length === 0) return;
 
     /** State — mirrors ValueSelection.tsx 1:1. Initial state matches the
-        SSR markup: +5 Tickets pre-selected (chrome visible on first paint). */
+        SSR markup: +5 tickets pre-selected (chrome visible on first paint). */
     let mode = 'preset'; // "preset" | "custom"
     let preset = '5';
-    let value = 23.5;
+    let value = initial;
     let customInput = '';
 
     function formatBRL(n) {
@@ -286,7 +294,7 @@ const delKeyClass = [
       render();
     });
 
-    /** Numpad logic — copied directly from ValueSelection.tsx:28-34. */
+    /** Numpad logic — copied directly from ValueSelection.tsx. */
     function pressKey(key) {
       // Auto-enter custom mode when any key is tapped — mirrors prod where
       // the numpad is always usable and switching is implicit.

@@ -3,7 +3,7 @@
  * Resources · Screen Layouts
  *
  * Three base templates that sit on the Curitiba cityscape background.
- * 1920×1080 base, scaled via Math.min(w/1920, h/1080).
+ * 1920×1080 base, scaled via Math.max(w/1920, h/1080).
  */
 import DocsLayout from '../../layouts/DocsLayout.astro';
 import PageHeader from '../../components/docs/PageHeader.astro';
@@ -31,7 +31,7 @@ const bgImage = await getImage({ src: urbsDsBg, format: 'webp', width: 640, qual
     title="Screen Layouts"
   >
     <Fragment slot="lede">
-      Three base templates sit on the Curitiba cityscape background. The <span class="font-mono">split-layout</span> and <span class="font-mono">centered-layout</span> stack semi-transparent white panels over the bg (so the city shows through at 8%); the <span class="font-mono">dark-layout</span> uses the same image under a solid navy overlay at 98% opacity. 1920×1080 base, scaled via <span class="font-mono">Math.min(w/1920, h/1080)</span>. Idle timeout: 30s dev / 3min prod.
+      Three base templates sit on the Curitiba cityscape background. The <span class="font-mono">split-layout</span> and <span class="font-mono">centered-layout</span> stack semi-transparent white panels over the bg (so the city shows through at 8%); the <span class="font-mono">dark-layout</span> uses the same image under a solid navy overlay at 98% opacity. 1920×1080 base, scaled via <span class="font-mono">Math.max(w/1920, h/1080)</span>. After 30 seconds without a touch, the kiosk asks for the card and waits until it is out.
     </Fragment>
   </PageHeader>
 
@@ -101,7 +101,7 @@ const bgImage = await getImage({ src: urbsDsBg, format: 'webp', width: 640, qual
     </ComponentPreview>
 
     {/* Scaling & viewport */}
-    <ComponentPreview title="Scaling & viewport" caption="Math.min fill, preserve aspect" variant="light" noStageReset>
+    <ComponentPreview title="Scaling & viewport" caption="Math.max fill, no side bars" variant="light" noStageReset>
       <div class="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
         <div class="flex gap-3">
           <div class="font-semibold text-fg">Base</div>
@@ -109,7 +109,7 @@ const bgImage = await getImage({ src: urbsDsBg, format: 'webp', width: 640, qual
         </div>
         <div class="flex gap-3">
           <div class="font-semibold text-fg">Scale</div>
-          <code class="rounded bg-accent/10 px-1.5 py-0.5 font-mono text-xs text-accent-text">Math.min(w/1920, h/1080)</code>
+          <code class="rounded bg-accent/10 px-1.5 py-0.5 font-mono text-xs text-accent-text">Math.max(w/1920, h/1080)</code>
         </div>
         <div class="flex gap-3">
           <div class="font-semibold text-fg">BG image</div>
@@ -126,7 +126,7 @@ const bgImage = await getImage({ src: urbsDsBg, format: 'webp', width: 640, qual
       </div>
 
       <PreviewSpec slot="specs" label="Aspect ratio" value="16 : 9" />
-      <PreviewSpec slot="specs" label="Idle timeout" value="30s dev · 3min prod" />
+      <PreviewSpec slot="specs" label="Idle timeout" value="30 s · paused with cash inside" />
       <PreviewSpec slot="specs" label="BG source" value="Curitiba BRT (Pexels, Abner Lobo)" />
       <PreviewSpec slot="specs" label="Image pipeline" value="Astro Image · webp Q80" />
     </ComponentPreview>

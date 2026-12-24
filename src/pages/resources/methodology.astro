@@ -17,11 +17,11 @@ const principles = [
   },
   {
     label: 'Kiosk-truth',
-    body: 'The shipped totem is the source of truth. The DS website renders previews inside `[data-preview-stage]` containers that reset CSS variables back to the kiosk’s primitive values, even when the docs theme shifts colours for AA. What you see in the preview is exactly what ships.',
+    body: 'The prototype is the source of truth. The DS website renders previews inside `[data-preview-stage]` containers that reset CSS variables back to the kiosk’s primitive values, even when the docs theme shifts colours for AA. What you see in the preview is what the prototype shows.',
   },
   {
     label: 'AA exceptions, documented',
-    body: 'Brand green #2ECE78 measures 2.05:1 on light backgrounds, below WCAG AA (4.5:1). Used only for non-text affordances (CTA fills, success glyphs) where contrast carries via fill colour + stroke + label. The exception is explicit, not silent.',
+    body: 'Brand green #2ECE78 measures 2.06:1 against white, below WCAG AA (4.5:1, or 3:1 for large text). It stays on the main buttons, the balance and the success icons, because it is the brand colour. The exception is written down, with the fix: a darker green, #0A6A32, at 6.73:1.',
   },
   {
     label: 'Two surfaces, one system',
@@ -46,7 +46,7 @@ const principles = [
     ]}
     eyebrow="Resources"
     title="Methodology"
-    lede="The principles behind the URBS Design System, distilled. Each one is the answer to a real trade-off encountered while shipping. The full reasoning lives in METHODOLOGY.md on GitHub."
+    lede="The principles behind the URBS Design System, distilled. Each one is the answer to a real trade-off met while building it. The full reasoning lives in METHODOLOGY.md on GitHub."
   />
 
   <ol class="mt-10 flex flex-col gap-6">
@@ -66,7 +66,7 @@ const principles = [
   <aside class="mt-12 border-t border-border pt-8">
     <div class="flex flex-col gap-3">
       <a
-        href="https://ricomello.design/case-04-urbs-totem"
+        href="https://ricomello.design/case-05-urbs-totem"
         target="_blank"
         rel="noopener noreferrer"
         class="inline-flex items-center gap-2 text-sm font-semibold text-fg underline underline-offset-4 transition-colors hover:text-accent-text"

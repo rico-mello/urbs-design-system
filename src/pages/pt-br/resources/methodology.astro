@@ -21,11 +21,11 @@ const principles = [
   },
   {
     label: 'Kiosk-truth',
-    body: 'O totem em produção é a fonte de verdade. O site do DS renderiza previews dentro de containers `[data-preview-stage]` que resetam as variáveis CSS de volta aos valores primitives do kiosk, mesmo quando o tema dos docs desloca cores para atender AA. O que você vê no preview é exatamente o que vai para produção.',
+    body: 'O protótipo é a fonte de verdade. O site do DS renderiza previews dentro de containers `[data-preview-stage]` que resetam as variáveis CSS de volta aos valores primitives do kiosk, mesmo quando o tema dos docs desloca cores para atender AA. O que você vê no preview é o que o protótipo mostra.',
   },
   {
     label: 'Exceções de AA, documentadas',
-    body: 'O verde da marca #2ECE78 mede 2.05:1 sobre fundos claros, abaixo do WCAG AA (4.5:1). Usado apenas em affordances não-textuais (preenchimentos de CTA, glyphs de success) onde o contraste é carregado pela cor de fill + stroke + label. A exceção é explícita, não silenciosa.',
+    body: 'O verde da marca #2ECE78 mede 2,06:1 contra o branco, abaixo do WCAG AA (4,5:1, ou 3:1 para texto grande). Ele fica nos botões principais, no saldo e nos ícones de sucesso porque é a cor da marca. A exceção está escrita, com o conserto: um verde mais escuro, #0A6A32, com 6,73:1.',
   },
   {
     label: 'Duas superfícies, um sistema',
@@ -50,7 +50,7 @@ const principles = [
     ]}
     eyebrow="Recursos"
     title="Metodologia"
-    lede="Os princípios por trás do URBS Design System, destilados. Cada um é a resposta a um trade-off real encontrado durante a entrega. O raciocínio completo fica no METHODOLOGY.md no GitHub."
+    lede="Os princípios por trás do URBS Design System, destilados. Cada um é a resposta a um trade-off real encontrado durante a construção. O raciocínio completo fica no METHODOLOGY.md no GitHub."
   />
 
   <ol class="mt-10 flex flex-col gap-6">
@@ -70,7 +70,7 @@ const principles = [
   <aside class="mt-12 border-t border-border pt-8">
     <div class="flex flex-col gap-3">
       <a
-        href="https://ricomello.design/pt/case-04-urbs-totem"
+        href="https://ricomello.design/pt/case-05-urbs-totem"
         target="_blank"
         rel="noopener noreferrer"
         class="inline-flex items-center gap-2 text-sm font-semibold text-fg underline underline-offset-4 transition-colors hover:text-accent-text"

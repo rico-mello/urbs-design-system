@@ -8,7 +8,23 @@ The site lives at [urbs-design-system.vercel.app](https://urbs-design-system.ver
 
 ## [Unreleased]
 
-_No work in flight. Next milestone TBD._
+### Changed
+
+- The docs now call the kiosk what it is: a working prototype, never
+  installed. "Production" and "shipped" are gone from the pages and guides.
+- Numpad demo follows the prototype: each row charges only what is missing
+  for that many trips, with the R$ 5,90 fare, the column headers and the
+  "Other amount" label.
+- Iconography lists the 15 glyphs the prototype uses. Added `receipt`,
+  `rotate-right` and `xmark`; removed six that no screen uses.
+
+### Fixed
+
+- Brand green on white rounds to 2.06:1 (axe cuts it to 2.05), and it is
+  used on text: the
+  main buttons and the balance. The methodology page said it was not.
+- Layouts: scaling is `Math.max`, and the kiosk asks for the card after
+  30 seconds without a touch.
 
 ## [2.0.0-beta.1] — 2026-05-01
 

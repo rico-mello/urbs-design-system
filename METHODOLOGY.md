@@ -23,7 +23,7 @@ When artefacts disagree, the order is fixed:
 
 The reason is simple. The kiosk is what the user touches. Everything else
 serves the kiosk, so the kiosk wins every disagreement. If the DS shows a
-card at 260 px and `PaymentMethod.tsx` ships it at 272 px, the DS is
+card at 260 px and `PaymentMethod.tsx` draws it at 272 px, the DS is
 wrong, not the app. The DS moves.
 
 This direction is enforced at review time, not at build time. A tight
@@ -36,8 +36,8 @@ exposed a `size` prop (`'sm' | 'md'`) that the DS invented to show
 multiple variants in a single preview. The app does not use `size`; it
 pins the card to 260 px via inline style. The DS prop was documentation
 fiction. It was dropped, replaced with `height?: number | 'auto'`, and the
-preview was reshaped to show the production case (two cards side by side
-at 260 px). The DS now documents what the kiosk ships, not what the DS
+preview was reshaped to show the real case (two cards side by side
+at 260 px). The DS now documents what the prototype has, not what the DS
 can configure.
 
 ## 2. Kiosk-truth
@@ -52,12 +52,12 @@ The same rule applies to typography tokens. The kiosk uses slate-500 for
 secondary text (4.33:1 on white, below AA 4.5:1). The docs site uses
 slate-600 (5.68:1, above AA). Inside a preview stage, the
 `[data-preview-stage]` selector resets `--color-text-secondary` back to
-slate-500 so the preview mirrors production. Outside the stage — in the
+slate-500 so the preview mirrors the prototype. Outside the stage — in the
 navigation, prose, and controls of the docs site — AA is non-negotiable.
 
 Kiosk-truth creates a narrow set of documented accessibility exceptions.
 They are listed in full in `ACCESSIBILITY.md` with the contrast ratio,
-the colours involved, and the reason each one ships anyway. The short
+the colours involved, and the reason each one stays anyway. The short
 version is: brand green is the product's CTA colour, selected states use
 brand green, and the brand was locked at product level before the docs
 site existed. Changing the brand to pass 4.5:1 would override a product
@@ -84,7 +84,7 @@ refresh is a semantic-layer edit, not a sweep across dozens of files.
 A recent example: the brand teal `#00B4AE` fails AA on white (2.57:1), so
 prose text could not use it. A new token `--color-accent-text` was added,
 pointing to teal-700 (6.36:1 on white), and was wired into sidebar group
-headers and PropsTable type cells. The vibrant teal still ships inside
+headers and PropsTable type cells. The vibrant teal still appears inside
 kiosk previews — the token catalog uses `--color-accent` there — so the
 brand identity is preserved where the kiosk uses it, and AA is met where
 the docs site needs it.
@@ -115,7 +115,7 @@ calibration — are preserved exactly even when consolidation looks
 tempting (Confirmation success-check halo at 22%, PaymentMethod selected
 card glow at 12% / 35% — those numbers are the design, not arithmetic).
 
-The rule applies to **kiosk components** (which mirror production CSS
+The rule applies to **kiosk components** (which mirror the prototype CSS
 1:1) and to **kiosk-truth previews** (foundations and component pages
 that render kiosk surfaces). It does not apply to **DS-chrome** —
 hover states on the docs sidebar, table header tints in the PropsTable,
@@ -285,7 +285,7 @@ grouping. The principle stands either way: pick the architecture the
 current nav depth earns, not the one the roadmap flatters.
 
 There are **no "Soon" chips**. Every section on the site corresponds to a
-component the kiosk actually ships. Roadmap items live in the CHANGELOG's
+component the prototype actually has. Roadmap items live in the CHANGELOG's
 `[Unreleased]` block, not as greyed-out cards in the nav. A Soon chip is
 a promise the reader cannot use; a CHANGELOG entry is a commitment with
 a version number next to it.
@@ -306,13 +306,13 @@ they trade cost for velocity, and the trade is deliberate.
 ## 8. Cross-page fidelity audits
 
 The hierarchy in Section 1 (`.tsx` wins) is not a one-time alignment.
-Production evolves: new screens land, hex values get refined, a button
+The prototype evolves: new screens land, hex values get refined, a button
 height shifts from 48 to 52. The DS is a mirror that needs polishing
 on a cadence, not a snapshot frozen at the version it was last
 authored.
 
 The audit cycle has a fixed shape. Every component page in the docs
-gets reviewed against the production source it documents — not in
+gets reviewed against the prototype source it documents — not in
 isolation, but cross-page. If the Numpad preview uses `bg-numpad-key`
 and the Transactions preview uses `bg-dark-panel/8` to express the
 same surface concept, the system has drifted into two patterns where
@@ -320,10 +320,10 @@ one would do. Auditing each page in isolation would never catch that;
 auditing them together against `urbs-totem/src/screens/*.tsx` does.
 
 The audit produces three categories of finding. **Drift**: a value the
-DS renders that production does not (an invented "VALUE" badge in the
-Numpad demo, a `border-accent/15` where production uses
+DS renders that the prototype does not (an invented "VALUE" badge in the
+Numpad demo, a `border-accent/15` where the prototype uses
 `--color-on-dark-border`). **Token bypass**: a value that matches
-production by RGB but bypasses the named token
+the prototype by RGB but bypasses the named token
 (`text-white/70` instead of `text-on-dark-text-strong`). **Spec
 mismatch**: a PreviewSpec row claiming one value while the markup
 renders another. Each has a different root cause and a different fix —
@@ -334,7 +334,7 @@ sweep" PR that cleans nothing properly.
 The split between visual change and rename matters at PR time. A
 fidelity fix that shifts pixels (the Transactions surface from
 `dark-panel/8` to `on-dark-surface-strong` — a denser white tint) ships
-with a screenshot diff and is verified against production's
+with a screenshot diff and is verified against the prototype's
 appearance. A token rename (`text-white/70` to
 `text-on-dark-text-strong`, same RGB) ships without a screenshot — the
 verification is `getComputedStyle()` returning the same string before
@@ -345,7 +345,7 @@ minutes more and protect both halves.
 
 The cycle is not paranoid. It runs after substantive feature work
 (when a new component lands, or when a token family is exposed) and
-when production gets a meaningful update. It does not run on every
+when the prototype gets a meaningful update. It does not run on every
 commit. The discipline is in the comparison cross-page, not the
 frequency.
 

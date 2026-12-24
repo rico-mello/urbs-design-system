@@ -64,7 +64,7 @@ export const balancePillUsage = `---
 import BalancePill from '@/components/kiosk/BalancePill.astro';
 ---
 
-{/* OK state — above ticket price (R$ 4,70) */}
+{/* OK state — above ticket price (R$ 5,90) */}
 <BalancePill value="R$ 50,00" surface="light" state="ok" size="md" />
 <BalancePill value="R$ 50,00" surface="dark"  state="ok" size="md" />
 
@@ -195,7 +195,7 @@ export const balancePillUsagePt = `---
 import BalancePill from '@/components/kiosk/BalancePill.astro';
 ---
 
-{/* Estado ok — acima do preço da passagem (R$ 4,70) */}
+{/* Estado ok — acima do preço da passagem (R$ 5,90) */}
 <BalancePill value="R$ 50,00" surface="light" state="ok" size="md" />
 <BalancePill value="R$ 50,00" surface="dark"  state="ok" size="md" />
 
